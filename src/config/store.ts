@@ -52,10 +52,10 @@ export const storeProducts: StoreProduct[] = [
   {
     id: "fullcare",
     name: "원데이 · 나이트 풀케어",
-    summary: "하루를 통째로 맡기세요. 7시간 레슨에 식사·촬영까지 강사가 끝까지 함께해요.",
-    points: ["주간(08:40~) 또는 야간(13:30~) 선택", "스키 · 스노우보드 선택", "패찰·식사·사진·영상 포함"],
+    summary: "하루를 통째로 맡기세요. 원데이 3시간 30분 × 2 · 나이트 3시간 30분 + 3시간 레슨에 식사·촬영까지 강사가 끝까지 함께해요.",
+    points: ["주간(08:40~) 또는 야간(13:40~) 선택", "스키 · 스노우보드 선택", "패찰·식사·사진·영상 포함"],
     price: "550,000원~",
-    priceNote: "1인 · 7시간 기준",
+    priceNote: "1인 · 하루 기준",
     image: "/images/store/fullcare.jpg",
     badge: "올인원",
     url: "https://smartstore.naver.com/jinoski/products/11057700092",

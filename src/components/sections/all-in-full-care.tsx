@@ -28,10 +28,10 @@ const TXT = {
   en: {
     eyebrow: "VIP COURSE · FOR VISITORS",
     title: "VIP Lesson",
-    desc: "Just bring yourself. A full 7-hour day with your own instructor — and your lift ticket, rental gear, helmet and premium ski wear are ready when you arrive. No ticket office, no rental queue.",
+    desc: "Just bring yourself. A full day with your own instructor — and your lift ticket, rental gear, helmet and premium ski wear are ready when you arrive. No ticket office, no rental queue.",
     lessonTitle: "The lesson",
     lesson: [
-      "7 hours with your own instructor (1–3 people)",
+      "Your own instructor all day (1–3 people) · Day 3h30 + 3h30 · Night 3h30 + 3h",
       "Wireless headset coaching on the slope",
       "Lesson photos & videos sent to your phone",
       "A meal and the Vivaldi Park lesson permit",
@@ -60,7 +60,7 @@ const TXT = {
     priceTitle: "VIP Lesson price (whole group)",
     ex: ["1 person", "2 people", "3 people"],
     same: "Same price on weekdays, weekends and holidays · adults and kids",
-    times: "Choose One Day (meet 08:40) or Night (meet 13:30)",
+    times: "Choose One Day (meet 08:40 · 09:00–12:30 + 13:00–16:30) or Night (meet 13:40 · 14:00–17:30 + 19:00–22:00)",
     notes: [
       "Paid in full by PayPal once we confirm your instructor — nothing to pay on the day",
       "Gloves are extra — ₩20,000 a pair from us, or bring your own",
@@ -74,9 +74,9 @@ const TXT = {
   zh: {
     eyebrow: "VIP COURSE · FOR VISITORS",
     title: "VIP 课程",
-    desc: "人来就行。专属教练陪你滑满7小时——缆车票、装备、头盔和高级滑雪服在你到达时都已备好。不用排队买票，不用排队租装备。",
+    desc: "人来就行。专属教练陪你滑一整天——缆车票、装备、头盔和高级滑雪服在你到达时都已备好。不用排队买票，不用排队租装备。",
     lessonTitle: "课程",
-    lesson: ["专属教练7小时（1~3人）", "无线耳机边滑边指导", "课程照片·视频发到手机", "一餐 + 维瓦尔第公园外部教学许可"],
+    lesson: ["专属教练陪滑一整天（1~3人）· 一日 3小时30分 + 3小时30分 · 夜间 3小时30分 + 3小时", "无线耳机边滑边指导", "课程照片·视频发到手机", "一餐 + 维瓦尔第公园外部教学许可"],
     gearTitle: "缆车票和装备——全部为你备好",
     gear: [
       ["🎫", "缆车票", "7小时"],
@@ -101,7 +101,7 @@ const TXT = {
     priceTitle: "VIP 课程价格（整组）",
     ex: ["1人", "2人", "3人"],
     same: "平日·周末·节假日同价 · 成人和儿童同价",
-    times: "可选一日（08:40集合）或夜间（13:30集合）",
+    times: "可选一日（08:40集合 · 09:00~12:30 + 13:00~16:30）或夜间（13:40集合 · 14:00~17:30 + 19:00~22:00）",
     notes: ["确认教练后通过 PayPal 支付全款 — 上课当天无需再付", "手套另购 ₩20,000/副，也可自备", "预约后请告诉我们每个人的身高和鞋码", "4人以上请咨询团体价格"],
     cta: "预约 VIP 课程",
     ask: "下一页已自动选好 VIP，只需选择一日或夜间。我们会在24小时内确认教练，然后发送 PayPal 全款付款请求。",

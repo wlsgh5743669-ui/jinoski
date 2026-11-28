@@ -136,7 +136,7 @@ const formatWon = (n: number) => n.toLocaleString("en-US");
 const VIP_PANEL = {
   en: {
     title: "You're booking a VIP Lesson",
-    sub: "7 hours with your own instructor — lift ticket, gear, helmet and ski wear ready when you arrive.",
+    sub: "A full day with your own instructor — lift ticket, gear, helmet and ski wear ready when you arrive.",
     inc: ["Lift ticket · 7 hours", "Skis or snowboard + boots · 8 hours", "Visor helmet (goggles built in)", "Premium ski jacket & pants", "Ski socks — yours to keep"],
     gloves: "Gloves not included — ₩20,000 a pair, or bring your own",
     priceTitle: "Price for your whole group",
@@ -152,7 +152,7 @@ const VIP_PANEL = {
   },
   zh: {
     title: "您正在预约 VIP 课程",
-    sub: "专属教练7小时 — 缆车票、装备、头盔和滑雪服在您到达前都已备好。",
+    sub: "专属教练陪滑一整天 — 缆车票、装备、头盔和滑雪服在您到达前都已备好。",
     inc: ["缆车票 · 7小时", "双板或单板 + 雪鞋 · 8小时", "护目镜一体头盔（无需雪镜）", "高级滑雪服上衣+裤子", "滑雪袜 — 赠送"],
     gloves: "不含手套 — ₩20,000/副，也可自备",
     priceTitle: "整组价格",

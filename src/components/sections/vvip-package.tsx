@@ -56,7 +56,7 @@ const TXT = {
         ],
       },
     ] as { name: string; days: Day[] }[],
-    full: "Full Care day — 7-hour lesson, Day (meet 08:40) or Night (meet 13:30), meal included",
+    full: "Full Care day — Day (meet 08:40 · 3h30 morning + 3h30 afternoon) or Night (meet 13:40 · 3h30 afternoon + 3h night), meal included",
     half: "Half day — 4-hour lesson, morning or afternoon, lunch included if you'd like it",
     everyTitle: "Every day",
     every: [
@@ -114,7 +114,7 @@ const TXT = {
         ],
       },
     ] as { name: string; days: Day[] }[],
-    full: "Full Care 日 — 7小时课程，一日（08:40集合）或夜间（13:30集合），含一餐",
+    full: "Full Care 日 — 一日（08:40集合 · 上午3小时30分 + 下午3小时30分）或夜间（13:40集合 · 下午3小时30分 + 夜间3小时），含一餐",
     half: "半天 — 4小时课程，上午或下午，想吃午餐也免费提供",
     everyTitle: "每天包含",
     every: ["整节课都是你的专属教练", "课程时间内的缆车票、滑雪板或单板 + 雪鞋", "护目镜头盔、高级滑雪服", "课程照片·视频发到手机", "维瓦尔第园区内免费送达服务"],

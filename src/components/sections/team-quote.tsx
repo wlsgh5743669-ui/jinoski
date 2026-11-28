@@ -62,9 +62,9 @@ const TIMES: Record<Len, { label: string; time: string }[]> = {
     { label: "오전", time: "09:00~12:30" },
     { label: "오후", time: "13:00~16:30" },
   ],
-  // 나이트 풀케어: 13:30 미팅 · 오후 4시간 + 저녁·정설 + 야간 3시간
+  // 나이트 풀케어 (대표 11-29 「2시부터 3시간반」「5시반까지」): 13:40 미팅 · 오후 3시간 30분 + 저녁·정설 + 야간 3시간
   nc: [
-    { label: "오후", time: "13:30~17:30" },
+    { label: "오후", time: "14:00~17:30" },
     { label: "야간", time: "19:00~22:00" },
   ],
 };
@@ -733,7 +733,7 @@ export function TeamQuote() {
       const fc = d.len === "fc" || d.len === "nc";
       return {
         date: `${d.day}일차${startDate ? ` ${addDays(startDate, d.day - 1)}` : ""}`,
-        lessonLabel: !d.slots.length ? "" : fc ? `${LEN_LABEL[d.len]} 7시간` : `${LEN_LABEL[d.len]}${d.slots.length > 1 ? ` ×${d.slots.length}` : ""}`,
+        lessonLabel: !d.slots.length ? "" : fc ? `${LEN_LABEL[d.len]} ${d.len === "nc" ? "3시간 30분+3시간" : "3시간 30분×2"}` : `${LEN_LABEL[d.len]}${d.slots.length > 1 ? ` ×${d.slots.length}` : ""}`,
         lesson, lift, liftLabel: t ? `${t}시간` : "", rent, rentLabel: t && rent ? `${RENTAL_H[t]}시간` : "",
         helm, helmLabel: helm ? (x.helmet === 2 ? "바이저" : "기본") : "",
         total: 0,
@@ -1302,8 +1302,8 @@ export function TeamQuote() {
                             </div>
                             <p className="mt-1.5">
                               {p.len === "nc"
-                                ? "13:30 미팅 · 오후 4시간 + 정설 후 야간 3시간 = 레슨 7시간 · 저녁 식사·사진·영상·패찰 포함"
-                                : "08:40 미팅 · 오전 3시간 30분 + 오후 3시간 30분 = 레슨 7시간 · 점심 식사·사진·영상·패찰 포함"}
+                                ? "13:40 미팅 · 오후 3시간 30분(14:00~17:30) + 정설 후 야간 3시간(19:00~22:00) · 저녁 식사·사진·영상·패찰 포함"
+                                : "08:40 미팅 · 오전 3시간 30분(09:00~12:30) + 오후 3시간 30분(13:00~16:30) · 점심 식사·사진·영상·패찰 포함"}
                             </p>
                             {people > 0 && (
                               <p className="mt-0.5 font-bold">
@@ -2352,7 +2352,7 @@ function PriceGuide({ prices, people, rec: recIn }: { prices: { table: Record<Le
           </table>
         </div>
         <p className="mt-2 text-[12.5px] leading-relaxed text-snow-600">
-          + 패찰(강습 허가권) 1인 {lens.map((l) => `${LEN_LABEL[l]} ${won(prices.pass[l])}`).join(" · ")} — 견적에 자동으로 포함돼요 · 7시간 풀케어(원데이·나이트)는 식사·사진·영상·패찰 포함
+          + 패찰(강습 허가권) 1인 {lens.map((l) => `${LEN_LABEL[l]} ${won(prices.pass[l])}`).join(" · ")} — 견적에 자동으로 포함돼요 · 풀케어(원데이·나이트)는 식사·사진·영상·패찰 포함
         </p>
       </div>
       <div className="border-t border-snow-300/60 pt-3">

@@ -267,7 +267,7 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
     icon: "🎿",
     name: "One Day Full Care",
     tagline: "From morning meeting to final photos — a full premium day, start to finish.",
-    duration: "7h of lessons",
+    duration: "3h30 morning + 3h30 afternoon",
     rows: [
       { people: "1p", price: "550,000 KRW" },
       { people: "2p", price: "700,000 KRW" },
@@ -322,7 +322,7 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
       },
     ],
     included: [
-      "7 hours of premium lessons (plus meal break)",
+      "3h30 morning + 3h30 afternoon of premium lessons (plus meal break)",
       "Intensive morning + afternoon coaching",
       "Personalized curriculum",
       "Photo & video shoot",
@@ -336,8 +336,8 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
     name: "Night Full Care",
     tagline: "A premium night lesson on the best snow, right after grooming.",
     description:
-      "JinoSki's Night Full Care is a premium program with 7 hours of lessons running from afternoon into night. Build fundamentals in the afternoon, then experience an even more refined lesson on freshly groomed snow at night.",
-    duration: "7h of lessons",
+      "JinoSki's Night Full Care is a premium program running from afternoon into night (3h30 afternoon + 3h night). Build fundamentals in the afternoon, then experience an even more refined lesson on freshly groomed snow at night.",
+    duration: "3h30 afternoon + 3h night",
     rows: [
       { people: "1p", price: "550,000 KRW" },
       { people: "2p", price: "700,000 KRW" },
@@ -346,7 +346,7 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
     priceNote: "Includes the Vivaldi Park lesson permit fee.",
     schedule: [
       {
-        time: "13:30",
+        time: "13:40",
         title: "Meeting & Gear Check",
         items: [
           "Meet your instructor",
@@ -356,8 +356,8 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
         ],
       },
       {
-        time: "13:30 – 17:30",
-        title: "Afternoon Lesson (4h)",
+        time: "14:00 – 17:30",
+        title: "Afternoon Lesson (3h 30m)",
         items: [
           "Improve stance and balance",
           "1:1 personalized lesson",
@@ -395,7 +395,7 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
       },
     ],
     included: [
-      "7 hours of premium lessons (plus meal break)",
+      "3h30 afternoon + 3h night of premium lessons (plus meal break)",
       "Intensive afternoon + night coaching",
       "Personalized curriculum",
       "Photo & video shoot",
@@ -478,7 +478,7 @@ const faq: SiteContent["faq"] = [
   {
     question: "What are the lesson times?",
     answer:
-      "Lessons run in the following time slots.\n\n2-hour lessons\n· Morning 09:00–11:00 / 11:00–13:00\n· Afternoon 13:20–15:20 / 15:30–17:30\n· Night 19:00–21:00\n\n3-hour lessons: 09:00–12:00 / 13:20–16:20 / 19:00–22:00\n4-hour lessons: 09:00–13:00 / 13:20–17:20 / 19:00–23:00\n\nWe also offer One Day Full Care (meet 08:40 – 16:30) and Night Full Care (meet 13:30 – 22:00).",
+      "Lessons run in the following time slots.\n\n2-hour lessons\n· Morning 09:00–11:00 / 11:00–13:00\n· Afternoon 13:20–15:20 / 15:30–17:30\n· Night 19:00–21:00\n\n3-hour lessons: 09:00–12:00 / 13:20–16:20 / 19:00–22:00\n4-hour lessons: 09:00–13:00 / 13:20–17:20 / 19:00–23:00\n\nWe also offer One Day Full Care (meet 08:40 – 16:30) and Night Full Care (meet 13:40 · 14:00–17:30 + 19:00–22:00).",
   },
   {
     question: "Can I take a lesson without my own equipment?",
@@ -1080,8 +1080,8 @@ const programLabels: SiteContent["programLabels"] = {
   "2h": "2-Hour Lesson",
   "3h": "3-Hour Lesson",
   "4h": "4-Hour Lesson",
-  "one-day": "One Day Full Care (7h)",
-  night: "Night Full Care (7h)",
+  "one-day": "One Day Full Care (3h30 morning + 3h30 afternoon)",
+  night: "Night Full Care (3h30 afternoon + 3h night)",
   "junior-a": "Junior Badge Test · Levels 1–6",
   "junior-b": "Junior Badge Test · Levels 7–10",
 };
@@ -1183,11 +1183,11 @@ const bookingWizard: SiteContent["bookingWizard"] = {
     "Lesson permit fee",
     "Enter your booking details",
   ],
-  fullCareGroupLabel: "Full Care (7-hour full-day lesson)",
+  fullCareGroupLabel: "Full Care (full-day lesson)",
   fullCareInfo: {
-    groupDescription: "A 7-hour premium lesson with your instructor all day · meal, photo/video and lesson permit included",
-    oneDay: "Meet at 08:40 · 3h30 morning + 3h30 afternoon = 7 hours of lessons (ends 16:30) · lunch, photo/video and lesson permit included",
-    night: "Meet at 13:30 · 4h afternoon + 3h night lesson = 7 hours on fresh groomed snow (ends 22:10–22:20) · dinner, photo/video and lesson permit included",
+    groupDescription: "A premium lesson with your instructor all day · meal, photo/video and lesson permit included",
+    oneDay: "Meet at 08:40 · 3h30 morning (09:00–12:30) + 3h30 afternoon (13:00–16:30) · ends 16:30 · lunch, photo/video and lesson permit included",
+    night: "Meet at 13:40 · 3h30 afternoon (14:00–17:30) + 3h night on fresh groomed snow (19:00–22:00) · ends 22:00 · dinner, photo/video and lesson permit included",
     scheduleTitle: "How your day goes",
     scheduleNote: "Times may shift slightly depending on weather, slope conditions and how you feel.",
   },
@@ -1215,8 +1215,8 @@ const bookingWizard: SiteContent["bookingWizard"] = {
     reviewTitle: "Your selection",
   },
   fixedTimeNote: {
-    oneDay: "Starts at 08:40 (7 hours of lessons)",
-    night: "Starts at 13:30 (7 hours of lessons)",
+    oneDay: "Starts at 08:40 (3h30 morning + 3h30 afternoon)",
+    night: "Starts at 13:40 (3h30 afternoon + 3h night)",
   },
   fixedTimeDisabledNote: "This program starts at a fixed time.",
   liftPassExplainer:
@@ -1401,12 +1401,12 @@ const pageMeta = {
   lessons: {
     title: "Ski & Snowboard Lesson Programs at Vivaldi Park",
     description:
-      "JinoSki lesson types — 2-hour beginner to advanced classes, 7-hour One Day and Night Full Care days, and kids ski or snowboard lessons from age 4 at Vivaldi Park, Korea.",
+      "JinoSki lesson types — 2-hour beginner to advanced classes, full-day One Day and Night Full Care, and kids ski or snowboard lessons from age 4 at Vivaldi Park, Korea.",
   },
   pricing: {
     title: "Ski & Snowboard Lesson Prices",
     description:
-      "JinoSki prices: 2-hour lesson ₩140,000 (1), ₩200,000 (2), ₩240,000 (3). 3h, 4h and 7h Full Care rates, permit ₩25,000, lift & rental 30% off.",
+      "JinoSki prices: 2-hour lesson ₩140,000 (1), ₩200,000 (2), ₩240,000 (3). 3h, 4h and Full Care rates, permit ₩25,000, lift & rental 30% off.",
   },
   instructor: {
     title: "JinoSki Instructors",

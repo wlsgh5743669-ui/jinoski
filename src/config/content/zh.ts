@@ -263,7 +263,7 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
     icon: "🎿",
     name: "One Day Full Care",
     tagline: "从见面到拍摄，满满当当的一整天高端单日课程",
-    duration: "课程7小时",
+    duration: "上午3小时30分 + 下午3小时30分",
     rows: [
       { people: "1p", price: "550,000韩元" },
       { people: "2p", price: "700,000韩元" },
@@ -298,7 +298,7 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
       },
     ],
     included: [
-      "7小时高端课程（不含用餐时间）",
+      "上午·下午各3小时30分高端课程（不含用餐时间）",
       "上午+下午集中指导",
       "个性化课程安排",
       "拍摄照片与视频",
@@ -312,8 +312,8 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
     name: "Night Full Care",
     tagline: "在压雪后最佳雪质中体验的高端夜间课程",
     description:
-      "JinoSki 的 Night Full Care 是从下午延续到夜晚的7小时课程高端项目。下午打好基础与姿势，压雪之后在最佳雪质中体验更加精进的课程。",
-    duration: "课程7小时",
+      "JinoSki 的 Night Full Care 是从下午延续到夜晚的高端项目（下午3小时30分 + 夜间3小时）。下午打好基础与姿势，压雪之后在最佳雪质中体验更加精进的课程。",
+    duration: "下午3小时30分 + 夜间3小时",
     rows: [
       { people: "1p", price: "550,000韩元" },
       { people: "2p", price: "700,000韩元" },
@@ -322,13 +322,13 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
     priceNote: "已包含大明滑雪场教学许可证（挂牌）费用。",
     schedule: [
       {
-        time: "13:30",
+        time: "13:40",
         title: "见面及装备检查",
         items: ["与教练见面", "装备及安全检查", "确认课程目标与水平", "个性化课程说明"],
       },
       {
-        time: "13:30 ~ 17:30",
-        title: "下午课程（4小时）",
+        time: "14:00 ~ 17:30",
+        title: "下午课程（3小时30分）",
         items: [
           "提升基础姿势与平衡感",
           "个人专属课程",
@@ -361,7 +361,7 @@ const fullCarePrograms: SiteContent["fullCarePrograms"] = [
       },
     ],
     included: [
-      "7小时高端课程（不含用餐时间）",
+      "下午3小时30分 + 夜间3小时高端课程（不含用餐时间）",
       "下午+压雪后夜间集中指导",
       "个性化课程安排",
       "拍摄照片与视频",
@@ -441,7 +441,7 @@ const faq: SiteContent["faq"] = [
   {
     question: "课程时间是怎样的？",
     answer:
-      "各类课程时段如下：\n\n2小时课程\n· 上午 09:00~11:00 / 11:00~13:00\n· 下午 13:20~15:20 / 15:30~17:30\n· 夜间 19:00~21:00\n\n3小时课程：09:00~12:00 / 13:20~16:20 / 19:00~22:00\n4小时课程：09:00~13:00 / 13:20~17:20 / 19:00~23:00\n\n另有全天全程陪护（08:40集合~16:30）和夜间全程陪护（13:30集合~22:00）。",
+      "各类课程时段如下：\n\n2小时课程\n· 上午 09:00~11:00 / 11:00~13:00\n· 下午 13:20~15:20 / 15:30~17:30\n· 夜间 19:00~21:00\n\n3小时课程：09:00~12:00 / 13:20~16:20 / 19:00~22:00\n4小时课程：09:00~13:00 / 13:20~17:20 / 19:00~23:00\n\n另有全天全程陪护（08:40集合~16:30）和夜间全程陪护（13:40集合 · 14:00~17:30 + 19:00~22:00）。",
   },
   {
     question: "没有装备也能上课吗？",
@@ -1041,8 +1041,8 @@ const programLabels: SiteContent["programLabels"] = {
   "2h": "2小时课程",
   "3h": "3小时课程",
   "4h": "4小时课程",
-  "one-day": "One Day Full Care（7小时）",
-  night: "Night Full Care（7小时）",
+  "one-day": "One Day Full Care（上午·下午各3小时30分）",
+  night: "Night Full Care（下午3小时30分 + 夜间3小时）",
   "junior-a": "青少年技术等级 1~6级",
   "junior-b": "青少年技术等级 7~10级",
 };
@@ -1144,11 +1144,11 @@ const bookingWizard: SiteContent["bookingWizard"] = {
     "教学许可证费用说明",
     "请填写预约人信息",
   ],
-  fullCareGroupLabel: "Full Care（7小时全天课程）",
+  fullCareGroupLabel: "Full Care（全天课程）",
   fullCareInfo: {
-    groupDescription: "教练全天专属的7小时高端课程 · 含餐食、照片/视频拍摄及教学许可证",
-    oneDay: "08:40 见面 · 上午3小时30分 + 下午3小时30分 = 课程7小时 · 16:30结束 · 含午餐、照片/视频拍摄及教学许可证",
-    night: "13:30 见面 · 下午4小时 + 压雪后夜间3小时 = 课程7小时 · 22:10~22:20结束 · 含晚餐、照片/视频拍摄及教学许可证",
+    groupDescription: "教练全天专属的高端课程 · 含餐食、照片/视频拍摄及教学许可证",
+    oneDay: "08:40 见面 · 上午3小时30分（09:00~12:30）+ 下午3小时30分（13:00~16:30）· 16:30结束 · 含午餐、照片/视频拍摄及教学许可证",
+    night: "13:40 见面 · 下午3小时30分（14:00~17:30）+ 压雪后夜间3小时（19:00~22:00）· 22:00结束 · 含晚餐、照片/视频拍摄及教学许可证",
     scheduleTitle: "当天流程",
     scheduleNote: "具体时间可能根据天气、雪道状况及学员状态略有调整。",
   },
@@ -1176,8 +1176,8 @@ const bookingWizard: SiteContent["bookingWizard"] = {
     reviewTitle: "您的选择",
   },
   fixedTimeNote: {
-    oneDay: "08:40 开始见面（课程7小时）",
-    night: "13:30 开始见面（课程7小时）",
+    oneDay: "08:40 开始见面（上午·下午各3小时30分）",
+    night: "13:40 开始见面（下午3小时30分 + 夜间3小时）",
   },
   fixedTimeDisabledNote: "该项目将于固定时间开始。",
   liftPassExplainer:
@@ -1355,12 +1355,12 @@ const pageMeta = {
   lessons: {
     title: "大明滑雪场双板·单板课程项目",
     description:
-      "JinoSki 课程种类 —— 入门·初级·中级·高级2小时课程，7小时一日·夜间全程课程，以及4岁起的儿童双板·单板课程，均在韩国大明维瓦尔第滑雪场进行。",
+      "JinoSki 课程种类 —— 入门·初级·中级·高级2小时课程，一日·夜间全程课程，以及4岁起的儿童双板·单板课程，均在韩国大明维瓦尔第滑雪场进行。",
   },
   pricing: {
     title: "滑雪课程价格",
     description:
-      "JinoSki 价格 —— 2小时课程 1人₩140,000、2人₩200,000、3人₩240,000；3小时、4小时及7小时全程课程价格；教学许可（挂牌）2小时₩25,000；缆车票·装备租赁7折。",
+      "JinoSki 价格 —— 2小时课程 1人₩140,000、2人₩200,000、3人₩240,000；3小时、4小时及全程课程价格；教学许可（挂牌）2小时₩25,000；缆车票·装备租赁7折。",
   },
   instructor: {
     title: "JinoSki 教练团队介绍",
