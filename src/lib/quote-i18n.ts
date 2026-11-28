@@ -20,6 +20,10 @@ const NUMW_EN = ["", "one", "two", "three", "four", "five"];
 const TEAM_N: Record<string, number> = { 한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6 };
 
 const RULES: Rule[] = [
+  // 리프트 고정 안내 (대표 11-28) — 짧은 규칙보다 먼저
+  ["하루 강습 1번은 5시간권 · 2번·풀케어는 7시간권으로 준비해요 · 장비는 1시간 더 (5시간 → 장비 6시간)", "One lesson a day gets a 5-hour ticket · two lessons or Full Care get a 7-hour ticket · rental is 1 hour longer (5h → 6h rental)", "每天1节课配5小时票 · 2节课或全程陪滑配7小时票 · 装备多1小时（5小时 → 装备6小时）"],
+  ["날짜별 리프트", "Lift by day", "每日缆车"],
+  ["리프트·장비도 필요하세요?", "Need lift tickets & rental too?", "还需要缆车票和装备吗？"],
   // 11-25 전체 점검에서 남은 한국어 · 중국어 화면도 영어로 (대표 「중국어 버전은 영어로」)
   ["현장에서 리프트권·장비·헬멧을 이대로 준비해 드려요", "We'll have lift tickets, gear and helmets ready on site exactly as listed", "We'll have lift tickets, gear and helmets ready on site exactly as listed"],
   ["📋 날짜별 준비표", "📋 Prep list by date", "📋 Prep list by date"],
@@ -130,7 +134,8 @@ const RULES: Rule[] = [
   ["✓ 강습 포함", "✓ Lesson included", "✓ 含课程"],
   ["헬멧은 수업 있는 날 기준 · 할인 제외 (기본 5,000원 · 바이저 15,000원)", "Helmets are per lesson day · not discounted (basic ₩5,000 · visor ₩15,000)", "头盔按上课天数计 · 不打折（普通₩5,000 · 带护目镜₩15,000）"],
   ["· 수업 시간표에 맞춰 자동 추천", "· recommended from your lesson times", "· 按课程时间自动推荐"],
-  ["장비는 리프트보다 1시간 길게 자동으로 맞춰요 (6시간 → 장비 7시간)", "Rental is automatically 1 hour longer than the lift ticket (6h → 7h rental)", "装备时间自动比缆车多1小时（6小时 → 装备7小时）"],
+  ["· 수업 시간표에 맞춰 자동", "· set from your lesson times", "· 按课程时间自动安排"],
+  ["장비는 리프트보다 1시간 길게 자동으로 맞춰요 (5시간 → 장비 6시간)", "Rental is automatically 1 hour longer than the lift ticket (5h → 6h rental)", "装备时间自动比缆车多1小时（5小时 → 装备6小时）"],
   ["이날은 리프트·장비 안 써요", "No lift or rental this day", "当天不需要缆车和装备"],
   ["의류는 제휴 렌탈샵 안내 드립니다.^^", "Ski wear: we'll recommend our partner rental shop.", "滑雪服：我们会介绍合作租赁店。"],
   ["패찰 포함 · 매 수업 사진·영상 무료", "Lesson permit included · free photos & video every lesson", "含教学许可 · 每节课免费拍照录像"],
@@ -335,6 +340,7 @@ const RULES: Rule[] = [
   ["안 씀", "None", "不用"],
   [" 추천", " recommended", " 推荐"],
   ["추천", "Recommended", "推荐"],
+  ["자동", "auto", "自动"],
   ["날짜 미정", "Date TBD", "日期未定"],
   ["당일", "Single day", "当日"],
   ["이전 달", "Previous month", "上个月"],

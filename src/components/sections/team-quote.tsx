@@ -298,12 +298,9 @@ export function TeamQuote() {
       });
       setPersons(list);
     }
-    // 날짜별 시간권 dt=a-7-0 (a 자동 · 0 안 씀) — 예전 링크 tk=7 은 모든 날 같은 시간권
+    // 날짜별 리프트 dt=a-a-0 (a 자동 · 0 안 씀) — 이번 시즌은 시간권 고정이라 예전 링크의 3·5·6·7(·tk)은 모두 자동으로 읽어요
     const dt = q.get("dt");
-    const tk0 = Number(q.get("tk"));
-    // 26/27 시즌 3시간권 없음 → 예전 링크의 3은 자동(수업에 맞춰)으로 읽어요
-    if (dt) setDayTickets(dt.split("-").map((x) => ([0, 5, 6, 7].includes(Number(x)) && x !== "" ? (Number(x) as TicketHours | 0) : undefined)));
-    else if ([5, 6, 7].includes(tk0)) setDayTickets(Array.from({ length: d || 1 }, () => tk0 as TicketHours));
+    if (dt) setDayTickets(dt.split("-").map((x) => (x === "0" ? 0 : undefined)));
     if (q.get("view") === "all" && a + k > 0) setAutoView(true);
     // 🛠 관리자 고치기 서명 (ik 문의 키 · ie 만료 · is 서명) — 읽고 나면 주소창에서 지워요 (이 주소를 손님에게 보내도 안 따라가게)
     const ik = q.get("ik"), ie = Number(q.get("ie")), is = q.get("is");
@@ -375,7 +372,7 @@ export function TeamQuote() {
     ].filter(Boolean).join(" + ");
   })();
   void maxPerDay;
-  /** 그날 수업에 맞는 리프트 추천: 2번(풀케어 포함) → 7시간, 1번(2·3·4시간) → 5시간, 수업 없는 날 → 안 씀 (26/27 시즌 3시간권 없음) */
+  /** 그날 수업에 맞춘 리프트 (이번 시즌 고정 · 대표 11-28): 2번·풀케어 → 7시간, 1번(2·3·4시간) → 5시간, 수업 없는 날 → 안 씀 */
   const autoTicket = (i: number): TicketHours | 0 => {
     const n = schedule[i]?.slots.length ?? 0;
     return n >= 2 ? 7 : n === 1 ? (isFC(schedule[i].len) ? 7 : 5) : 0;
@@ -389,7 +386,7 @@ export function TeamQuote() {
   };
   const RENTAL_H: Record<TicketHours, number> = { 5: 6, 6: 7, 7: 8 };
   const ticketText = (t: TicketHours | 0) => (t ? `리프트 ${t}시간` : "안 씀");
-  function setDayTicket(i: number, t: TicketHours | 0) {
+  function setDayTicket(i: number, t: 0 | undefined) {
     setDayTickets(() => Array.from({ length: days }, (_, j) => (j === i ? t : dayTickets[j])));
   }
   const lessonDays = schedule.filter((d) => d.slots.length > 0).length;
@@ -1523,9 +1520,9 @@ export function TeamQuote() {
                 {extras.length > 0 && (
                   <div className="rounded-2xl border border-snow-300/60 p-4">
                     <p className="text-[15px] font-bold text-ink-900">
-                      날짜별 리프트 <span className="text-[12.5px] font-medium text-snow-500">· 수업 시간표에 맞춰 자동 추천</span>
+                      날짜별 리프트 <span className="text-[12.5px] font-medium text-snow-500">· 수업 시간표에 맞춰 자동</span>
                     </p>
-                    <p className="mt-0.5 text-[12.5px] text-snow-500">장비는 리프트보다 1시간 길게 자동으로 맞춰요 (3시간 → 장비 4시간)</p>
+                    <p className="mt-0.5 text-[12.5px] text-snow-500">하루 강습 1번은 5시간권 · 2번·풀케어는 7시간권으로 준비해요 · 장비는 1시간 더 (5시간 → 장비 6시간)</p>
                     <ul className="mt-3 flex flex-col gap-2.5">
                       {schedule.map((d, i) => {
                         const cur = ticketOf(i);
@@ -1546,11 +1543,11 @@ export function TeamQuote() {
                               </span>
                             </p>
                             <div className="mt-1.5 flex flex-wrap gap-1.5">
-                              {([...TICKET_HOURS, 0] as (TicketHours | 0)[]).map((t) => (
+                              {(rec ? ([[undefined, rec], [0, 0]] as const) : ([[0, 0]] as const)).map(([v, t]) => (
                                 <button
                                   key={t}
                                   type="button"
-                                  onClick={() => setDayTicket(i, t)}
+                                  onClick={() => setDayTicket(i, v)}
                                   aria-pressed={cur === t}
                                   className={cn(
                                     "rounded-full border px-3 py-1.5 text-[12.5px] font-semibold",
@@ -1558,7 +1555,7 @@ export function TeamQuote() {
                                   )}
                                 >
                                   {t ? `${t}시간` : "안 씀"}
-                                  {t === rec && t !== 0 && <span className={cn("ml-1 text-[11px]", cur === t ? "text-white/85" : "text-brand-500")}>추천</span>}
+                                  {t !== 0 && <span className={cn("ml-1 text-[11px]", cur === t ? "text-white/85" : "text-brand-500")}>자동</span>}
                                 </button>
                               ))}
                             </div>

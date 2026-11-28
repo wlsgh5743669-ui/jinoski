@@ -7,8 +7,11 @@ export const LIFT_RENTAL_DISCOUNT = 0.3;
 
 export type TicketHours = 5 | 6 | 7;
 
-/** 고르는 칸 순서 */
-export const TICKET_HOURS: TicketHours[] = [5, 6, 7];
+/**
+ * 이번 시즌 고정 (대표 11-28 「이번 시즌 다 고정으로」): 하루 1번 강습(2·3·4시간) → 5시간권 · 하루 2번·풀케어 → 7시간권.
+ * 손님이 시간권을 고르지 않아요. 6시간권은 가격표에만 남겨 둬요(요금 표에도 안 보임).
+ */
+export const TICKET_HOURS: TicketHours[] = [5, 7];
 
 export const LIFT_PRICES: Record<TicketHours, { adult: [number, number]; child: [number, number] }> = {
   5: { adult: [75000, 91000], child: [68000, 82000] },
