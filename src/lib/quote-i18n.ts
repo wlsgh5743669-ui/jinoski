@@ -130,7 +130,7 @@ const RULES: Rule[] = [
   ["✓ 강습 포함", "✓ Lesson included", "✓ 含课程"],
   ["헬멧은 수업 있는 날 기준 · 할인 제외 (기본 5,000원 · 바이저 15,000원)", "Helmets are per lesson day · not discounted (basic ₩5,000 · visor ₩15,000)", "头盔按上课天数计 · 不打折（普通₩5,000 · 带护目镜₩15,000）"],
   ["· 수업 시간표에 맞춰 자동 추천", "· recommended from your lesson times", "· 按课程时间自动推荐"],
-  ["장비는 리프트보다 1시간 길게 자동으로 맞춰요 (3시간 → 장비 4시간)", "Rental is automatically 1 hour longer than the lift ticket (3h → 4h rental)", "装备时间自动比缆车多1小时（3小时 → 装备4小时）"],
+  ["장비는 리프트보다 1시간 길게 자동으로 맞춰요 (6시간 → 장비 7시간)", "Rental is automatically 1 hour longer than the lift ticket (6h → 7h rental)", "装备时间自动比缆车多1小时（6小时 → 装备7小时）"],
   ["이날은 리프트·장비 안 써요", "No lift or rental this day", "当天不需要缆车和装备"],
   ["의류는 제휴 렌탈샵 안내 드립니다.^^", "Ski wear: we'll recommend our partner rental shop.", "滑雪服：我们会介绍合作租赁店。"],
   ["패찰 포함 · 매 수업 사진·영상 무료", "Lesson permit included · free photos & video every lesson", "含教学许可 · 每节课免费拍照录像"],

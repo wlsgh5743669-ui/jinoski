@@ -28,7 +28,7 @@ import { trackEvent } from "@/components/shared/analytics";
 import { useContent } from "@/lib/use-content";
 import { cn } from "@/lib/utils";
 import { DesignatedBanner, DesignatedPick, designatedName, designatedOf } from "@/components/sections/designated-pick";
-import { HOLIDAYS, LIFT_PRICES, LIFT_RENTAL_DISCOUNT, RENTAL_PRICES, SEASON_OPEN_DATE, type TicketHours } from "@/config/lift-rental";
+import { HOLIDAYS, LIFT_PRICES, LIFT_RENTAL_DISCOUNT, RENTAL_PRICES, SEASON_OPEN_DATE, TICKET_HOURS, type TicketHours } from "@/config/lift-rental";
 
 const KAKAO_NOTIFY_URL =
   process.env.NEXT_PUBLIC_KAKAO_NOTIFY_URL || "https://jinoski-notify.wlsgh5743669.workers.dev";
@@ -301,8 +301,9 @@ export function TeamQuote() {
     // 날짜별 시간권 dt=a-7-0 (a 자동 · 0 안 씀) — 예전 링크 tk=7 은 모든 날 같은 시간권
     const dt = q.get("dt");
     const tk0 = Number(q.get("tk"));
-    if (dt) setDayTickets(dt.split("-").map((x) => ([0, 3, 5, 7].includes(Number(x)) && x !== "a" ? (Number(x) as TicketHours | 0) : undefined)));
-    else if ([3, 5, 7].includes(tk0)) setDayTickets(Array.from({ length: d || 1 }, () => tk0 as TicketHours));
+    // 26/27 시즌 3시간권 없음 → 예전 링크의 3은 자동(수업에 맞춰)으로 읽어요
+    if (dt) setDayTickets(dt.split("-").map((x) => ([0, 5, 6, 7].includes(Number(x)) && x !== "" ? (Number(x) as TicketHours | 0) : undefined)));
+    else if ([5, 6, 7].includes(tk0)) setDayTickets(Array.from({ length: d || 1 }, () => tk0 as TicketHours));
     if (q.get("view") === "all" && a + k > 0) setAutoView(true);
     // 🛠 관리자 고치기 서명 (ik 문의 키 · ie 만료 · is 서명) — 읽고 나면 주소창에서 지워요 (이 주소를 손님에게 보내도 안 따라가게)
     const ik = q.get("ik"), ie = Number(q.get("ie")), is = q.get("is");
@@ -374,10 +375,10 @@ export function TeamQuote() {
     ].filter(Boolean).join(" + ");
   })();
   void maxPerDay;
-  /** 그날 수업에 맞는 리프트 추천: 2번 → 7시간, 2시간 1번 → 3시간, 3·4시간 1번 → 5시간, 수업 없는 날 → 안 씀 */
+  /** 그날 수업에 맞는 리프트 추천: 2번(풀케어 포함) → 7시간, 1번(2·3·4시간) → 5시간, 수업 없는 날 → 안 씀 (26/27 시즌 3시간권 없음) */
   const autoTicket = (i: number): TicketHours | 0 => {
     const n = schedule[i]?.slots.length ?? 0;
-    return n >= 2 ? 7 : n === 1 ? (schedule[i].len === "2h" ? 3 : 5) : 0;
+    return n >= 2 ? 7 : n === 1 ? (isFC(schedule[i].len) ? 7 : 5) : 0;
   };
   const ticketOf = (i: number): TicketHours | 0 => dayTickets[i] ?? autoTicket(i);
   /** 그날(주중/주말) 1인 할인가 */
@@ -386,7 +387,7 @@ export function TeamQuote() {
     const who = child ? "child" : "adult";
     return roundUp100((LIFT_PRICES[t][who][w] + (withRental ? RENTAL_PRICES[t][who][w] : 0)) * (1 - LIFT_RENTAL_DISCOUNT));
   };
-  const RENTAL_H: Record<TicketHours, number> = { 3: 4, 5: 6, 7: 8 };
+  const RENTAL_H: Record<TicketHours, number> = { 5: 6, 6: 7, 7: 8 };
   const ticketText = (t: TicketHours | 0) => (t ? `리프트 ${t}시간` : "안 씀");
   function setDayTicket(i: number, t: TicketHours | 0) {
     setDayTickets(() => Array.from({ length: days }, (_, j) => (j === i ? t : dayTickets[j])));
@@ -443,7 +444,7 @@ export function TeamQuote() {
       const t = ticketOf(d);
       if (!t) return { regular: 0, sale: 0 };
       const w = isWeekend(startDate, d) ? 1 : 0;
-      // 리프트 3시간 → 장비 4시간, 5시간 → 6시간, 7시간 → 8시간
+      // 리프트 5시간 → 장비 6시간, 6시간 → 7시간, 7시간 → 8시간
       const regular = LIFT_PRICES[t][who][w] + (withRental ? RENTAL_PRICES[t][who][w] : 0);
       return { regular, sale: roundUp100(regular * (1 - LIFT_RENTAL_DISCOUNT)) };
     });
@@ -1545,7 +1546,7 @@ export function TeamQuote() {
                               </span>
                             </p>
                             <div className="mt-1.5 flex flex-wrap gap-1.5">
-                              {([3, 5, 7, 0] as (TicketHours | 0)[]).map((t) => (
+                              {([...TICKET_HOURS, 0] as (TicketHours | 0)[]).map((t) => (
                                 <button
                                   key={t}
                                   type="button"
@@ -2401,9 +2402,9 @@ function PriceBoard() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/vivaldi-lift-rental-price.jpg"
-          alt="비발디파크 매표소 리프트·렌탈 요금표 — 리프트 3·5·7시간, 렌탈 4·6·8시간, 주중·주말공휴일, 대인·소인 요금"
+          alt="비발디파크 매표소 리프트·렌탈 요금표 — 리프트 5·6·7시간, 렌탈 6·7·8시간, 주중·주말공휴일, 대인·소인 요금"
           width={1200}
-          height={412}
+          height={400}
           loading="lazy"
           className="block h-auto w-full"
         />
@@ -2419,8 +2420,8 @@ function PriceBoard() {
 /** 지노스키 손님 30% 할인가 표 (리프트만 / 리프트+장비 · 주중·주말 · 대인·소인) */
 function DiscountTable() {
   const [mode, setMode] = useState<"lift" | "rental">("rental");
-  const hours: TicketHours[] = [3, 5, 7];
-  const RH: Record<TicketHours, number> = { 3: 4, 5: 6, 7: 8 };
+  const hours = TICKET_HOURS;
+  const RH: Record<TicketHours, number> = { 5: 6, 6: 7, 7: 8 };
   const sale = (h: TicketHours, who: "adult" | "child", w: 0 | 1) =>
     roundUp100((LIFT_PRICES[h][who][w] + (mode === "rental" ? RENTAL_PRICES[h][who][w] : 0)) * (1 - LIFT_RENTAL_DISCOUNT));
   const regular = (h: TicketHours, who: "adult" | "child", w: 0 | 1) =>

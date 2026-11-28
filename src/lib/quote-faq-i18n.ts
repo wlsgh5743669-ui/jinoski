@@ -28,7 +28,7 @@ export const QA_EN: QA[] = [
   },
   {
     q: "How many hours of lift ticket should I buy?",
-    a: "We recommend a 3-hour ticket for one 2-hour lesson a day, a 5-hour ticket for a 3-hour lesson, and a 7-hour ticket for two lessons a day. If your family wants to ride more after the lesson, choose the next longer ticket. One lift ticket per person per day.",
+    a: "We recommend a 5-hour ticket for one lesson a day (2, 3 or 4 hours) and a 7-hour ticket for two lessons a day or Full Care. From the 26/27 season Vivaldi Park has no 3-hour ticket, so you choose from 5, 6 and 7 hours. If your family wants to ride more after the lesson, choose the next longer ticket. One lift ticket per person per day.",
   },
   {
     q: "Up to what age is the child rate?",
@@ -95,7 +95,7 @@ export const QA_ZH: QA[] = [
   },
   {
     q: "缆车票应该买几小时的？",
-    a: "每天1次2小时课推荐3小时票，3小时课推荐5小时票，每天2次课推荐7小时票。课后想和家人多滑一会儿，可以选再长一级的票。缆车票每人每天1张。",
+    a: "每天1次课（2·3·4小时）推荐5小时票，每天2次课或全程陪滑推荐7小时票。26/27雪季起维瓦尔第公园取消3小时票，可在5·6·7小时票中选择。课后想和家人多滑一会儿，可以选再长一级的票。缆车票每人每天1张。",
   },
   {
     q: "儿童票到几岁？",

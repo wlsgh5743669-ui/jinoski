@@ -2076,10 +2076,9 @@ function timesText(n: number, content: SiteContent) {
   return l === "en" ? `× ${n} lessons` : l === "zh" ? `× ${n}节` : `× ${n}회`;
 }
 
-/** 강습 길이에 맞는 리프트권 (2시간→3시간권, 3·4시간→5시간권, 풀케어·하루 2번→7시간권) */
+/** 강습 길이에 맞는 리프트권 (하루 1번 2·3·4시간→5시간권, 풀케어·하루 2번→7시간권 · 26/27 시즌 3시간권 없음) */
 function ticketForProgram(program: string, sessions = 1): TicketHours {
   if (sessions >= 2) return 7;
-  if (program === "2h" || isJuniorProgram(program)) return 3;
   if (program === "one-day" || program === "night") return 7;
   return 5;
 }

@@ -22,9 +22,9 @@ const TXT = {
     h: (n: number) => `${n}시간`,
     rentH: (n: number) => `장비 ${n}시간`,
     notes: [
-      "장비는 리프트보다 1시간 길게 빌려드려요 (3시간권 → 장비 4시간)",
+      "장비는 리프트보다 1시간 길게 빌려드려요 (6시간권 → 장비 7시간)",
       "헬멧·스키복은 할인 제외 · 스키복은 제휴 렌탈샵을 안내해 드려요",
-      "강습 시간에 맞는 시간권을 추천해 드려요 (2시간 강습 → 3시간권)",
+      "강습 시간에 맞는 시간권을 추천해 드려요 (강습 1번 → 5시간권 · 2번·풀케어 → 7시간권)",
     ],
     cta: "우리 가족 리프트·장비 금액 계산하기 →",
     won: (n: number) => `${n.toLocaleString("ko-KR")}원`,
@@ -42,9 +42,9 @@ const TXT = {
     h: (n: number) => `${n}h`,
     rentH: (n: number) => `rental ${n}h`,
     notes: [
-      "Rental is 1 hour longer than the lift ticket (3h ticket → 4h rental)",
+      "Rental is 1 hour longer than the lift ticket (6h ticket → 7h rental)",
       "Helmets and ski wear are not discounted · we'll recommend our partner shop for ski wear",
-      "We'll recommend the right ticket for your lesson (2-hour lesson → 3-hour ticket)",
+      "We'll recommend the right ticket for your lesson (1 lesson → 5-hour ticket · 2 lessons or Full Care → 7-hour ticket)",
     ],
     cta: "Calculate lift & rental for your group →",
     won: (n: number) => `₩${n.toLocaleString("en-US")}`,
@@ -62,9 +62,9 @@ const TXT = {
     h: (n: number) => `${n}小时`,
     rentH: (n: number) => `装备${n}小时`,
     notes: [
-      "装备比缆车多1小时（3小时票 → 装备4小时）",
+      "装备比缆车多1小时（6小时票 → 装备7小时）",
       "头盔和滑雪服不打折 · 滑雪服可介绍合作租赁店",
-      "我们会按课程时间推荐合适的缆车票（2小时课程 → 3小时票）",
+      "我们会按课程时间推荐合适的缆车票（1节课 → 5小时票 · 2节课或全程陪滑 → 7小时票）",
     ],
     cta: "计算全家的缆车·装备费用 →",
     won: (n: number) => `₩${n.toLocaleString("en-US")}`,
@@ -79,7 +79,7 @@ export function LiftDiscountCard() {
   const T = TXT[l];
   const [who, setWho] = useState<"adult" | "child">("adult");
   const [w, setW] = useState<0 | 1>(0);
-  const hours: TicketHours[] = [3, 5, 7];
+  const hours: TicketHours[] = [5, 6, 7];
   const chip = (on: boolean) =>
     cn("rounded-full px-3.5 py-1.5 text-[13px] font-bold", on ? "bg-ink-900 text-white" : "bg-snow-100 text-ink-700");
   const price = (n: number) => (
