@@ -100,11 +100,19 @@ export const INSTRUCTOR_CARDS = {
       gender: "f",
       name: "구지율",
       years: "6년차",
-      certs: [{ label: "스키 레벨1" }, { label: "스키 티칭2" }],
+      certs: [{ label: "스키 레벨1" }, { label: "스키 티칭2" }, { label: "장애인스포츠지도사 2급" }, { label: "레크리에이션지도사 1급" }],
       got: "스키 레벨1 2025년",
       languages: "영어",
+      extra: "응급처치·CPR 자격",
       image: "/images/instructors/jiyul.jpg",
-      proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/jiyul-ski1.jpg" }, { label: "스키 티칭2", src: "/images/instructors/certs/jiyul-t2.jpg" }],
+      // 11-29 대표 「지율이 자격증 5개 다 넣어 줘」: 장애인스포츠지도사 2급(골볼·문체부 2025-12-05) · 한국실용레크리에이션지도사 1급(2023-06-12) · 캐나다 적십자 Standard First Aid & CPR/AED level C(2025-04-23~2028-04-22)
+      proofs: [
+        { label: "스키 레벨1", src: "/images/instructors/certs/jiyul-ski1.jpg" },
+        { label: "스키 티칭2", src: "/images/instructors/certs/jiyul-t2.jpg" },
+        { label: "장애인스포츠지도사 2급", src: "/images/instructors/certs/jiyul-para2.jpg" },
+        { label: "레크리에이션지도사 1급", src: "/images/instructors/certs/jiyul-rec1.jpg" },
+        { label: "응급처치·CPR", src: "/images/instructors/certs/jiyul-cpr.jpg" },
+      ],
     },
     {
       id: "hyoeun",
@@ -245,6 +253,9 @@ const CERT: Record<"en" | "zh", Record<string, string>> = {
     "일본 SAJ 공인 지도원": "SAJ Certified Instructor (Japan)",
     "SAJ 지도원": "SAJ Instructor",
     "CSIA 레벨1": "CSIA Level 1",
+    "장애인스포츠지도사 2급": "Para-Sports Instructor 2",
+    "레크리에이션지도사 1급": "Recreation Instructor 1",
+    "응급처치·CPR": "First Aid & CPR/AED",
   },
   zh: {
     "스키 레벨2": "双板 Level 2",
@@ -255,6 +266,9 @@ const CERT: Record<"en" | "zh", Record<string, string>> = {
     "일본 SAJ 공인 지도원": "日本 SAJ 认证指导员",
     "SAJ 지도원": "SAJ 指导员",
     "CSIA 레벨1": "CSIA Level 1",
+    "장애인스포츠지도사 2급": "残疾人体育指导员 2级",
+    "레크리에이션지도사 1급": "休闲娱乐指导师 1级",
+    "응급처치·CPR": "急救·CPR/AED",
   },
 };
 const ROLE: Record<"en" | "zh", Record<string, string>> = {
@@ -266,8 +280,8 @@ const LANG: Record<"en" | "zh", Record<string, string>> = {
   zh: { 영어: "英语", 일본어: "日语", 중국어: "中文" },
 };
 const EXTRA: Record<"en" | "zh", Record<string, string>> = {
-  en: { "EFR 응급처치 강사": "EFR First Aid Instructor", "응급처치 이수": "First aid trained" },
-  zh: { "EFR 응급처치 강사": "EFR 急救教练", "응급처치 이수": "已完成急救培训" },
+  en: { "EFR 응급처치 강사": "EFR First Aid Instructor", "응급처치 이수": "First aid trained", "응급처치·CPR 자격": "First Aid & CPR" },
+  zh: { "EFR 응급처치 강사": "EFR 急救教练", "응급처치 이수": "已完成急救培训", "응급처치·CPR 자격": "急救·CPR 证书" },
 };
 /** 이름 · 취득 연도 (자격 이름은 CERT 로 바꿔요) */
 const PEOPLE_TEXT: Record<"en" | "zh", Record<string, { name: string; got?: string }>> = {
