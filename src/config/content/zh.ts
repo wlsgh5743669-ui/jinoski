@@ -481,7 +481,7 @@ const faq: SiteContent["faq"] = [
   {
     question: "上课当天需要提前多久到？",
     answer:
-      "请至少提前30分钟到达。\n考虑到租装备和换衣服的时间，建议预留充足时间。",
+      "请在课程开始前20~30分钟到达。\n考虑到租装备和换衣服的时间，建议预留充足时间。",
   },
   {
     question: "应该穿什么？",
@@ -745,7 +745,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "srlo****",
     rating: 5,
-    lesson: "One Day Full Care（7小时）",
+    lesson: "One Day Full Care",
     category: "full",
     date: "2026.02.01",
     photo: "/images/reviews/review-fullcare-srlo.jpg",
@@ -755,7 +755,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "o_oa****",
     rating: 5,
-    lesson: "One Day Full Care（7小时）",
+    lesson: "One Day Full Care",
     category: "full",
     date: "2026.01.17",
     photo: "/images/reviews/review-fullcare-o_oa.jpg",
@@ -765,7 +765,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "n430***",
     rating: 5,
-    lesson: "One Day Full Care（7小时）",
+    lesson: "One Day Full Care",
     category: "full",
     date: "2025.12.09",
     photo: "/images/reviews/review-fullcare-n430.jpg",
@@ -775,7 +775,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "man1****",
     rating: 5,
-    lesson: "One Day Full Care（7小时）",
+    lesson: "One Day Full Care",
     category: "full",
     date: "2025.11.30",
     photo: "/images/reviews/review-fullcare-man1.jpg",

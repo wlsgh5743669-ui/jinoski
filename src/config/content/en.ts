@@ -518,7 +518,7 @@ const faq: SiteContent["faq"] = [
   {
     question: "How early should I arrive on the day?",
     answer:
-      "At least 30 minutes early.\nPlease allow extra time for equipment rental and changing.",
+      "20–30 minutes before your lesson starts.\nPlease allow extra time for equipment rental and changing.",
   },
   {
     question: "What should I wear?",
@@ -784,7 +784,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "srlo****",
     rating: 5,
-    lesson: "One Day Full Care (7h)",
+    lesson: "One Day Full Care",
     category: "full",
     date: "2026.02.01",
     photo: "/images/reviews/review-fullcare-srlo.jpg",
@@ -794,7 +794,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "o_oa****",
     rating: 5,
-    lesson: "One Day Full Care (7h)",
+    lesson: "One Day Full Care",
     category: "full",
     date: "2026.01.17",
     photo: "/images/reviews/review-fullcare-o_oa.jpg",
@@ -804,7 +804,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "n430***",
     rating: 5,
-    lesson: "One Day Full Care (7h)",
+    lesson: "One Day Full Care",
     category: "full",
     date: "2025.12.09",
     photo: "/images/reviews/review-fullcare-n430.jpg",
@@ -814,7 +814,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "man1****",
     rating: 5,
-    lesson: "One Day Full Care (7h)",
+    lesson: "One Day Full Care",
     category: "full",
     date: "2025.11.30",
     photo: "/images/reviews/review-fullcare-man1.jpg",

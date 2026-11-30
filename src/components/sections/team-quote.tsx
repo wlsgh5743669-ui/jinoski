@@ -1278,7 +1278,7 @@ export function TeamQuote() {
                             className="mt-2.5 w-full rounded-xl bg-rose-50 px-3 py-2 text-left text-[12.5px] leading-relaxed text-rose-700 ring-1 ring-rose-200"
                           >
                             💡 하루 2번이면 <b>원데이 풀케어 강추!</b> {LEN_LABEL[p.len ?? len]}×2번 ={" "}
-                            {won(usedSplit.reduce((a, size) => a + groupCost(size, p.len ?? len) * 2, 0))} → 풀케어 7시간 ={" "}
+                            {won(usedSplit.reduce((a, size) => a + groupCost(size, p.len ?? len) * 2, 0))} → 원데이 풀케어 ={" "}
                             <b>{won(usedSplit.reduce((a, size) => a + groupCost(size, "fc") * 2, 0))}</b> (패찰·점심 포함) · 눌러서 바꾸기
                           </button>
                         )}
@@ -2317,7 +2317,7 @@ function PriceGuide({ prices, people, rec: recIn }: { prices: { table: Record<Le
                 ))}
                 {hasFC && (
                   <th className="rounded-t-lg bg-rose-50 py-1 font-semibold text-rose-600">
-                    7시간
+                    종일
                     <span className="block text-[10.5px] font-bold">풀케어 강추</span>
                     <span className="block text-[10px] font-semibold text-rose-500">패찰·점심 포함</span>
                   </th>

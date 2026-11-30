@@ -516,7 +516,7 @@ const faq: SiteContent["faq"] = [
     question: "강습 당일 몇 분 전에 도착하면 되나요?",
     category: "당일 준비",
     answer:
-      "최소 30분 전에 도착해 주세요.\n장비 렌탈과 환복 시간을 고려하면 여유 있게 도착하시는 것을 추천드립니다.",
+      "레슨 시작 20~30분 전까지 도착해 주세요.\n장비 렌탈과 환복 시간을 고려하면 여유 있게 도착하시는 것을 추천드립니다.",
   },
   {
     question: "어떤 복장을 준비해야 하나요?",
@@ -791,7 +791,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "srlo****",
     rating: 5,
-    lesson: "원데이 풀케어 (7시간)",
+    lesson: "원데이 풀케어",
     category: "full",
     date: "2026.02.01",
     photo: "/images/reviews/review-fullcare-srlo.jpg",
@@ -801,7 +801,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "o_oa****",
     rating: 5,
-    lesson: "원데이 풀케어 (7시간)",
+    lesson: "원데이 풀케어",
     category: "full",
     date: "2026.01.17",
     photo: "/images/reviews/review-fullcare-o_oa.jpg",
@@ -811,7 +811,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "n430***",
     rating: 5,
-    lesson: "원데이 풀케어 (7시간)",
+    lesson: "원데이 풀케어",
     category: "full",
     date: "2025.12.09",
     photo: "/images/reviews/review-fullcare-n430.jpg",
@@ -821,7 +821,7 @@ const reviews: SiteContent["reviews"] = [
   {
     name: "man1****",
     rating: 5,
-    lesson: "원데이 풀케어 (7시간)",
+    lesson: "원데이 풀케어",
     category: "full",
     date: "2025.11.30",
     photo: "/images/reviews/review-fullcare-man1.jpg",
