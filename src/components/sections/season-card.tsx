@@ -8,6 +8,7 @@ import { trackEvent } from "@/components/shared/analytics";
 import { ConsentBox, marketingTag } from "@/components/shared/consent-box";
 import { attributionText } from "@/components/shared/attribution";
 import { cn } from "@/lib/utils";
+import { SaveContact } from "@/components/shared/save-contact";
 import { GuideCards, SEASON_LINK_CARDS } from "@/components/shared/guide-cards";
 
 type Hrs = "2h" | "3h";
@@ -261,6 +262,7 @@ export function SeasonView() {
         <div className="mt-8 rounded-2xl bg-violet-50 px-5 py-6 text-center ring-1 ring-violet-200">
           <p className="text-[17px] font-bold text-ink-900">✅ 상담 신청이 접수됐어요</p>
           <p className="mt-1.5 text-[14px] text-snow-600">목표와 원하는 날짜를 듣고 일정을 같이 짜드릴게요. 곧 연락드려요!</p>
+          <SaveContact locale="ko" lead className="mx-auto mt-4 max-w-sm" />
           <Link href="/" className="mt-4 inline-block text-[13.5px] font-semibold text-snow-500 underline">
             홈으로
           </Link>

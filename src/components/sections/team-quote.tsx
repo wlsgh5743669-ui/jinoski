@@ -2,6 +2,7 @@
 
 import { ConsentBox, marketingTag } from "@/components/shared/consent-box";
 import { attributionText } from "@/components/shared/attribution";
+import { SaveContact } from "@/components/shared/save-contact";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -2082,6 +2083,7 @@ export function TeamQuote() {
                   ) : status === "sent" ? (
                     <div className="text-center">
                       <p className="text-[15px] font-bold text-ink-900">✓ 접수됐어요! 강사 일정을 확인해서 {phone}로 연락드릴게요.</p>
+                      <SaveContact locale={qloc} lead className="mx-auto mt-3 max-w-sm text-left" />
                       {pw.trim().length >= 4 && (
                         <a href={`/${qloc}/quote/my/`} className="mt-2 inline-block text-[13.5px] font-semibold text-brand-600 underline underline-offset-2">
                           답변은 「내 견적 확인」에서 휴대폰 번호 + 비밀번호로 볼 수 있어요 →

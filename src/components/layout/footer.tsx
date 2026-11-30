@@ -15,6 +15,7 @@ import { useLocale } from "next-intl";
 import { getPrivacy } from "@/config/content/privacy";
 import { guideLinkLabel } from "@/config/content/guide";
 import { Container } from "@/components/shared/container";
+import { SaveContact } from "@/components/shared/save-contact";
 
 
 /** 사업자등록증에 적힌 그대로 (상호·사업장 주소). 레슨 장소(비발디파크)와 다를 수 있어요. */
@@ -141,6 +142,7 @@ export function Footer() {
                 <span>{contact.location}</span>
               </li>
             </ul>
+            <SaveContact locale={locale} tone="dark" className="mt-6 max-w-xs" />
           </div>
         </div>
 

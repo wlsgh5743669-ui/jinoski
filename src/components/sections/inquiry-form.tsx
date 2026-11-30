@@ -5,6 +5,7 @@ import { attributionText } from "@/components/shared/attribution";
 import { useState } from "react";
 import { Check, Copy, Mail, Send } from "lucide-react";
 import { useLocale } from "next-intl";
+import { SaveContact } from "@/components/shared/save-contact";
 import { useContent } from "@/lib/use-content";
 import { trackEvent } from "@/components/shared/analytics";
 
@@ -165,6 +166,7 @@ export function InquiryForm() {
           <h3 className="text-[19px] font-bold text-ink-900">{ok ? t.doneTitle : t.failTitle}</h3>
         </div>
         <p className="mt-3 text-[14.5px] leading-relaxed text-snow-700">{ok ? t.doneBody(email.trim()) : t.failBody}</p>
+        {ok && <SaveContact locale={locale} className="mt-4 max-w-sm" />}
         {!ok && (
           <>
             <pre className="mt-4 whitespace-pre-wrap rounded-2xl bg-ice-200 p-4 text-[13.5px] text-ink-800">{summary}</pre>
