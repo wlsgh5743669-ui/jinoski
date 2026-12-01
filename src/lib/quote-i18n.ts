@@ -20,6 +20,20 @@ const NUMW_EN = ["", "one", "two", "three", "four", "five"];
 const TEAM_N: Record<string, number> = { 한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6 };
 
 const RULES: Rule[] = [
+  // 🧥 스키복 대여 (대표 12-02) — 중국어 화면도 영어로
+  [/벌 · 1벌 (?=\d)/g, "벌 · per set ", "벌 · per set "],
+  ["스키복도 빌리실 분이 있으면 벌 수를 눌러 주세요", "Need ski wear too? Tap + for each set you need", "Need ski wear too? Tap + for each set you need"],
+  [/강습 1번인 날은 (\d+)시간, 2번·풀케어 날은 (\d+)시간으로 준비해요 · 수업 날 만나는 곳에서 받아요 · 할인 제외/g, "$1h on one-lesson days, $2h on two-lesson or Full Care days · pick it up at the meeting point on your lesson day · not discounted", "$1h on one-lesson days, $2h on two-lesson or Full Care days · pick it up at the meeting point on your lesson day · not discounted"],
+  ["1벌 하루 · ", "Per set, per day · ", "Per set, per day · "],
+  [/(\d+)시간 ([\d,]+원) × 1일/g, "$1h $2 × 1 day", "$1h $2 × 1 day"],
+  [/스키복 대여 (\d+)벌 ([\d,]+원) 포함/g, "Ski wear rental × $1 ($2) included", "Ski wear rental × $1 ($2) included"],
+  [/스키복 (\d+)벌 ([\d,]+원) 포함/g, "ski wear × $1 ($2) included", "ski wear × $1 ($2) included"],
+  [/스키복 대여 (\d+)벌/g, "Ski wear rental × $1", "Ski wear rental × $1"],
+  ["스키복 대여", "Ski wear rental", "Ski wear rental"],
+  [" · 스키복 포함", " · ski wear included", " · ski wear included"],
+  [/ × (\d+)벌 =/g, (_: string, n: string) => ` × ${n} set${+n > 1 ? "s" : ""} =`, (_: string, n: string) => ` × ${n} set${+n > 1 ? "s" : ""} =`],
+  ["(1벌)", "(per set)", "(per set)"],
+  [/^벌$/, "sets", "sets"],
   // 리프트 고정 안내 (대표 11-28) — 짧은 규칙보다 먼저
   ["하루 강습 1번은 5시간권 · 2번·풀케어는 7시간권으로 준비해요 · 장비는 1시간 더 (5시간 → 장비 6시간)", "One lesson a day gets a 5-hour ticket · two lessons or Full Care get a 7-hour ticket · rental is 1 hour longer (5h → 6h rental)", "每天1节课配5小时票 · 2节课或全程陪滑配7小时票 · 装备多1小时（5小时 → 装备6小时）"],
   ["날짜별 리프트", "Lift by day", "每日缆车"],
@@ -138,7 +152,7 @@ const RULES: Rule[] = [
   ["· 수업 시간표에 맞춰 자동", "· set from your lesson times", "· 按课程时间自动安排"],
   ["장비는 리프트보다 1시간 길게 자동으로 맞춰요 (5시간 → 장비 6시간)", "Rental is automatically 1 hour longer than the lift ticket (5h → 6h rental)", "装备时间自动比缆车多1小时（5小时 → 装备6小时）"],
   ["이날은 리프트·장비 안 써요", "No lift or rental this day", "当天不需要缆车和装备"],
-  ["의류는 제휴 렌탈샵 안내 드립니다.^^", "Ski wear: we'll recommend our partner rental shop.", "滑雪服：我们会介绍合作租赁店。"],
+  ["의류는 제휴 렌탈샵 안내 드립니다.^^", "Ski wear rental available — add it on your quote.", "Ski wear rental available — add it on your quote."],
   ["패찰 포함 · 매 수업 사진·영상 무료", "Lesson permit included · free photos & video every lesson", "含教学许可 · 每节课免费拍照录像"],
   [/(\S+) 아꼈어요/g, "you save $1", "节省$1"],
   ["현장에서 리프트권·장비·헬멧을 이대로 준비해 드려요", "We'll have lift tickets, rentals and helmets ready on site as listed", "我们会在现场按此准备缆车票、装备和头盔"],

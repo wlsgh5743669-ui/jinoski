@@ -92,6 +92,9 @@ const TWICE: Record<Len, { label: string; idx: [number, number]; rec?: boolean }
 };
 
 const HELMET_PRICE = { basic: 5000, visor: 15000 };
+/** 🧥 스키복 대여 (대표 12-02 「견적서 맨 마지막에 의류 몇 벌」): 1벌 하루 · 강습 1번 날 = 짧은 것, 2번·풀케어 날 = 긴 것 (운영앱 quote-wear와 같은 규칙·같은 금액) */
+const WEAR_PRICE = { short: 20000, long: 35000 };
+const WEAR_HOURS = { short: 5, long: 8 };
 /** 날짜별 수업: n = 0(안 함)·1번·2번, one = 1번일 때 교시, two = 2번일 때 추천 조합 */
 type Plan = { n: 0 | 1 | 2; one: number; two: number; len?: Len };
 type Extra = "none" | "lift" | "liftRental";
@@ -194,6 +197,8 @@ export function TeamQuote() {
   const [persons, setPersons] = useState<Person[]>([]);
   // 날짜별 리프트 시간권: undefined = 그날 수업에 맞춰 자동 추천, 0 = 그날은 안 씀
   const [dayTickets, setDayTickets] = useState<(TicketHours | 0 | undefined)[]>([]);
+  /** 🧥 스키복 대여 벌 수 (0 = 안 빌림 · 사람 수까지) */
+  const [wear, setWear] = useState(0);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -302,6 +307,8 @@ export function TeamQuote() {
     // 날짜별 리프트 dt=a-a-0 (a 자동 · 0 안 씀) — 이번 시즌은 시간권 고정이라 예전 링크의 3·5·6·7(·tk)은 모두 자동으로 읽어요
     const dt = q.get("dt");
     if (dt) setDayTickets(dt.split("-").map((x) => (x === "0" ? 0 : undefined)));
+    // 🧥 스키복 w=2 (벌 수)
+    setWear(Math.min(a + k, int(q.get("w"))));
     if (q.get("view") === "all" && a + k > 0) setAutoView(true);
     // 🛠 관리자 고치기 서명 (ik 문의 키 · ie 만료 · is 서명) — 읽고 나면 주소창에서 지워요 (이 주소를 손님에게 보내도 안 따라가게)
     const ik = q.get("ik"), ie = Number(q.get("ie")), is = q.get("is");
@@ -485,6 +492,17 @@ export function TeamQuote() {
   ].filter((x) => x.count > 0);
   const extrasTotal = extras.reduce((a, x) => a + x.sale * x.count, 0);
   const helmetTotal = helmets.reduce((a, x) => a + x.pp * x.count, 0);
+  // 🧥 스키복: 수업 있는 날만 · 그날 강습 1번이면 짧은 것, 2번·풀케어면 긴 것 (리프트 「안 씀」과 상관없이 수업 기준)
+  const wearN = Math.min(wear, people);
+  const wearKind = (i: number): "short" | "long" | "" => (autoTicket(i) === 7 ? "long" : autoTicket(i) ? "short" : "");
+  const wearDays = { short: schedule.filter((_, i) => wearKind(i) === "short").length, long: schedule.filter((_, i) => wearKind(i) === "long").length };
+  const wearUnit = (i: number) => { const k = wearKind(i); return k ? WEAR_PRICE[k] : 0; };
+  const wearTotal = wearN * (wearDays.short * WEAR_PRICE.short + wearDays.long * WEAR_PRICE.long);
+  /** 「5시간 20,000원 × 1일 + 8시간 35,000원 × 2일」 */
+  const wearCalc = (["short", "long"] as const)
+    .filter((k) => wearDays[k])
+    .map((k) => `${WEAR_HOURS[k]}시간 ${won(WEAR_PRICE[k])} × ${wearDays[k]}일`)
+    .join(" + ");
   // 날짜별 합계 (토탈 보기: 전체 / 1일차 / 2일차 …)
   // 🎯 지정강사 추가금은 첫 수업 날에 한 번 (한 팀 시즌 1번 · 대표 11-22 「합계에 넣어」)
   const desFee = des?.fee ?? 0;
@@ -494,10 +512,11 @@ export function TeamQuote() {
     const extra = extras.reduce((a, x) => a + x.perDayList[i].sale * x.count, 0);
     const helm = d.slots.length ? helmet.basic * HELMET_PRICE.basic + helmet.visor * HELMET_PRICE.visor : 0;
     const dfee = i === desDay ? desFee : 0;
-    return { day: d.day, lesson, extra, helm, des: dfee, total: lesson + extra + helm + dfee };
+    const wr = wearN * wearUnit(i);
+    return { day: d.day, lesson, extra, helm, des: dfee, wear: wr, total: lesson + extra + helm + dfee + wr };
   });
   const lessonExact = dayTotals.reduce((a, d) => a + d.lesson, 0);
-  const grand = lessonExact + extrasTotal + helmetTotal + desFee;
+  const grand = lessonExact + extrasTotal + helmetTotal + desFee + wearTotal;
   const evenGroups = new Set(usedSplit).size === 1;
 
   // 반(강사)별로 앞에서부터 사람 배정 → 개인별 강습료
@@ -663,9 +682,10 @@ export function TeamQuote() {
       ? ["■ 날짜별 합계", ...dayTotals.map((d) => `  ${d.day}일차${startDate ? ` ${addDays(startDate, d.day - 1)}` : ""}: ${won(d.total)}`)]
       : []),
     ...(des ? [`■ 지정강사 ${des.name} (${des.tier}) ${won(des.fee)} · 한 팀 시즌 1번 (이번 시즌 이미 냈으면 빠져요)`] : []),
-    `예상 합계: ${won(grand)}${des ? " · 지정강사 포함" : ""}`,
+    ...(wearN ? [`■ 스키복 대여 ${wearN}벌 · 1벌 ${wearCalc} → ${won(wearTotal)}`] : []),
+    `예상 합계: ${won(grand)}${des ? " · 지정강사 포함" : ""}${wearN ? " · 스키복 포함" : ""}`,
     ...(fcNote ? [`※ ${fcNote}`] : []),
-    "※ 의류는 제휴 렌탈샵 안내 드립니다.^^ · 강사 일정 확인 후 확정",
+    wearN ? "※ 강사 일정 확인 후 확정" : "※ 의류는 제휴 렌탈샵 안내 드립니다.^^ · 강사 일정 확인 후 확정",
   ].join("\n");
 
   function shareUrl(loc: QLocale = qloc) {
@@ -685,6 +705,7 @@ export function TeamQuote() {
     if (startDate) q.set("sd", startDate);
     if (teacherPref) q.set("tp", String(teacherPref));
     if (des) q.set("ins", des.id);
+    if (wearN) q.set("w", String(wearN));
     return `${window.location.origin}/${loc}/quote/?${q.toString()}`;
   }
   async function copy(kind: "text" | "link") {
@@ -787,6 +808,9 @@ export function TeamQuote() {
         ...(des && !only
           ? [{ name: `🎯 지정강사 ${designatedName(des.id, loc)}`, amount: won(des.fee), lines: ["한 팀 시즌 1번 · 이번 시즌 이미 내셨으면 빠져요"] }]
           : []),
+        ...(wearN && !only
+          ? [{ name: `🧥 스키복 대여 ${wearN}벌`, amount: won(wearTotal), lines: [`${wearCalc} (1벌)`] }]
+          : []),
       ],
       notes: [
         // 부분 견적서는 고른 사람 것만 (반 전체 인원·할인 합계는 빼요)
@@ -794,7 +818,7 @@ export function TeamQuote() {
         "매 수업 사진·영상 무료 · 리프트·장비 30% 할인 · 헬멧 할인 제외",
         ...(teacherPref ? [`강사 희망: ${TEACHER_PREFS[teacherPref]}`] : []),
         ...(fcNote ? [fcNote] : []),
-        "의류는 제휴 렌탈샵 안내 드립니다.^^",
+        ...(wearN ? (only ? [] : [`🧥 스키복 대여 ${wearN}벌 ${won(wearTotal)} 포함`]) : ["의류는 제휴 렌탈샵 안내 드립니다.^^"]),
         ...(des && !only ? [`🎯 지정강사 ${designatedName(des.id, loc)} ${won(des.fee)} (시즌 1번) 포함`] : []),
         "예상 견적이에요. 강사 일정 확인 후 확정 금액을 안내드려요.",
       ],
@@ -908,6 +932,9 @@ export function TeamQuote() {
       if (n && helmet.basic) items.push({ label: "헬멧", qty: helmet.basic, unit: HELMET_PRICE.basic, amount: HELMET_PRICE.basic * helmet.basic });
       if (n && helmet.visor) items.push({ label: "바이저 헬멧", qty: helmet.visor, unit: HELMET_PRICE.visor, amount: HELMET_PRICE.visor * helmet.visor });
       if (des && i === desDay) items.push({ label: `지정강사 ${des.name} (${des.tier}) · 한 팀 시즌 1번`, qty: 1, unit: des.fee, amount: des.fee });
+      const wk = wearN ? wearKind(i) : "";
+      // 운영앱 견적서 줄 이름 그대로 「의류 4시간」「의류 7시간」(OPS 12-02 · isWearLine이 「의류」로 시작하는 줄을 옷 줄로 읽어요)
+      if (wk) items.push({ label: `의류 ${wk === "long" ? 7 : 4}시간`, qty: wearN, unit: WEAR_PRICE[wk], amount: WEAR_PRICE[wk] * wearN });
       return {
         title: `${d.day}일차${startDate ? ` ${addDays(startDate, i)}` : ""}`,
         rate: prep[i]?.rateTag ?? "",
@@ -924,14 +951,15 @@ export function TeamQuote() {
       sub: `어른 ${adults} · 어린이 ${kids} · 반 ${usedSplit.join("+")}${sportSummary ? ` · ${sportSummary}` : ""}`,
       days,
       persons: personRows.map((x) => ({ label: x.label, group: x.group, desc: x.desc, lesson: x.lesson, lift: x.lift, helm: x.helm, pay: x.pay })),
-      totals: { lesson: lessonExact, lift: extrasTotal, helmet: helmetTotal, ...(desFee ? { designated: desFee } : {}), grand },
+      totals: { lesson: lessonExact, lift: extrasTotal, helmet: helmetTotal, ...(desFee ? { designated: desFee } : {}), ...(wearTotal ? { wear: wearTotal } : {}), grand },
+      ...(wearN ? { wear: { count: wearN, total: wearTotal, short: { hours: WEAR_HOURS.short, unit: WEAR_PRICE.short, days: wearDays.short }, long: { hours: WEAR_HOURS.long, unit: WEAR_PRICE.long, days: wearDays.long } } } : {}),
       ...(des ? { designated: { id: des.id, name: des.name, tier: des.tier, fee: des.fee } } : {}),
       notes: [
         ...(fcNote ? [fcNote] : []),
         "리프트·장비 30% 할인 · 헬멧 할인 제외",
         ...(teacherPref ? [`강사 희망: ${TEACHER_PREFS[teacherPref]}`] : []),
         ...(des ? [`${des.text} — 합계에 포함 (이번 시즌 이미 냈으면 그 줄 빼기)`] : []),
-        "매 수업 사진·영상 무료 · 의류는 제휴 렌탈샵 안내 드립니다.^^",
+        wearN ? `매 수업 사진·영상 무료 · 스키복 대여 ${wearN}벌 ${won(wearTotal)} 포함` : "매 수업 사진·영상 무료 · 의류는 제휴 렌탈샵 안내 드립니다.^^",
       ],
     };
   }
@@ -988,7 +1016,7 @@ export function TeamQuote() {
           equipment: sportSummary,
           breakdown: buildBreakdown(),
           level: "",
-          total: `${won(grand)} (${sessionText}${des ? ` · 지정강사 ${des.name} ${won(des.fee)} 포함` : ""})`,
+          total: `${won(grand)} (${sessionText}${des ? ` · 지정강사 ${des.name} ${won(des.fee)} 포함` : ""}${wearN ? ` · 스키복 ${wearN}벌 ${won(wearTotal)} 포함` : ""})`,
           note: [
             anyPrep ? prep.filter((d) => d.sum).map((d) => `${d.day}일 ${d.sum}`).join(" | ") : "",
             des ? `🎯 ${des.text}` : "",
@@ -1042,7 +1070,7 @@ export function TeamQuote() {
           groupSize: `어른${adults} 어린이${kids} · 반 ${usedSplit.join("+")}`,
           equipment: sportSummary,
           breakdown: buildBreakdown(),
-          total: `${won(grand)} (${sessionText}${des ? ` · 지정강사 ${des.name} ${won(des.fee)} 포함` : ""})`,
+          total: `${won(grand)} (${sessionText}${des ? ` · 지정강사 ${des.name} ${won(des.fee)} 포함` : ""}${wearN ? ` · 스키복 ${wearN}벌 ${won(wearTotal)} 포함` : ""})`,
         }),
       });
       // 워커가 「저장했다」고 분명히 답했을 때만 저장으로 봐요 (예전 워커는 모르는 주소에도 200을 줘서, 글자만 믿으면 안 됨)
@@ -1679,6 +1707,28 @@ export function TeamQuote() {
                   </div>
                 )}
 
+                {/* 🧥 스키복 대여 (대표 12-02 「견적서 맨 마지막에 의류 몇 벌 추가할 수 있는 란」) — 외국어 화면 · 이미 넣은 견적 · 관리자 고치기에서 보여요 */}
+                {(qloc !== "ko" || wearN > 0 || !!staffEdit) && (
+                  <div className="mt-5 rounded-2xl border-2 border-brand-500/30 bg-brand-50/60 p-4">
+                    <h3 className="text-[16px] font-bold text-ink-900">🧥 스키복 대여</h3>
+                    <p className="text-[12.5px] text-snow-600">스키복도 빌리실 분이 있으면 벌 수를 눌러 주세요</p>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                      <Stepper value={wearN} min={0} max={people} onChange={setWear} suffix="벌" />
+                      <p className="text-[12.5px] leading-snug text-snow-700">
+                        {`1벌 하루 · ${WEAR_HOURS.short}시간 ${won(WEAR_PRICE.short)} · ${WEAR_HOURS.long}시간 ${won(WEAR_PRICE.long)}`}
+                      </p>
+                    </div>
+                    {wearN > 0 && (
+                      <p className="mt-1.5 rounded-xl bg-white px-3 py-2 text-[13.5px] font-semibold text-ink-900 ring-1 ring-snow-300/60">
+                        {`${wearDays.short && wearDays.long ? `(${wearCalc})` : wearCalc} × ${wearN}벌 = `}<span className="tabular-nums text-brand-600">{won(wearTotal)}</span>
+                      </p>
+                    )}
+                    <p className="mt-1.5 text-[12px] leading-snug text-snow-500">
+                      {`강습 1번인 날은 ${WEAR_HOURS.short}시간, 2번·풀케어 날은 ${WEAR_HOURS.long}시간으로 준비해요 · 수업 날 만나는 곳에서 받아요 · 할인 제외`}
+                    </p>
+                  </div>
+                )}
+
                 <details className="mt-4 rounded-2xl border border-snow-300/60 px-4 py-3">
                   <summary className="cursor-pointer text-[14px] font-semibold text-ink-900">시간표 · 자세한 내역 보기</summary>
                   <ul className="mt-3 flex flex-col gap-1 text-[13.5px]">
@@ -1703,7 +1753,7 @@ export function TeamQuote() {
                       </p>
                     ))}
                     <p className="mt-1 text-[12px] text-snow-500">
-                      {startDate ? "날짜별 평일·주말 요금" : "날짜 미정이라 주말 요금"} · 공휴일은 주말 요금 · 의류는 제휴 렌탈샵 안내 드립니다.^^
+                      {startDate ? "날짜별 평일·주말 요금" : "날짜 미정이라 주말 요금"} · 공휴일은 주말 요금{wearN ? "" : " · 의류는 제휴 렌탈샵 안내 드립니다.^^"}
                     </p>
                     <div className="mt-3">
                       <PriceBoard />
@@ -1832,6 +1882,7 @@ export function TeamQuote() {
                       const extra = d ? d.extra : extrasTotal;
                       const helm = d ? d.helm : helmetTotal;
                       const dfee = d ? d.des : desFee;
+                      const wr = d ? d.wear : wearTotal;
                       const total = d ? d.total : grand;
                       const sched = d ? schedule[totalTab - 1] : null;
                       return (
@@ -1864,6 +1915,12 @@ export function TeamQuote() {
                               <div className="flex justify-between">
                                 <span className="text-snow-600">🎯 지정강사 {designatedName(des.id, qloc)} (시즌 1번)</span>
                                 <span className="tabular-nums">{won(dfee)}</span>
+                              </div>
+                            )}
+                            {wr > 0 && (
+                              <div className="flex justify-between">
+                                <span className="text-snow-600">{`🧥 스키복 대여 ${wearN}벌`}</span>
+                                <span className="tabular-nums">{won(wr)}</span>
                               </div>
                             )}
                           </div>
