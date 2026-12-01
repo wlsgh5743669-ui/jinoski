@@ -136,8 +136,9 @@ export function MyQuotes() {
                       </button>
                     )}
                   </div>
+                  {/* 저장된 링크는 사장님용 한국어 주소 → 손님이 보던 언어 화면으로 열어요 (12-02 영어 손님이 한국어 화면으로 떨어짐) */}
                   {x.link && (
-                    <a href={x.link} className="mt-3 inline-block rounded-full bg-ink-900 px-4 py-2 text-[13px] font-bold text-white">
+                    <a href={x.link.replace(/\/(ko|en|zh)\/quote\//, `/${qloc}/quote/`)} className="mt-3 inline-block rounded-full bg-ink-900 px-4 py-2 text-[13px] font-bold text-white">
                       견적 다시 보기 · 수정하기
                     </a>
                   )}

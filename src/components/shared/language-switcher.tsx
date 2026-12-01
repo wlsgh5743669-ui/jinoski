@@ -27,7 +27,10 @@ export function LanguageSwitcher({
         <button
           key={l}
           type="button"
-          onClick={() => router.replace(pathname, { locale: l })}
+          onClick={() =>
+            // 주소 뒤 ?… 도 그대로 (견적 링크로 연 화면에서 언어를 바꿔도 견적이 안 사라지게 · 12-02)
+            router.replace(`${pathname}${typeof window !== "undefined" ? window.location.search : ""}`, { locale: l })
+          }
           aria-current={l === locale}
           className={cn(
             "rounded-full font-semibold transition-colors",
