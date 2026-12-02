@@ -436,6 +436,78 @@ function buildPriceBreakdown(state: WizardState, content: SiteContent) {
   };
 }
 
+/**
+ * 운영 프로그램(ops) 견적서용 날짜별 금액표 — 견적 계산기(team-quote)의 breakdown과 같은 모양·같은 한국어 줄 이름 (OPS 12-03)
+ * 이게 없으면 운영앱이 강습+패찰 뒤 남는 돈을 「리프트·장비 렌탈」 한 줄로 묶어서 헬멧 값이 따로 안 보여요.
+ * 늘 한국어(ko content)로 만들어요 — 운영앱이 손님 언어로 바꿔요. 줄을 모두 더하면 totals.grand = 알림의 total.
+ */
+function buildOpsBreakdown(state: WizardState, ko: SiteContent) {
+  const { program, groupSize, liftPassPayment } = state;
+  if (!program || !groupSize) return null;
+  const sessions = isMultiSlot(program) ? sessionsOf(state.timeSlot) : 1;
+  const price = calculateBookingPrice({ program, groupSize, liftPassPayment, content: ko, sessions });
+  if (price.priceOnRequest) return null;
+  type Item = { label: string; qty: number; unit: number; amount: number };
+  const items: Item[] = [];
+  const people = getGroupStudentCount(groupSize);
+  const size = /^1:\d+$/.test(groupSize) ? groupSize : `1:${people}`;
+  const fc = program === "one-day" || program === "night";
+  const junior = isJuniorProgram(program);
+  const lenLabel = junior ? getProgramLabel(program, ko) : fc ? (program === "one-day" ? "원데이 풀케어" : "나이트 풀케어") : `${program.replace("h", "")}시간`;
+  if (fc) {
+    items.push({ label: `${lenLabel} ${size} (패찰·식사 포함)`, qty: 1, unit: price.basePrice, amount: price.basePrice });
+  } else {
+    const unit = Math.round(price.basePrice / sessions);
+    items.push({ label: `${junior ? lenLabel : `${lenLabel} 강습`} ${size}${sessions > 1 ? ` · ${sessions}회` : ""}`, qty: sessions, unit, amount: price.basePrice });
+    // 패찰을 같이 결제할 때만 (calculateBookingPrice의 totalPrice에 들어간 경우)
+    if (price.totalPrice > price.basePrice) {
+      const passLen = junior ? "2시간" : lenLabel;
+      items.push({ label: `패찰 ${passLen} (1인 1회)`, qty: price.liftPassPersonCount * sessions, unit: price.liftPassFeePerPerson, amount: price.liftPassFee });
+    }
+  }
+  const ex = liftExtra(state);
+  if (ex) {
+    const rental = state.liftOpt === "both";
+    const label = (who: string) => `${who} 리프트 ${ex.t}h${rental ? ` + 장비 ${ex.rentHours}h` : ""} (30% 할인)`;
+    const unitA = ex.liftA + (rental ? ex.rentA : 0);
+    const unitK = ex.liftK + (rental ? ex.rentK : 0);
+    if (ex.a) items.push({ label: label("어른"), qty: ex.a, unit: unitA, amount: unitA * ex.a });
+    if (ex.k) items.push({ label: label("어린이"), qty: ex.k, unit: unitK, amount: unitK * ex.k });
+  }
+  const helm = helmetExtra(state);
+  if (helm && state.helmetBasic) items.push({ label: "헬멧", qty: state.helmetBasic, unit: HELMET_PRICE.basic, amount: HELMET_PRICE.basic * state.helmetBasic });
+  if (helm && state.helmetVisor) items.push({ label: "바이저 헬멧", qty: state.helmetVisor, unit: HELMET_PRICE.visor, amount: HELMET_PRICE.visor * state.helmetVisor });
+  const vipAdd = vipAddOf(state);
+  if (vipAdd) items.push({ label: `${VIP_TXT.ko.label} (리프트 7h·장비 8h·바이저 헬멧·스키복·양말)`, qty: people, unit: VIP_ADD_PER_PERSON, amount: vipAdd });
+  // 강습료 + (같이 결제하는) 패찰 — 화면 total과 같은 값
+  const lessonTotal = price.totalPrice;
+  const liftTotal = ex?.total ?? 0;
+  const grand = lessonTotal + liftTotal + helm + vipAdd;
+  const sum = items.reduce((a, x) => a + x.amount, 0);
+  if (sum !== grand) return null; // 맞지 않으면 보내지 않음 → 운영앱이 예전처럼 total로 계산
+  const timeLabel = getTimeSlotLabel(program, state.timeSlot, ko);
+  const programName = `${state.vip ? "VIP 레슨 · " : ""}${getProgramLabel(program, ko)}`;
+  return {
+    v: 1,
+    title: `${state.date || "날짜 미정"} · ${programName} · ${size}`,
+    headline: `합계 ${grand.toLocaleString("ko-KR")}원`,
+    sub: `${people}명 · ${programName}`,
+    days: [
+      {
+        title: `1일차${state.date ? ` ${state.date}` : ""}`,
+        rate: state.date ? (isWeekendRate(state.date) ? "주말 요금" : "주중 요금") : "주말 요금(날짜 미정)",
+        lesson: `${programName} ${timeLabel}`.trim(),
+        slots: timeLabel ? [timeLabel] : [],
+        items,
+        total: grand,
+      },
+    ],
+    persons: [],
+    totals: { lesson: lessonTotal, lift: liftTotal, helmet: helm, ...(vipAdd ? { vip: vipAdd } : {}), grand },
+    notes: ["예약 화면(/reserve) 문의", "리프트·장비 30% 할인 · 헬멧 할인 제외"],
+  };
+}
+
 const KAKAO_NOTIFY_URL =
   process.env.NEXT_PUBLIC_KAKAO_NOTIFY_URL || "https://jinoski-notify.wlsgh5743669.workers.dev";
 
@@ -483,6 +555,8 @@ async function notifyOwnerKakao(state: WizardState, content: SiteContent, locale
       equipment: state.equipment ? getEquipmentLabel(state.equipment, ko) : "",
       level: levelText(state, ko),
       total: breakdown?.total ?? "",
+      // 운영 프로그램 견적서가 줄을 나눠 보여주게 날짜별 금액표도 같이 (한국어 · 계산기와 같은 모양)
+      breakdown: buildOpsBreakdown(state, getContent("ko")),
       note,
     }),
   });
