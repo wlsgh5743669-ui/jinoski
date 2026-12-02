@@ -111,14 +111,15 @@ export function ShopResult({ locale, ok }: { locale: string; ok: boolean }) {
         equipment: ko.equipmentLabels[s.sport === "board" ? "snowboard" : "ski"],
         level: "",
         total: `${s.amount.toLocaleString("ko-KR")}원`,
-        note: [
-          `🛒 온라인 예약·결제 화면 · 시험 결제(돈 안 들어옴) · 주문번호 ${s.orderId}`,
-          s.lang === "en" ? "영어 화면 손님" : "",
+        // 운영앱 문의 목록·견적서 메모에 바로 보이는 칸 (OPS 12-02: note는 접힌 칸에만 보여요)
+        request: [
+          `🛒 온라인 결제 화면 · 시험 결제 — 돈 안 들어옴 · 주문번호 ${s.orderId}`,
+          s.lang === "en" ? "🌐 영어 페이지 손님 (영어 답변)" : "",
           s.note,
-          attributionText(),
         ]
           .filter(Boolean)
           .join(" / "),
+        note: [`🛒 온라인 예약·결제 화면 · 시험 결제(돈 안 들어옴) · 주문번호 ${s.orderId}`, attributionText()].filter(Boolean).join(" / "),
       }),
     }).catch(() => {});
   }, [ok]);

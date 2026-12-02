@@ -545,6 +545,7 @@ export function Shop({ locale }: { locale: string }) {
             >
               <Lock size={18} /> {t.pay(t.won(amount))}
             </button>
+            {TOSS_TEST_MODE && <p className="mt-2 text-center text-[13px] font-semibold text-amber-800">{t.test}</p>}
             <p className="mt-3 flex items-start gap-2 text-[12.5px] leading-relaxed text-snow-500">
               <ShieldCheck size={16} className="mt-0.5 shrink-0 text-brand-500" /> {t.safe}
             </p>
