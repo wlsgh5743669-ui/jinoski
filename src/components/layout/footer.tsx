@@ -13,6 +13,7 @@ import { Link } from "@/i18n/navigation";
 import { useContent } from "@/lib/use-content";
 import { useLocale } from "next-intl";
 import { getPrivacy } from "@/config/content/privacy";
+import { getTerms } from "@/config/content/terms";
 import { guideLinkLabel } from "@/config/content/guide";
 import { Container } from "@/components/shared/container";
 import { SaveContact } from "@/components/shared/save-contact";
@@ -103,6 +104,11 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/shop" className="text-[15px] transition-colors hover:text-white">
+                  {locale === "ko" ? "온라인 예약·결제" : "Book & pay online"}
+                </Link>
+              </li>
               {locale === "ko" && (
                 <>
                   <li>
@@ -176,6 +182,14 @@ export function Footer() {
               <span className="mx-2 text-white/20">|</span>
               <Link href="/privacy" className="font-semibold text-white/70 hover:text-white">
                 {getPrivacy(locale).footerLink}
+              </Link>
+              <span className="mx-2 text-white/20">|</span>
+              <Link href="/terms" className="font-semibold text-white/70 hover:text-white">
+                {getTerms(locale).footerTermsLink}
+              </Link>
+              <span className="mx-2 text-white/20">|</span>
+              <Link href="/terms#refund" className="font-semibold text-white/70 hover:text-white">
+                {getTerms(locale).footerRefundLink}
               </Link>
               <span className="mx-2 text-white/20">|</span>
               <Link href="/guide" className="font-semibold text-white/70 hover:text-white">

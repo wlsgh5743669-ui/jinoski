@@ -19,6 +19,7 @@ const PAGE_IMAGES: Record<string, string[]> = {
   "/guide/": ["/images/guide/vivaldi-1.jpg", "/images/guide/vivaldi-2.jpg", "/images/guide/vivaldi-3.jpg"],
   "/reserve/": ["/images/guide/booking-1.jpg", "/images/guide/booking-2.jpg", "/images/guide/day-1-regular.jpg"],
   "/snap/": ["/images/snap/snap-01.jpg"],
+  "/shop/": ["/images/lesson-intro.jpg", "/images/lesson-basic.jpg", "/images/lesson-advanced.jpg", "/images/lesson-oneday.jpg", "/images/lesson-intermediate.jpg"],
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -38,6 +39,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq/",
     "/reserve/",
     "/guide/",
+    "/shop/",
+    "/terms/",
     "/privacy/",
   ];
 
