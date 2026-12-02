@@ -478,11 +478,12 @@ function buildOpsBreakdown(state: WizardState, ko: SiteContent) {
   if (helm && state.helmetBasic) items.push({ label: "헬멧", qty: state.helmetBasic, unit: HELMET_PRICE.basic, amount: HELMET_PRICE.basic * state.helmetBasic });
   if (helm && state.helmetVisor) items.push({ label: "바이저 헬멧", qty: state.helmetVisor, unit: HELMET_PRICE.visor, amount: HELMET_PRICE.visor * state.helmetVisor });
   const vipAdd = vipAddOf(state);
-  if (vipAdd) items.push({ label: `${VIP_TXT.ko.label} (리프트 7h·장비 8h·바이저 헬멧·스키복·양말)`, qty: people, unit: VIP_ADD_PER_PERSON, amount: vipAdd });
+  // 운영앱 VIP 견적 줄과 글자·모양 그대로 (VIP_FIT_LABEL · qty 0 · unit 0 — OPS 12-03) — 글자 바꾸지 말 것
+  if (vipAdd) items.push({ label: "👑 VIP 포함 (리프트 7시간·장비 8시간·바이저 헬멧·프리미엄 스키복·스키 양말)", qty: 0, unit: 0, amount: vipAdd });
   // 강습료 + (같이 결제하는) 패찰 — 화면 total과 같은 값
   const lessonTotal = price.totalPrice;
-  const liftTotal = ex?.total ?? 0;
-  const grand = lessonTotal + liftTotal + helm + vipAdd;
+  const liftTotal = (ex?.total ?? 0) + vipAdd; // 운영앱은 totals.vip를 안 읽어서 VIP 금액은 lift에 더해요 (OPS 12-03)
+  const grand = lessonTotal + liftTotal + helm;
   const sum = items.reduce((a, x) => a + x.amount, 0);
   if (sum !== grand) return null; // 맞지 않으면 보내지 않음 → 운영앱이 예전처럼 total로 계산
   const timeLabel = getTimeSlotLabel(program, state.timeSlot, ko);
@@ -503,7 +504,7 @@ function buildOpsBreakdown(state: WizardState, ko: SiteContent) {
       },
     ],
     persons: [],
-    totals: { lesson: lessonTotal, lift: liftTotal, helmet: helm, ...(vipAdd ? { vip: vipAdd } : {}), grand },
+    totals: { lesson: lessonTotal, lift: liftTotal, helmet: helm, grand },
     notes: ["예약 화면(/reserve) 문의", "리프트·장비 30% 할인 · 헬멧 할인 제외"],
   };
 }
