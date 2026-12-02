@@ -1,6 +1,7 @@
 "use client";
 
 import { trackEvent } from "@/components/shared/analytics";
+import { HelmetGuideButton } from "@/components/shared/helmet-guide-button";
 import { getPrivacy } from "@/config/content/privacy";
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -1380,7 +1381,10 @@ export function BookingWizard() {
                           const H = helmetLoc(content);
                           return (
                             <>
-                              <p className="mt-4 text-[13.5px] font-bold text-ink-900">{H.title}</p>
+                              <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                                <p className="text-[13.5px] font-bold text-ink-900">{H.title}</p>
+                                <HelmetGuideButton locale={content.siteConfig.locale.slice(0, 2)} />
+                              </div>
                               <div className="mt-2 flex flex-col gap-2">
                                 {([["helmetBasic", H.basic, HELMET_PRICE.basic], ["helmetVisor", H.visor, HELMET_PRICE.visor]] as const).map(([key, name, won]) => (
                                   <div key={key} className="flex items-center justify-between rounded-xl bg-white px-3 py-2">

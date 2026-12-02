@@ -24,6 +24,7 @@ import { renderQuoteImage } from "@/lib/quote-image";
 import { useStepHistory } from "@/lib/use-step-history";
 import { useLocale } from "next-intl";
 import { asQLocale, trDeep, trQuote, useQuoteTranslate, type QLocale } from "@/lib/quote-i18n";
+import { HelmetGuideButton } from "@/components/shared/helmet-guide-button";
 import { Container } from "@/components/shared/container";
 import { trackEvent } from "@/components/shared/analytics";
 import { useContent } from "@/lib/use-content";
@@ -1545,7 +1546,10 @@ export function TeamQuote() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-[12px] text-snow-500">헬멧은 수업 있는 날 기준 · 할인 제외 (기본 5,000원 · 바이저 15,000원)</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-[12px] text-snow-500">헬멧은 수업 있는 날 기준 · 할인 제외 (기본 5,000원 · 바이저 15,000원)</p>
+                  <HelmetGuideButton locale={qloc} />
+                </div>
                 {extras.length > 0 && (
                   <div className="rounded-2xl border border-snow-300/60 p-4">
                     <p className="text-[15px] font-bold text-ink-900">
