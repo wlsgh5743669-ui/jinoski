@@ -1197,7 +1197,7 @@ const bookingWizard: SiteContent["bookingWizard"] = {
     lessonFee: (price: string) => `Lesson ${price}`,
     liftPassPlus: (price: string) => `+ lesson permit ${price} per person`,
     liftPassIncluded: "Lesson permit included",
-    extrasNotice: "Lift tickets and equipment rental can be added at 30% off the ticket-office price and paid to JinoSki together with the lesson fee (you just pick them up on the day). For ski wear we'll recommend our partner rental shop.",
+    extrasNotice: "Lift tickets and equipment rental can be added at 30% off the ticket-office price and paid to JinoSki together with the lesson fee (you just pick them up on the day). Ski wear rental is also available (per set per day: ₩20,000 on a one-lesson day · ₩35,000 on a two-lesson or Full Care day) — just tell us when you book.",
     bookingNoticeTitle: "How booking works",
     bookingNoticeLines: [
       "① What you send now is a booking request — it is not confirmed yet.",

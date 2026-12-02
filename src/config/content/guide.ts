@@ -1,8 +1,9 @@
 // 비발디파크 이용 가이드 (/guide) — 링크·문구는 여기서만 고치면 돼요.
-// 셔틀 예약 링크를 받으면 shuttleBooking 에 넣어 주세요. 비어 있으면 공식 스키월드 안내 페이지로 연결돼요.
+// 셔틀 예약: 소노 「오시는 길」 화면의 셔틀 예약 단추가 가는 곳 (12-01 확인) — 내국인 vivabus.co.kr/sono · 외국인 vivabus.net/en/vivabus
 export const guideLinks = {
   official: "https://www.sonohotelsresorts.com/daemyung.vp.skiworld.04_04_01.ds/dmparse.dm",
-  shuttleBooking: "",
+  shuttleBooking: "https://vivabus.co.kr/sono/",
+  shuttleBookingIntl: "https://vivabus.net/en/vivabus/",
   weatherKo: "https://search.naver.com/search.naver?query=" + encodeURIComponent("홍천 서면 날씨"),
   weatherIntl: "https://www.google.com/search?q=" + encodeURIComponent("Vivaldi Park Hongcheon weather"),
 };
@@ -24,6 +25,7 @@ export type GuideContent = {
 };
 
 const shuttle = guideLinks.shuttleBooking || guideLinks.official;
+const shuttleIntl = guideLinks.shuttleBookingIntl || guideLinks.official;
 
 const ko: GuideContent = {
   eyebrow: "Vivaldi Park Guide",
@@ -57,9 +59,9 @@ const ko: GuideContent = {
       icon: "ticket",
       title: "리프트권 · 패찰(강습 허가권)",
       items: [
-        "패찰은 비발디파크 강습 구역과 리프트를 레슨 중에 쓰기 위한 허가권이에요. 예약할 때 레슨비와 함께 결제하거나 현장에서 결제할 수 있어요.",
+        "패찰은 비발디파크에서 외부 강습을 받을 때 꼭 필요한 강습 허가권이에요. 강습료와 함께 미리 결제하고, 현장에서 따로 살 필요는 없어요.",
         "원데이·나이트 풀케어는 패찰 비용이 포함돼 있어요.",
-        "레슨이 끝난 뒤에도 더 타고 싶다면 개인 리프트권을 따로 사야 해요. 가장 합리적인 구매 방법은 예약 확정 때 알려드려요.",
+        "리프트를 타려면 본인 리프트권이 따로 필요해요 (강사 리프트는 패찰에 들어 있어요). 지노스키로 같이 예약하면 리프트권·장비를 정가에서 30% 할인받아요.",
       ],
       links: [{ label: "리프트권 요금 (공식)", href: guideLinks.official }],
     },
@@ -125,16 +127,16 @@ const en: GuideContent = {
         "By shuttle bus: Vivaldi Park runs official shuttles from Seoul and the capital area. Routes and times change every season.",
         "Tip: for a 9:00 lesson, take the first shuttle of the day. Book your lesson at least 30 minutes after the shuttle arrives.",
       ],
-      links: [{ label: "Shuttle bus info & booking (official)", href: shuttle }],
+      links: [{ label: "Shuttle bus info & booking (official)", href: shuttleIntl }],
     },
     {
       id: "ticket",
       icon: "ticket",
       title: "Lift ticket & lesson permit",
       items: [
-        "The lesson permit lets you use the teaching zones and lifts during your lesson. You can pay it with your lesson fee or on site.",
+        "The lesson permit is the official pass required for outside lessons at Vivaldi Park. You pay it in advance together with your lesson fee — nothing to buy on site.",
         "One-Day and Night Full-Care programs already include the permit.",
-        "If you want to keep riding after the lesson, you need your own lift ticket. We'll tell you the best option when we confirm your booking.",
+        "To ride the lifts you need your own lift ticket (your instructor's lift access is covered by the permit). Book it with us and lift tickets and rental are 30% off.",
       ],
       links: [{ label: "Lift ticket prices (official)", href: guideLinks.official }],
     },
@@ -200,16 +202,16 @@ const zh: GuideContent = {
         "班车：Vivaldi Park 提供首尔及首都圈出发的官方班车，路线和时间每季变化。",
         "小贴士：9:00的课程请乘坐当天首班车；课程时间请安排在班车到达30分钟之后。",
       ],
-      links: [{ label: "班车信息与预约（官方）", href: shuttle }],
+      links: [{ label: "班车信息与预约（官方）", href: shuttleIntl }],
     },
     {
       id: "ticket",
       icon: "ticket",
       title: "缆车票与教学许可证",
       items: [
-        "教学许可证用于课程中使用教学区域和缆车，可与课程费一起支付或现场支付。",
+        "教学许可证是在维瓦尔第公园上外部课程时必须的官方许可，与课程费一起提前支付，现场无需另购。",
         "全天/夜间全程陪护课程已包含许可证费用。",
-        "课程结束后如想继续滑雪，需要另购个人缆车票。确认预约时我们会告诉您最划算的方式。",
+        "乘坐缆车需要您本人的缆车票（教练的缆车已含在许可证内）。通过我们一起预订，缆车票和装备租赁可享7折。",
       ],
       links: [{ label: "缆车票价格（官方）", href: guideLinks.official }],
     },

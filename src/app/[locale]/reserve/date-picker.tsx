@@ -141,7 +141,7 @@ export function DatePicker({
       <p className="mt-4 text-center text-[12px] leading-relaxed text-snow-500">
         {L === "en" ? (
           <>
-            <b className="text-rose-500">Red days (Sun · public holidays)</b> and <b className="text-brand-600">Saturdays</b> use weekend lift &amp; rental rates
+            <b className="text-rose-500">Red days (Sun · public holidays)</b> and <b className="text-brand-600">Saturdays</b>{" use weekend lift & rental rates"}
           </>
         ) : L === "zh" ? (
           <>

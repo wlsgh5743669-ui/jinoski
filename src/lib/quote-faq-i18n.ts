@@ -40,7 +40,7 @@ export const QA_EN: QA[] = [
   },
   {
     q: "Are helmets and ski wear discounted?",
-    a: "Helmets are not discounted: standard helmet ₩5,000, visor helmet ₩15,000 (per day), selectable per person in the calculator. For ski wear, we'll guide you to our partner rental shop. We strongly recommend helmets for children's safety.",
+    a: "Helmets are not discounted: standard helmet ₩5,000, visor helmet ₩15,000 (per day), selectable per person in the calculator. Ski wear rental is ₩20,000 (one-lesson day) or ₩35,000 (two lessons or Full Care) per set per day, not discounted — add the number of sets on your quote. We strongly recommend helmets for children's safety.",
   },
   {
     q: "Do I need to buy a lesson permit (badge) separately?",
@@ -107,7 +107,7 @@ export const QA_ZH: QA[] = [
   },
   {
     q: "头盔和滑雪服也有折扣吗？",
-    a: "头盔不参与折扣。普通头盔₩5,000、带护目镜头盔₩15,000（每天），可在计算器中为每个人选择。滑雪服我们会介绍合作租赁店。为了安全，强烈建议孩子佩戴头盔。",
+    a: "头盔不参与折扣。普通头盔₩5,000、带护目镜头盔₩15,000（每天），可在计算器中为每个人选择。滑雪服租赁每套每天₩20,000（上1节课的日子）或₩35,000（上2节课或全程陪滑的日子），不参与折扣，可在报价中添加套数。为了安全，强烈建议孩子佩戴头盔。",
   },
   {
     q: "教学许可证（挂牌）需要另外买吗？",

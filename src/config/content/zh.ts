@@ -506,7 +506,7 @@ const faq: SiteContent["faq"] = [
   {
     question: "取消、退款和改期怎么处理？",
     answer:
-      "退款规定：\n· 课前3天以上取消：100%退款\n· 课前1~2天取消：50%退款\n· 当天取消及爽约：不退款\n\n改期\n· 课前2天以内可免费改期1次（教练有空的日期，雪季内）\n· 之后的改期或取消按上述退款规定处理\n· 如因天气导致雪道停运：免费改期或全额退款",
+      "退款规定：\n· 课前3天以上取消：100%退款\n· 课前1~2天取消：50%退款\n· 当天取消及爽约：不退款\n\n改期\n· 最晚在课前2天可免费改期1次（教练有空的日期，雪季内）\n· 之后的改期或取消按上述退款规定处理\n· 如因天气导致雪道停运：免费改期或全额退款",
   },
   {
     question: "JINO SKI & BOARD SCHOOL的特色是什么？",
@@ -1158,7 +1158,7 @@ const bookingWizard: SiteContent["bookingWizard"] = {
     lessonFee: (price: string) => `课程费 ${price}`,
     liftPassPlus: (price: string) => `+ 教学许可证 每人 ${price}`,
     liftPassIncluded: "含教学许可证",
-    extrasNotice: "缆车票和装备租赁可按原价7折与课程费一起付给JinoSki（当天现场领取即可）。雪服我们会介绍合作租赁店。",
+    extrasNotice: "缆车票和装备租赁可按原价7折与课程费一起付给JinoSki（当天现场领取即可）。也可租滑雪服（每套每天：上1节课的日子₩20,000 · 上2节课或全程陪滑的日子₩35,000），预约时告诉我们即可。",
     bookingNoticeTitle: "预约流程",
     bookingNoticeLines: [
       "① 现在发送的是“预约申请”，尚未确认。",

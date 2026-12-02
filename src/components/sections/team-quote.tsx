@@ -1635,7 +1635,7 @@ export function TeamQuote() {
 
                 <div className="mt-4 rounded-2xl bg-ink-900 p-5 text-white">
                   <p className="text-[13px] text-white/60">{perLabel} 강습료</p>
-                  <p className="whitespace-nowrap text-[30px] font-bold tabular-nums text-brand-300 sm:text-[34px]">약 {won(perHead1)}</p>
+                  <p className={cn("font-bold tabular-nums text-brand-300", qloc === "ko" ? "whitespace-nowrap text-[30px] sm:text-[34px]" : "text-[22px] leading-tight sm:text-[30px]")}>약 {won(perHead1)}</p>
                   <p className="text-[12.5px] text-white/50">패찰 포함 · 매 수업 사진·영상 무료</p>
                   {fcNote && <p className="mt-1.5 rounded-lg bg-rose-500/20 px-2.5 py-1.5 text-[12.5px] font-semibold text-rose-200">🏆 {fcNote}</p>}
                 </div>

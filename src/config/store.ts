@@ -96,7 +96,7 @@ export const storeProducts: StoreProduct[] = [
     id: "allday",
     name: "올인원 패키지",
     summary: "강습·리프트권·장비 렌탈을 한 번에. 빈손으로 오세요, 헬멧과 의류만 따로 빌리면 끝이에요.",
-    points: ["강습 + 리프트권 + 장비 렌탈", "2시간 수업 → 리프트 4시간권", "3시간 수업 → 리프트 5시간권"],
+    points: ["강습 + 리프트권 + 장비 렌탈", "2시간·3시간 수업 모두 리프트 5시간권", "장비는 리프트보다 1시간 길게 (6시간)"],
     price: "229,000원~",
     image: "/images/store/allday.jpg",
     badge: "강습+리프트+장비",

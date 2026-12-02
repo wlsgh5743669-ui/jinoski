@@ -43,7 +43,7 @@ const TXT = {
     rentH: (n: number) => `rental ${n}h`,
     notes: [
       "Rental is 1 hour longer than the lift ticket (5h ticket → 6h rental)",
-      "Helmets and ski wear are not discounted · we'll recommend our partner shop for ski wear",
+      "Helmets and ski wear are not discounted · ski wear rental: ₩20,000 (one-lesson day) / ₩35,000 (two lessons or Full Care) per set per day — add it on your quote",
       "One lesson a day comes with a 5-hour ticket · two lessons or Full Care with a 7-hour ticket",
     ],
     cta: "Calculate lift & rental for your group →",
@@ -63,7 +63,7 @@ const TXT = {
     rentH: (n: number) => `装备${n}小时`,
     notes: [
       "装备比缆车多1小时（5小时票 → 装备6小时）",
-      "头盔和滑雪服不打折 · 滑雪服可介绍合作租赁店",
+      "头盔和滑雪服不打折 · 滑雪服租赁：每套每天₩20,000（上1节课）/ ₩35,000（上2节课或全程陪滑），可在报价中添加",
       "每天1节课配5小时票 · 2节课或全程陪滑配7小时票",
     ],
     cta: "计算全家的缆车·装备费用 →",

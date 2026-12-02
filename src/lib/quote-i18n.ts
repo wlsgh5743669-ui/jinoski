@@ -34,6 +34,7 @@ const RULES: Rule[] = [
   [/ × (\d+)벌 =/g, (_: string, n: string) => ` × ${n} set${+n > 1 ? "s" : ""} =`, (_: string, n: string) => ` × ${n} set${+n > 1 ? "s" : ""} =`],
   ["(1벌)", "(per set)", "(per set)"],
   [/^벌$/, "sets", "sets"],
+  [/^\s*저장\s*$/, " Save", " 保存"],
   // 리프트 고정 안내 (대표 11-28) — 짧은 규칙보다 먼저
   ["하루 강습 1번은 5시간권 · 2번·풀케어는 7시간권으로 준비해요 · 장비는 1시간 더 (5시간 → 장비 6시간)", "One lesson a day gets a 5-hour ticket · two lessons or Full Care get a 7-hour ticket · rental is 1 hour longer (5h → 6h rental)", "每天1节课配5小时票 · 2节课或全程陪滑配7小时票 · 装备多1小时（5小时 → 装备6小时）"],
   ["날짜별 리프트", "Lift by day", "每日缆车"],
@@ -288,8 +289,8 @@ const RULES: Rule[] = [
   ["(강습 허가권)", "(lesson permit)", "（教学许可）"],
   [/총 (\d+)시간 (\d+)분/g, "Total $1h $2m", "共$1小时$2分"],
   [/총 (\d+)시간/g, "Total $1h", "共$1小时"],
-  [/수업 (\d+)회/g, "$1 lessons", "$1节课"],
-  [/ × (\d+)일/g, " × $1 days", " × $1天"],
+  [/수업 (\d+)회/g, (_: string, n: string) => `${n} lesson${n === "1" ? "" : "s"}`, "$1节课"],
+  [/ × (\d+)일/g, (_: string, n: string) => ` × ${n} day${n === "1" ? "" : "s"}`, " × $1天"],
   [/(\d+)회 × /g, "$1 × ", "$1次 × "],
   ["리프트·장비", "Lift·rental", "缆车·装备"],
   ["(원)", "(KRW)", "(韩元)"],
