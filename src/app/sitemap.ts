@@ -83,8 +83,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // 언어별 페이지를 각각 한 줄씩 넣고, 서로를 대체 언어로 연결 (구글 권장 방식)
+  // 중국어판이 영어 화면 그대로인 쪽은 중국어 주소를 빼요 (12-03 점검)
+  const noZh = new Set(["/shop/"]);
+  const langsFor = (path: string) => locales.filter((l) => !(l === "zh" && noZh.has(path)));
   return [...koOnly, ...locales.flatMap((pageLocale) =>
-    paths.map((path) => ({
+    paths.filter((path) => langsFor(path).includes(pageLocale)).map((path) => ({
       url: `${siteConfig.url}${localizedPath(pageLocale, path)}`,
       lastModified,
       changeFrequency: "weekly" as const,
@@ -92,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: img(path),
       alternates: {
         languages: Object.fromEntries(
-          locales.map((locale) => [
+          langsFor(path).map((locale) => [
             locale,
             `${siteConfig.url}${localizedPath(locale, path)}`,
           ])

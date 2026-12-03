@@ -28,13 +28,21 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const l = isLocale(locale) ? locale : defaultLocale;
   const h = HERO[l === "ko" ? "ko" : "en"];
-  return pageMetadata({
+  const meta = pageMetadata({
     locale: l,
     path: "shop/",
     title: h.metaTitle,
     description: h.metaDescription,
     image: { url: "/images/og-image-2627.jpg", alt: h.metaTitle },
   });
+  // 중국어 주소는 영어 화면과 똑같아서 검색에서 빼요 · 한·영만 서로 연결 (12-03 점검)
+  const languages = { ...(meta.alternates?.languages as Record<string, string>) };
+  delete languages.zh;
+  return {
+    ...meta,
+    alternates: { ...meta.alternates, languages },
+    ...(l === "zh" ? { robots: { index: false, follow: true } } : {}),
+  };
 }
 
 export default async function ShopPage({ params }: { params: Promise<{ locale: string }> }) {

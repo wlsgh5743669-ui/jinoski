@@ -1048,7 +1048,7 @@ const programLabels: SiteContent["programLabels"] = {
 };
 
 const equipmentLabels: SiteContent["equipmentLabels"] = {
-  ski: "滑雪板",
+  ski: "双板滑雪",
   snowboard: "单板滑雪",
   "inline-ski": "旱地滑雪板",
 };
