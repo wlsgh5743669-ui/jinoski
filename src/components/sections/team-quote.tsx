@@ -1728,7 +1728,7 @@ export function TeamQuote() {
                       </p>
                     )}
                     <p className="mt-1.5 text-[12px] leading-snug text-snow-500">
-                      {`강습 1번인 날은 ${WEAR_HOURS.short}시간, 2번·풀케어 날은 ${WEAR_HOURS.long}시간으로 준비해요 · 수업 날 만나는 곳에서 받아요 · 할인 제외`}
+                      {`강습 1번인 날은 ${WEAR_HOURS.short}시간, 2번·풀케어 날은 ${WEAR_HOURS.long}시간으로 준비해요 · 저희가 챙겨서 만나는 곳(굿앤굿스 앞)에서 기다려요 · 할인 제외`}
                     </p>
                   </div>
                 )}

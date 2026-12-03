@@ -23,7 +23,7 @@ const RULES: Rule[] = [
   // 🧥 스키복 대여 (대표 12-02) — 중국어 화면도 영어로
   [/벌 · 1벌 (?=\d)/g, "벌 · per set ", "벌 · per set "],
   ["스키복도 빌리실 분이 있으면 벌 수를 눌러 주세요", "Need ski wear too? Tap + for each set you need", "Need ski wear too? Tap + for each set you need"],
-  [/강습 1번인 날은 (\d+)시간, 2번·풀케어 날은 (\d+)시간으로 준비해요 · 수업 날 만나는 곳에서 받아요 · 할인 제외/g, "$1h on one-lesson days, $2h on two-lesson or Full Care days · pick it up at the meeting point on your lesson day · not discounted", "$1h on one-lesson days, $2h on two-lesson or Full Care days · pick it up at the meeting point on your lesson day · not discounted"],
+  [/강습 1번인 날은 (\d+)시간, 2번·풀케어 날은 (\d+)시간으로 준비해요 · 저희가 챙겨서 만나는 곳\(굿앤굿스 앞\)에서 기다려요 · 할인 제외/g, "$1h on one-lesson days, $2h on two-lesson or Full Care days · we pack it for you and wait in front of Good & Goods (your meeting point) — no rental queue · not discounted", "$1h on one-lesson days, $2h on two-lesson or Full Care days · we pack it for you and wait in front of Good & Goods (your meeting point) — no rental queue · not discounted"],
   ["1벌 하루 · ", "Per set, per day · ", "Per set, per day · "],
   [/(\d+)시간 ([\d,]+원) × 1일/g, "$1h $2 × 1 day", "$1h $2 × 1 day"],
   [/스키복 대여 (\d+)벌 ([\d,]+원) 포함/g, "Ski wear rental × $1 ($2) included", "Ski wear rental × $1 ($2) included"],
