@@ -666,7 +666,7 @@ const instructor = {
 const teamCertificates: SiteContent["teamCertificates"] = {
   eyebrow: "Certified Instructors",
   title: "持有官方资格的教练团队",
-  description: "JinoSki 所有教练均持有大韩滑雪指导者联盟（KSIA）官方指导者资格。点击证书可放大查看。（为保护个人信息，姓名及出生日期已遮挡）",
+  description: "JinoSki 所有教练均持有官方指导者资格（大韩滑雪指导者联盟 KSIA 或日本 SAJ）。点击证书可放大查看。（为保护个人信息，姓名及出生日期已遮挡）",
   items: [
     { image: "/images/certs/cert-ski-l2-jinho.jpg", level: "ski2" },
     { image: "/images/certs/cert-sb-l1-jinho.jpg", level: "sb1" },

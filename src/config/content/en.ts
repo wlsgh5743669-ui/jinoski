@@ -705,7 +705,7 @@ const instructor = {
 const teamCertificates: SiteContent["teamCertificates"] = {
   eyebrow: "Certified Instructors",
   title: "A fully certified team",
-  description: "Every JinoSki instructor holds an official Korea Ski Instructors Association (KSIA) certification. Tap a certificate to view it. (Names and birthdates are hidden for privacy.)",
+  description: "Every JinoSki instructor holds an official instructor certification (Korea Ski Instructors Association KSIA, or Japan's SAJ). Tap a certificate to view it. (Names and birthdates are hidden for privacy.)",
   items: [
     { image: "/images/certs/cert-ski-l2-jinho.jpg", level: "ski2" },
     { image: "/images/certs/cert-sb-l1-jinho.jpg", level: "sb1" },

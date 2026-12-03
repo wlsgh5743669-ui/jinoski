@@ -712,7 +712,7 @@ const instructor = {
 const teamCertificates: SiteContent["teamCertificates"] = {
   eyebrow: "Certified Instructors",
   title: "공인 자격을 갖춘 강사진",
-  description: "JinoSki 강사진은 모두 대한스키지도자연맹 공인 지도자 자격을 보유하고 있어요. 자격확인서를 눌러 크게 확인해 보세요. (개인정보 보호를 위해 이름·생년월일은 가렸어요)",
+  description: "JinoSki 강사진은 모두 공인 지도자 자격(대한스키지도자연맹·일본 SAJ)을 보유하고 있어요. 자격확인서를 눌러 크게 확인해 보세요. (개인정보 보호를 위해 이름·생년월일은 가렸어요)",
   items: [
     { image: "/images/certs/cert-ski-l2-jinho.jpg", level: "ski2" },
     { image: "/images/certs/cert-sb-l1-jinho.jpg", level: "sb1" },
