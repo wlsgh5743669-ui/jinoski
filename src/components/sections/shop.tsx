@@ -324,6 +324,8 @@ export function Shop({ locale }: { locale: string }) {
     }
     try {
       const base = `${window.location.origin}/${locale}/shop`;
+      // 위젯이 준비되기 전에 인원·상품을 바꾸면 위젯 금액이 처음 값에 머물 수 있어서, 결제 직전에 지금 금액으로 다시 맞춰요 (12-03 GPT 점검)
+      await widgets.current.setAmount({ currency: "KRW", value: amount });
       await widgets.current.requestPayment({
         orderId,
         orderName: t.orderName(t.names[product.key], ratio),

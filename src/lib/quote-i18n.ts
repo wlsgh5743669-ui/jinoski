@@ -20,6 +20,12 @@ const NUMW_EN = ["", "one", "two", "three", "four", "five"];
 const TEAM_N: Record<string, number> = { 한: 1, 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6 };
 
 const RULES: Rule[] = [
+  // ⚠ 긴 문장은 짧은 단어 규칙(「30% 할인」「비발디파크」 등)보다 먼저 (12-03 GPT 점검: 영어·중국어에 「정가에서」「후 … 단위 올림」이 남았음)
+  ["장비료만 (리프트·장비 30% 할인 + 헬멧)", "Lift & rental only (30% off + helmets)", "仅缆车·装备（7折 + 头盔）"],
+  ["리프트+장비 (비발디파크 정가에서 30% 할인 + 헬멧)", "Lift + rental (30% off Vivaldi Park regular prices + helmets)", "缆车+装备（维瓦尔第公园原价7折 + 头盔）"],
+  ["정가 = 비발디파크 매표소 요금 · 30% 할인 후 100원 단위 올림 · 주말·공휴일은 주말 요금 · 장비는 리프트보다 1시간 길게 · 헬멧은 할인 제외", "Regular = Vivaldi Park ticket office price · 30% off, rounded up to ₩100 · weekends & holidays use weekend rates · rental is 1h longer than the lift · helmets not discounted", "原价 = 维瓦尔第公园售票处价格 · 7折后按100韩元进位 · 周末和节假日按周末价 · 装备比缆车多1小时 · 头盔不打折"],
+  ["여러 명을 한 장에 넣으려면 사람을 고르세요. 고른 사람의 금액표와 합계만 나와요.", "To put several people on one quote, pick them below — only their prices and total are shown.", "想把几个人放在一张报价单上，请在下面选择——只显示所选人员的明细和合计。"],
+  ["비밀번호는 4자리 이상으로 적어 주세요 (비워 두셔도 돼요)", "Password must be at least 4 characters (or leave it empty)", "密码至少4位（也可以不填）"],
   // 🧥 스키복 대여 (대표 12-02) — 중국어 화면도 영어로
   [/벌 · 1벌 (?=\d)/g, "벌 · per set ", "벌 · per set "],
   ["스키복도 빌리실 분이 있으면 벌 수를 눌러 주세요", "Need ski wear too? Tap + for each set you need", "Need ski wear too? Tap + for each set you need"],
@@ -163,10 +169,7 @@ const RULES: Rule[] = [
   ["날짜 미정이라 주말 요금", "weekend rates (no dates yet)", "未定日期按周末价格"],
   ["공휴일은 주말 요금", "holidays use weekend rates", "节假日按周末价格"],
   ["강습료만 (패찰 포함)", "Lessons only (incl. permit)", "仅课程费（含许可）"],
-  ["장비료만 (리프트·장비 30% 할인 + 헬멧)", "Lift & rental only (30% off + helmets)", "仅缆车·装备（7折 + 头盔）"],
-  ["리프트+장비 (비발디파크 정가에서 30% 할인 + 헬멧)", "Lift + rental (30% off Vivaldi Park regular prices + helmets)", "缆车+装备（维瓦尔第公园原价7折 + 头盔）"],
   ["🧮 이렇게 계산했어요", "🧮 How we calculated it", "🧮 计算方式"],
-  ["정가 = 비발디파크 매표소 요금 · 30% 할인 후 100원 단위 올림 · 주말·공휴일은 주말 요금 · 장비는 리프트보다 1시간 길게 · 헬멧은 할인 제외", "Regular = Vivaldi Park ticket office price · 30% off, rounded up to ₩100 · weekends & holidays use weekend rates · rental is 1h longer than the lift · helmets not discounted", "原价 = 维瓦尔第公园售票处价格 · 7折后按100韩元进位 · 周末和节假日按周末价 · 装备比缆车多1小时 · 头盔不打折"],
   ["리프트+장비 합계", "Lift + rental total", "缆车+装备合计"],
   ["리프트+장비", "Lift + rental", "缆车+装备"],
   [/× (\d+)일 × (\d+)명 =/g, "× $1 days × $2 people =", "× $1天 × $2人 ="],

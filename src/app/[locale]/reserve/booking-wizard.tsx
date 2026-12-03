@@ -838,7 +838,7 @@ export function BookingWizard() {
       case 8:
         return (
           state.name.trim().length > 0 &&
-          (foreign ? foreignContactOk(state) : state.phone.trim().length >= 9) &&
+          (foreign ? foreignContactOk(state) : state.phone.replace(/[^0-9]/g, "").length >= 9) &&
           state.ageGroup !== null &&
           state.consent
         );

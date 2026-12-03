@@ -263,12 +263,17 @@ export function TeamQuote() {
     const dp = q.get("dp");
     if (dp && /^[0-2]\d?[a-e]?(-[0-2]\d?[a-e]?)*$/.test(dp)) {
       setPlans(
-        dp.split("-").map((c) => ({
-          n: Number(c[0]) as 0 | 1 | 2,
-          one: c[0] === "1" ? Number(c[1] ?? 0) : 0,
-          two: c[0] === "2" ? Number(c[1] ?? 0) : 0,
-          len: CODE_LEN[c[c.length - 1]],
-        }))
+        dp.split("-").map((c) => {
+          const len = CODE_LEN[c[c.length - 1]];
+          // 풀케어는 하루 2타임만 있어요 — 손으로 고친 링크(1번·풀케어)도 2타임으로 읽어서 화면 합계와 운영앱 금액표가 같게 (12-03 GPT 점검)
+          if (len && isFC(len) && c[0] !== "0") return { n: 2 as const, one: 0, two: 0, len };
+          return {
+            n: Number(c[0]) as 0 | 1 | 2,
+            one: c[0] === "1" ? Number(c[1] ?? 0) : 0,
+            two: c[0] === "2" ? Number(c[1] ?? 0) : 0,
+            len,
+          };
+        })
       );
     } else {
       const n = Number(q.get("n"));
@@ -898,7 +903,9 @@ export function TeamQuote() {
       setImgState("");
     }
   }
-  const canSend = name.trim().length > 0 && phone.replace(/[^0-9]/g, "").length >= 9 && consent;
+  // 비밀번호는 비워 두거나 4자리 이상 — 1~3자리는 저장이 안 돼서 「내 견적 확인」을 못 해요 (12-03 GPT 점검)
+  const pwBad = pw.trim().length > 0 && pw.trim().length < 4;
+  const canSend = name.trim().length > 0 && phone.replace(/[^0-9]/g, "").length >= 9 && consent && !pwBad;
   /**
    * 날짜별·사람별 금액표 — 운영 프로그램(ops) 견적서가 홈페이지 견적서와 같은 숫자로 보여주게 같이 보내요 (한국어)
    * 날짜별 줄을 모두 더하면 합계(grand)와 같아요.
@@ -2194,9 +2201,13 @@ export function TeamQuote() {
                         onChange={(e) => setPw(e.target.value.slice(0, 20))}
                         className="mt-2 h-12 w-full rounded-xl border border-snow-300/70 bg-white px-4 text-[15px] outline-none focus:border-brand-500"
                       />
-                      <p className="mt-1 text-[12px] text-snow-500">
-                        비밀번호를 정해두면 「내 견적 확인」에서 견적서와 지노스키 답변을 다시 볼 수 있어요
-                      </p>
+                      {pwBad ? (
+                        <p className="mt-1 text-[12px] font-semibold text-red-600">비밀번호는 4자리 이상으로 적어 주세요 (비워 두셔도 돼요)</p>
+                      ) : (
+                        <p className="mt-1 text-[12px] text-snow-500">
+                          비밀번호를 정해두면 「내 견적 확인」에서 견적서와 지노스키 답변을 다시 볼 수 있어요
+                        </p>
+                      )}
                       <p className="mt-3 text-[13.5px] font-bold text-ink-900">
                         특이사항 · 강사 배정 희망 <span className="font-normal text-snow-500">(선택)</span>
                       </p>

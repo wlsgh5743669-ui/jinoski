@@ -89,7 +89,6 @@ export function ShopResult({ locale, ok }: { locale: string; ok: boolean }) {
     let already = false;
     try {
       already = sessionStorage.getItem(sentKey) === s.orderId;
-      sessionStorage.setItem(sentKey, s.orderId);
     } catch {
       already = false;
     }
@@ -121,7 +120,16 @@ export function ShopResult({ locale, ok }: { locale: string; ok: boolean }) {
           .join(" / "),
         note: [`🛒 온라인 예약·결제 화면 · 시험 결제(돈 안 들어옴) · 주문번호 ${s.orderId}`, attributionText()].filter(Boolean).join(" / "),
       }),
-    }).catch(() => {});
+    })
+      // 운영앱이 받았을 때만 「보냄」으로 적어요 — 실패하면 새로고침 때 같은 주문번호로 다시 보내요 (12-03 GPT 점검)
+      .then((r) => {
+        if (r.ok) {
+          try {
+            sessionStorage.setItem(sentKey, s.orderId);
+          } catch {}
+        }
+      })
+      .catch(() => {});
   }, [ok]);
 
   const amount = Number(q?.get("amount") ?? saved?.amount ?? 0);
