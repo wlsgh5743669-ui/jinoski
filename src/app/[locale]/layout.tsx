@@ -6,6 +6,7 @@ import { locales, isLocale, getContent } from "@/config/site";
 import { Analytics } from "@/components/shared/analytics";
 import { AttributionTracker } from "@/components/shared/attribution";
 import { AdClickLog } from "@/components/shared/ad-click-log";
+import { HtmlLang } from "@/components/shared/html-lang";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -95,6 +96,7 @@ export default async function LocaleLayout({
       {locale !== "ko" && (
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.lang=${JSON.stringify(locale)}` }} />
       )}
+      <HtmlLang locale={locale} />
       <div lang={locale} className={locale === "ko" ? "contents ko-text" : "contents"}>
         {children}
       </div>

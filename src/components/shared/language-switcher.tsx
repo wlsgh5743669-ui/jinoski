@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { usePathname, useRouter } from "@/i18n/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { locales } from "@/config/site";
 import { cn } from "@/lib/utils";
 
@@ -31,7 +31,6 @@ export function LanguageSwitcher({
 }) {
   const locale = useLocale();
   const pathname = usePathname();
-  const router = useRouter();
 
   return (
     <div className={cn("flex items-center gap-1", className)}>
@@ -39,10 +38,15 @@ export function LanguageSwitcher({
         <button
           key={l}
           type="button"
-          onClick={() =>
+          onClick={() => {
+            if (l === locale) return;
             // 주소 뒤 ?… 도 그대로 (견적 링크로 연 화면에서 언어를 바꿔도 견적이 안 사라지게 · 12-02)
-            router.replace(`${pathFor(pathname, l)}${typeof window !== "undefined" ? window.location.search : ""}`, { locale: l })
-          }
+            // 페이지를 새로 불러와요: 화면 안에서만 바꾸면 브라우저 번역(예: 중국어→한국어)이 켜진 채로 남아
+            // 한국어 글자를 또 번역해 「외국어」→「외계」처럼 깨졌어요 (대표 12-05)
+            const p = pathFor(pathname, l);
+            const path = p === "/" ? "/" : `${p.replace(/\/+$/, "")}/`;
+            window.location.assign(`/${l}${path}${window.location.search}${window.location.hash}`);
+          }}
           aria-current={l === locale}
           className={cn(
             "rounded-full font-semibold transition-colors",
