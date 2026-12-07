@@ -691,7 +691,8 @@ export function TeamQuote() {
     ...(wearN ? [`■ 스키복 대여 ${wearN}벌 · 1벌 ${wearCalc} → ${won(wearTotal)}`] : []),
     `예상 합계: ${won(grand)}${des ? " · 지정강사 포함" : ""}${wearN ? " · 스키복 포함" : ""}`,
     ...(fcNote ? [`※ ${fcNote}`] : []),
-    wearN ? "※ 강사 일정 확인 후 확정" : "※ 의류는 제휴 렌탈샵 안내 드립니다.^^ · 강사 일정 확인 후 확정",
+    ...(wearN ? [] : ["※ 의류는 제휴 렌탈샵 안내 드립니다.^^"]),
+    "※ 강사 일정 확인 후 확정",
   ].join("\n");
 
   function shareUrl(loc: QLocale = qloc) {
@@ -829,7 +830,7 @@ export function TeamQuote() {
         "예상 견적이에요. 강사 일정 확인 후 확정 금액을 안내드려요.",
       ],
       payNote: "강사 일정 확정 연락을 받은 뒤 입금해주세요",
-      refund: "환불: 3일 전 100% · 1~2일 전 50% · 당일·노쇼 환불 불가 · 날짜 변경 1회 무료(2일 전까지)",
+      refund: ["환불: 3일 전 100% · 1~2일 전 50% · 당일·노쇼 환불 불가", "날짜 변경 1회 무료(2일 전까지)"],
       phone: contact.phone,
     }, loc), type, loc, mode);
   };

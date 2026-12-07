@@ -18,7 +18,7 @@ export type QuoteImageData = {
   notes: string[];
   grandTop?: boolean; // 위쪽 총 합계 상자 (기본 보임)
   payNote?: string; // 계좌 위: 언제 입금하는지
-  refund?: string; // 계좌 아래: 환불 규정 한 줄
+  refund?: string | string[]; // 계좌 아래: 환불 규정 (여러 줄이면 한 줄씩)
   phone: string;
 };
 
@@ -329,8 +329,9 @@ export async function renderQuoteImage(
     // 💳 맨 아래: 총 합계 + 입금 계좌
     if (d.grand) {
       const bank = loc === "ko";
-      const extra = (bank && d.payNote ? 1 : 0) + (d.refund ? 1 : 0);
-      const h = (bank ? 236 : 120) + extra * 44 + (extra ? 16 : 0);
+      const refunds = (Array.isArray(d.refund) ? d.refund : d.refund ? [d.refund] : []).filter(Boolean);
+      const extra = bank && d.payNote ? 1 : 0;
+      const h = (bank ? 236 : 120) + extra * 44 + refunds.length * 34 + (extra || refunds.length ? 16 + (refunds.length ? 10 : 0) : 0);
       if (!dry) {
         ctx.fillStyle = "#F8FAFC";
         if (typeof ctx.roundRect === "function") { ctx.beginPath(); ctx.roundRect(PAD, y, inner, h, 20); ctx.fill(); }
@@ -368,11 +369,12 @@ export async function renderQuoteImage(
           ctx.fillText(`💳 ${d.payNote}`, PAD + 36, ny + 16);
           ny += 44;
         }
-        if (d.refund) {
-          ctx.fillStyle = GRAY; ctx.font = font(21, 500);
-          let rt = d.refund;
+        ctx.fillStyle = GRAY; ctx.font = font(21, 500);
+        for (const line of refunds) {
+          let rt = line;
           while (rt.length > 4 && ctx.measureText(rt).width > inner - 72) rt = rt.slice(0, -2) + "…";
           ctx.fillText(rt, PAD + 36, ny + 16);
+          ny += 34;
         }
       }
       y += h + 56;
@@ -381,15 +383,18 @@ export async function renderQuoteImage(
     // 하단 연락처
     if (!dry) {
       ctx.fillStyle = "#F1F7FF";
-      ctx.fillRect(0, y, W, 150);
+      ctx.fillRect(0, y, W, 196);
       ctx.fillStyle = INK;
       ctx.font = font(30, 700);
       ctx.fillText(tr(`문의  ${d.phone}  ·  카카오톡 「지노스키」`), PAD, y + 66);
       ctx.fillStyle = GRAY;
       ctx.font = font(25, 500);
-      ctx.fillText(tr(`jinoski.com/${loc}/quote  ·  이 이미지를 카톡으로 보내주시면 바로 확인해 드려요`), PAD, y + 112);
+      ctx.fillText(tr("이 이미지를 카톡으로 보내주시면 바로 확인해 드려요"), PAD, y + 112);
+      ctx.font = font(23, 500);
+      ctx.fillStyle = "#94A3B8";
+      ctx.fillText(`jinoski.com/${loc}/quote`, PAD, y + 152);
     }
-    y += 150;
+    y += 196;
     return y;
   };
 
