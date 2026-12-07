@@ -14,21 +14,6 @@ export type Notice = {
 
 export const NOTICES: Notice[] = [
   {
-    id: "vivaldi-closure-1208",
-    date: "2026-12-08",
-    pinned: true,
-    title: {
-      ko: "⛔ 비발디파크 스키장 임시 휴장 안내 (12/8~)",
-      en: "⛔ Vivaldi Park slopes temporarily closed (from Dec 8)",
-      zh: "⛔ 维瓦尔第公园滑雪场临时停运通知（12月8日起）",
-    },
-    body: {
-      ko: "날씨 때문에 눈 상태를 유지하기 어려워 비발디파크가 12월 8일(화)부터 스키장·스노위랜드를 임시 휴장했어요. 다시 여는 날은 비발디파크가 추후 따로 알린다고 합니다.\n■ 지노스키 예약 손님은 ① 무료 날짜 변경 ② 전액 환불 중 편하신 쪽을 고르시면 돼요. 강습과 같이 결제하신 리프트권·장비 렌탈·패찰도 같은 방법으로 함께 처리해 드려요.\n■ 시즌 강습권 손님은 휴장일 강습 횟수가 줄지 않고 그대로 남아요.\n■ 꼭 확인해 주세요\n· 휴장 중에는 스키·보드를 탈 수 없으니 비발디파크로 출발하지 마세요.\n· 비발디파크에서 직접 사신 리프트권·렌탈·스노위랜드는 소노 예약센터(1588-4888)에 문의해 주세요.\n· 비발디파크 셔틀버스는 타는 날 전날 오후 4시 전에 취소해야 전액 환불돼요.\n· 숙소·교통편은 예약하신 곳에 문의해 주세요.\n· 스키장이 다시 열면 바로 알려 드릴게요.\n문의: 카카오톡 채널 「지노스키」 · 010-4047-7711",
-      en: "Because of warm weather, Vivaldi Park cannot keep the snow in good condition, so the ski slopes and Snowyland are temporarily closed from Tuesday, Dec 8. Vivaldi Park will announce the reopening date later.\n■ JinoSki bookings: choose 1) a free date change or 2) a full refund. Lift tickets, rental and lesson tags paid together with your lesson are handled the same way.\n■ Season lesson passes: lessons on closed days are not deducted.\n■ Please note\n· Skiing is not possible during the closure. Please do not travel to Vivaldi Park for skiing.\n· Anything bought directly from Vivaldi Park (lift ticket, rental, Snowyland): Sono reservation center +82-1588-4888.\n· Vivaldi Park shuttle bus: cancel by 4 pm the day before for a full refund.\n· Hotels and transport: please contact where you booked.\n· We will tell you as soon as the slopes reopen.\nContact: WhatsApp · LINE · KakaoTalk · +82-10-4047-7711",
-      zh: "由于天气偏暖，维瓦尔第公园无法维持雪道状态，从12月8日（周二）起滑雪场和 Snowyland 临时停运。重新开放的日期，维瓦尔第公园会另行通知。\n■ JinoSki 预约客人可选择 ① 免费改期 ② 全额退款。与课程一起支付的缆车票、装备租赁、课程挂牌也会一起处理。\n■ 雪季课程卡：停运日的课程次数不扣除，全部保留。\n■ 请注意\n· 停运期间无法滑雪，请不要为滑雪前往维瓦尔第公园。\n· 在维瓦尔第公园直接购买的缆车票、租赁、Snowyland，请联系 Sono 预约中心 +82-1588-4888。\n· 维瓦尔第公园班车需在乘车前一天下午4点前取消，才能全额退款。\n· 酒店和交通请联系您的预订处。\n· 雪场重新开放后我们会第一时间通知您。\n咨询：微信 jino7711 · WhatsApp · +82-10-4047-7711",
-    },
-  },
-  {
     id: "junior-badge",
     date: "2026-10-25",
     title: {
