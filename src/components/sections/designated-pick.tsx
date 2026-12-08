@@ -4,7 +4,9 @@
 // 강사 소개 칸 「이 강사로 예약하기」 → /quote/?ins=<강사 id> 로 들어오면 미리 골라져 있어요.
 // 추가금은 한 팀이 시즌에 1번 (상급 5만 · 중급 3만 · 일반 1만) — 견적 합계에 포함(첫 수업 날 한 줄), 사장님 알림·운영앱 금액표에 같이 가요.
 // 이 칸은 언어별 글을 직접 써서 번역층(data-notr)을 건너뛰어요.
-import { X } from "lucide-react";
+// 강사 명단은 접어 둬요 (대표 12-08 「접었다 폈다」) — 강사 소개에서 골라 들어오면 펼친 채로 시작.
+import { useState } from "react";
+import { ChevronDown, X } from "lucide-react";
 import { CARD_PEOPLE, DESIGNATED_FEE, FEE_TIERS, INSTRUCTOR_CARDS, type FeeTier } from "@/config/content/instructor-cards";
 import type { QLocale } from "@/lib/quote-i18n";
 import { cn } from "@/lib/utils";
@@ -15,6 +17,9 @@ const T = {
     opt: "(선택)",
     desc: "지정하지 않으면 추가금 없이 수업에 맞는 강사가 배정돼요.",
     none: "지정 안 함",
+    noneShort: "지정 안 함 · 추가금 없음",
+    openList: "강사 명단 보기",
+    closeList: "접기",
     tier: { high: "상급", mid: "중급", base: "일반" } as Record<FeeTier, string>,
     picked: (n: string) => `${n} 강사 지정`,
     once: "한 팀이 시즌에 1번만 내요 · 이번 시즌에 이미 내셨으면 빼 드려요",
@@ -29,6 +34,9 @@ const T = {
     opt: "(optional)",
     desc: "If you don't pick one, we assign the right instructor at no extra cost.",
     none: "No request",
+    noneShort: "No request · no extra cost",
+    openList: "See instructors",
+    closeList: "Hide",
     tier: { high: "Senior", mid: "Experienced", base: "Standard" } as Record<FeeTier, string>,
     picked: (n: string) => `${n} requested`,
     once: "Paid once per group per season · already paid this season? We'll take it off",
@@ -43,6 +51,9 @@ const T = {
     opt: "（可选）",
     desc: "不指定的话，我们会免费安排适合的教练。",
     none: "不指定",
+    noneShort: "不指定 · 不加钱",
+    openList: "查看教练名单",
+    closeList: "收起",
     tier: { high: "高级", mid: "中级", base: "普通" } as Record<FeeTier, string>,
     picked: (n: string) => `已指定 ${n}`,
     once: "每组每季只付一次 · 本季已付过可扣除",
@@ -92,56 +103,77 @@ export function DesignatedPick({ id, lang, grand, onPick }: { id: string; lang: 
   const people = CARD_PEOPLE[lang];
   const cur = people.find((x) => x.id === id);
   const fee = cur ? DESIGNATED_FEE[cur.fee] : 0;
+  const [open, setOpen] = useState(() => !!id);
+  const tiersLine = FEE_TIERS.map((tier) => `${t.tier[tier]} +${t.won(DESIGNATED_FEE[tier])}`).join(" · ");
   return (
     <div data-notr id="designated-pick" className="mt-4 scroll-mt-24 rounded-2xl border-2 border-snow-300/80 bg-white p-4">
-      <p className="text-[15px] font-bold text-ink-900">
-        {t.title} <span className="text-[13px] font-normal text-snow-500">{t.opt}</span>
-      </p>
-      <p className="mt-0.5 text-[12.5px] text-snow-500">{t.desc}</p>
-
-      <button
-        type="button"
-        onClick={() => onPick("")}
-        aria-pressed={!cur}
-        className={cn(
-          "mt-3 rounded-full border px-3.5 py-1.5 text-[13px] font-semibold",
-          !cur ? "border-ink-900 bg-ink-900 text-white" : "border-snow-300/70 bg-white text-ink-700"
-        )}
-      >
-        {t.none}
+      <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex w-full items-start gap-2 text-left">
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-bold text-ink-900">
+            {t.title} <span className="text-[13px] font-normal text-snow-500">{t.opt}</span>
+          </span>
+          {!open && !cur && (
+            <span className="mt-0.5 block text-[12.5px] text-snow-500">
+              {t.noneShort}
+              <span className="block text-[12px] text-snow-500/90">{tiersLine}</span>
+            </span>
+          )}
+        </span>
+        <span className="mt-0.5 inline-flex shrink-0 items-center gap-0.5 rounded-full bg-ice-200/70 px-2.5 py-1 text-[12px] font-semibold text-brand-700">
+          {open ? t.closeList : t.openList}
+          <ChevronDown size={14} className={cn("transition-transform", open && "rotate-180")} />
+        </span>
       </button>
 
-      {FEE_TIERS.map((tier) => (
-        <div key={tier} className="mt-3">
-          <p className="text-[12.5px] font-bold text-snow-600">
-            {t.tier[tier]} · +{t.won(DESIGNATED_FEE[tier])}
-          </p>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {people
-              .filter((p) => p.fee === tier)
-              .map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => onPick(p.id)}
-                  aria-pressed={id === p.id}
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-3 text-[13px] font-semibold",
-                    id === p.id
-                      ? "border-brand-500 bg-brand-500 text-white"
-                      : tier === "high"
-                        ? "border-[#ecd9a8] bg-[#fdf7e8] text-ink-900"
-                        : "border-snow-300/70 bg-white text-ink-700"
-                  )}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt="" className="h-7 w-7 rounded-full object-cover object-top" />
-                  {p.name}
-                </button>
-              ))}
-          </div>
-        </div>
-      ))}
+      {open && (
+        <>
+          <p className="mt-1 text-[12.5px] text-snow-500">{t.desc}</p>
+
+          <button
+            type="button"
+            onClick={() => onPick("")}
+            aria-pressed={!cur}
+            className={cn(
+              "mt-3 rounded-full border px-3.5 py-1.5 text-[13px] font-semibold",
+              !cur ? "border-ink-900 bg-ink-900 text-white" : "border-snow-300/70 bg-white text-ink-700"
+            )}
+          >
+            {t.none}
+          </button>
+
+          {FEE_TIERS.map((tier) => (
+            <div key={tier} className="mt-3">
+              <p className="text-[12.5px] font-bold text-snow-600">
+                {t.tier[tier]} · +{t.won(DESIGNATED_FEE[tier])}
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {people
+                  .filter((p) => p.fee === tier)
+                  .map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => onPick(p.id)}
+                      aria-pressed={id === p.id}
+                      className={cn(
+                        "inline-flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-3 text-[13px] font-semibold",
+                        id === p.id
+                          ? "border-brand-500 bg-brand-500 text-white"
+                          : tier === "high"
+                            ? "border-[#ecd9a8] bg-[#fdf7e8] text-ink-900"
+                            : "border-snow-300/70 bg-white text-ink-700"
+                      )}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.image} alt="" className="h-7 w-7 rounded-full object-cover object-top" />
+                      {p.name}
+                    </button>
+                  ))}
+              </div>
+            </div>
+          ))}
+        </>
+      )}
 
       {cur && (
         <div className="mt-4 rounded-xl bg-ice-200/70 p-3.5">
@@ -158,9 +190,11 @@ export function DesignatedPick({ id, lang, grand, onPick }: { id: string; lang: 
           )}
         </div>
       )}
+      {open && (
       <a href={`/${lang}/instructor/`} className="mt-3 inline-block text-[12.5px] font-semibold text-brand-600 underline underline-offset-2">
         {t.see}
       </a>
+      )}
     </div>
   );
 }

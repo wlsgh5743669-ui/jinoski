@@ -14,7 +14,7 @@ import { ReviewEventBanner } from "@/components/sections/review-event";
 import { Consult } from "@/components/sections/consult";
 import { QuoteBanner } from "@/components/sections/quote-banner";
 import { QuickLinks } from "@/components/sections/quick-links";
-import { PartnerPopup } from "@/components/shared/partner-popup";
+import { PartnerFold, PartnerPopup } from "@/components/shared/partner-popup";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -22,6 +22,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <Hero />
       <VipStrip />
+      {/* 휴대폰: 제휴 숙소는 팝업 대신 접었다 펴는 띠 (대표 12-08) */}
+      {locale === "ko" && <PartnerFold />}
       <Stats />
       <QuickLinks />
       <WhyJinoSki />

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Globe, Phone, X } from "lucide-react";
+import { ChevronDown, Globe, Phone, X } from "lucide-react";
 import { trackEvent } from "@/components/shared/analytics";
 
 /**
@@ -14,6 +14,7 @@ import { trackEvent } from "@/components/shared/analytics";
  *   사진 아래 「전화 예약」「홈페이지」 단추 두 개 (대표 11-26 「오딘 전화번호칸하고 홈페이지 칸」).
  * - 차례: 개장 기간엔 개장 → 펜션 A → 개장 → 펜션 B → …, 끝나면 펜션 A·B 번갈아.
  * - 「오늘 하루 안 보기」는 그날 끝까지 모든 팝업, 닫기는 이번 방문 동안 다시 안 떠요.
+ * - 휴대폰(가로 767px 이하)에서는 팝업을 띄우지 않고, 첫 화면 아래 접었다 펴는 띠(PartnerFold)로 보여요 (대표 12-08 「첫 화면에 휴대폰은 안 나오게 · 접었다 폈다」).
  */
 type Popup = { key: string; partner: string; src: string; alt: string; href: string; label: string; tel?: string };
 
@@ -76,6 +77,7 @@ export function PartnerPopup() {
 
   useEffect(() => {
     if (get("local", K_HIDE) === today() || get("session", K_SEEN)) return;
+    if (window.matchMedia("(max-width: 767px)").matches) return; // 휴대폰은 PartnerFold 띠로
     let pick: Popup;
     if (kstToday() <= OPEN_UNTIL) {
       const order = [OPEN, ODIN_A, OPEN, ODIN_B];
@@ -176,5 +178,62 @@ export function PartnerPopup() {
         </div>
       </div>
     </div>
+  );
+}
+
+/** 휴대폰 첫 화면 아래 띠: 처음엔 한 줄로 접혀 있고, 누르면 펜션 사진과 전화·홈페이지 단추가 펼쳐져요 */
+export function PartnerFold() {
+  const [open, setOpen] = useState(false);
+  const v = ODIN_A;
+  return (
+    <section className="bg-white px-4 pt-4 md:hidden">
+      <div className="overflow-hidden rounded-2xl border border-snow-300/80 bg-white">
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => {
+            if (!open) trackEvent("partner_fold_open", { partner: v.partner });
+            setOpen((o) => !o);
+          }}
+          className="flex w-full items-center gap-2.5 px-3.5 py-3 text-left"
+        >
+          <span className="text-[20px] leading-none">🏡</span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[14px] font-bold text-ink-900">제휴 숙소 더오딘펜션</span>
+            <span className="block text-[12.5px] text-snow-600">비발디파크에서 차로 3분 · 전화 예약 10% 할인</span>
+          </span>
+          <ChevronDown size={18} className={`shrink-0 text-snow-500 transition-transform ${open ? "rotate-180" : ""}`} />
+        </button>
+        {open && (
+          <div className="border-t border-snow-200">
+            <a href={v.href} target="_blank" rel="noopener" onClick={() => trackEvent("partner_popup_click", { partner: v.partner, variant: "fold" })} className="block" aria-label={v.label}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={v.src} alt={v.alt} width={900} height={1125} loading="lazy" className="block h-auto w-full" />
+            </a>
+            <div className="flex gap-2 px-3 py-3">
+              <a
+                href={`tel:${v.tel!.replace(/-/g, "")}`}
+                aria-label={`더오딘펜션에 전화 걸기 ${v.tel}`}
+                onClick={() => trackEvent("partner_popup_call", { partner: v.partner, variant: "fold" })}
+                className="flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl py-3 text-[15px] font-bold text-white"
+                style={{ background: "#0A3F6B" }}
+              >
+                <Phone size={17} /> 전화 예약
+              </a>
+              <a
+                href={v.href}
+                target="_blank"
+                rel="noopener"
+                onClick={() => trackEvent("partner_popup_click", { partner: v.partner, variant: "fold" })}
+                className="flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl py-3 text-[15px] font-bold text-white"
+                style={{ background: "#2DA8FF" }}
+              >
+                <Globe size={17} /> 홈페이지
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
