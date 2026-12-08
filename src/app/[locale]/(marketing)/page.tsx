@@ -15,6 +15,7 @@ import { Consult } from "@/components/sections/consult";
 import { QuoteBanner } from "@/components/sections/quote-banner";
 import { QuickLinks } from "@/components/sections/quick-links";
 import { PartnerFold, PartnerPopup } from "@/components/shared/partner-popup";
+import { HomeFolds } from "@/components/sections/home-folds";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -23,6 +24,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Hero />
       <VipStrip />
       {/* 휴대폰: 제휴 숙소는 팝업 대신 접었다 펴는 띠 (대표 12-08) */}
+      {/* 지노스키 소식 띠: 셔틀버스 · 풀케어 (대표 12-08) */}
+      {locale === "ko" && <HomeFolds />}
       {locale === "ko" && <PartnerFold />}
       <Stats />
       <QuickLinks />
