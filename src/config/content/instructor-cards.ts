@@ -141,7 +141,7 @@ export const INSTRUCTOR_CARDS = {
       years: "3년차",
       certs: [{ label: "스키 레벨1" }],
       got: "스키 레벨1 2026년",
-      languages: "일본어",
+      languages: "일본어, 영어",
       extra: "응급처치 이수",
       image: "/images/instructors/ari.jpg",
       proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/ari-ski1.jpg" }],
