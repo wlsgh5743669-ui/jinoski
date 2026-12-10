@@ -95,7 +95,7 @@ const TWICE: Record<Len, { label: string; idx: [number, number]; rec?: boolean }
 const HELMET_PRICE = { basic: 5000, visor: 15000 };
 /** 🧥 스키복 대여 (대표 12-02 「견적서 맨 마지막에 의류 몇 벌」): 1벌 하루 · 강습 1번 날 = 짧은 것, 2번·풀케어 날 = 긴 것 (운영앱 quote-wear와 같은 규칙·같은 금액) */
 const WEAR_PRICE = { short: 20000, long: 35000 };
-const WEAR_HOURS = { short: 5, long: 8 };
+const WEAR_HOURS = { short: 6, long: 8 }; // 대표 12-11 「의류 6시간 8시간으로」 (장비 6·8시간과 맞춤)
 /** 날짜별 수업: n = 0(안 함)·1번·2번, one = 1번일 때 교시, two = 2번일 때 추천 조합 */
 type Plan = { n: 0 | 1 | 2; one: number; two: number; len?: Len };
 type Extra = "none" | "lift" | "liftRental";
@@ -504,7 +504,7 @@ export function TeamQuote() {
   const wearDays = { short: schedule.filter((_, i) => wearKind(i) === "short").length, long: schedule.filter((_, i) => wearKind(i) === "long").length };
   const wearUnit = (i: number) => { const k = wearKind(i); return k ? WEAR_PRICE[k] : 0; };
   const wearTotal = wearN * (wearDays.short * WEAR_PRICE.short + wearDays.long * WEAR_PRICE.long);
-  /** 「5시간 20,000원 × 1일 + 8시간 35,000원 × 2일」 */
+  /** 「6시간 20,000원 × 1일 + 8시간 35,000원 × 2일」 */
   const wearCalc = (["short", "long"] as const)
     .filter((k) => wearDays[k])
     .map((k) => `${WEAR_HOURS[k]}시간 ${won(WEAR_PRICE[k])} × ${wearDays[k]}일`)
