@@ -36,6 +36,8 @@ export type InstructorCard = {
   extra?: string;
   /** 학부모님이 카톡으로 보낸 말 (이름만 지우고 그대로 · 한국어 화면에만) */
   reviews?: string[];
+  /** 학부모님 카톡 캡처 (이름·프로필 사진·아이 얼굴은 모자이크 · 한국어 화면에만) · 있으면 글 후기 대신 이걸 보여 줌 */
+  reviewShots?: string[];
   image: string;
 };
 
@@ -158,6 +160,8 @@ export const INSTRUCTOR_CARDS = {
       proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/junseong-ski1.jpg" }, { label: "스키 티칭1", src: "/images/instructors/certs/junseong-t1.jpg" }, { label: "스키 티칭2", src: "/images/instructors/certs/junseong-t2.jpg" }],
       // 12-10 대표 「허준성 강사의 후기야 이름이랑 그런 것들 지워주고 일단은 준성이를 통해서 한번 넣어 보자」
       // 카톡 캡처 19장 · 학부모님 말만 · 아이 이름은 「아이」로 · 한 집에 한 개 · 스키장 이름 안 넣음
+      // 12-10 대표 「복사해서 한 게 아니라 캡처한 스크린샷을 이름만 모자이크하고 눌러서 보면 어떻게 감사를 표하는지 직관적으로」
+      reviewShots: Array.from({ length: 17 }, (_, i) => `/images/instructors/reviews/heo-${String(i + 1).padStart(2, "0")}.jpg`),
       reviews: [
         "저녁을 먹는 지금까지 아이가 선생님 얘기만 합니다. 진심으로 아이를 대해주시고 잘 가르쳐주신것 같아서 정말 감사드려요. 다음에도 꼭 스키강습은 허준성선생님께 받을거라고 제게 계속 다짐을 받아요ㅎㅎ",
         "이번 시즌 코치님 덕분에 아이가 스키를 좋아하게 되고, 저희 부부까지 스키를 배우게 됐어요ㅎㅎ",
@@ -379,6 +383,7 @@ const tr = (p: InstructorCard, lang: "en" | "zh"): InstructorCard => {
     extra: text.extra,
     proofs: p.proofs?.map((x) => ({ ...x, label: c(x.label) })),
     reviews: undefined,
+    reviewShots: undefined,
   };
 };
 
@@ -411,6 +416,8 @@ export type CardUI = {
   reviewsNote: string;
   reviewsOpen: string;
   reviewsLess: string;
+  shotsTitle: (n: number) => string;
+  shotsNote: string;
   proofAria: (n: string, l: string) => string;
   certBtn: string;
   certAll: string;
@@ -471,6 +478,8 @@ export const CARD_UI: Record<CardLang, CardUI> = {
     reviewsNote: "이름만 지우고 받은 그대로 옮겼어요",
     reviewsOpen: "후기 보기 ▾",
     reviewsLess: "접기 ▴",
+    shotsTitle: (n) => `💬 학부모님께 받은 카톡 ${n}개`,
+    shotsNote: "받은 카톡 화면 그대로예요 · 이름과 사진만 가렸어요 · 눌러서 크게 보기",
     proofAria: (n, l) => `${n} ${l} 자격증 크게 보기`,
     certBtn: "자격증 보기",
     certAll: "자격확인서 모음 보기",
@@ -528,6 +537,8 @@ export const CARD_UI: Record<CardLang, CardUI> = {
     reviewsNote: "Names removed, words unchanged",
     reviewsOpen: "Show ▾",
     reviewsLess: "Hide ▴",
+    shotsTitle: (n) => `💬 ${n} messages from parents`,
+    shotsNote: "Real chat screenshots, names hidden. Tap to enlarge.",
     proofAria: (n, l) => `Enlarge ${n}'s ${l} certificate`,
     certBtn: "View certificates",
     certAll: "All certificates",
@@ -585,6 +596,8 @@ export const CARD_UI: Record<CardLang, CardUI> = {
     reviewsNote: "仅删除姓名，原文照录",
     reviewsOpen: "查看 ▾",
     reviewsLess: "收起 ▴",
+    shotsTitle: (n) => `💬 家长发来的 ${n} 条消息`,
+    shotsNote: "聊天截图原样展示，已遮挡姓名。点击放大",
     proofAria: (n, l) => `放大 ${n} 的 ${l} 资格证`,
     certBtn: "查看资格证",
     certAll: "全部资格证",

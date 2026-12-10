@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLocale } from "next-intl";
 import { CalendarCheck, ChevronLeft, ChevronRight, FileBadge, MessageSquareText, X } from "lucide-react";
 import { Container } from "@/components/shared/container";
@@ -356,7 +357,11 @@ export function InstructorCards({ top = false }: { top?: boolean } = {}) {
                 <MessageSquareText size={15} /> {t.chat}
               </a>
             </div>
-            {cur.reviews?.length ? <Reviews list={cur.reviews} t={t} /> : null}
+            {cur.reviewShots?.length ? (
+              <ReviewShots shots={cur.reviewShots} t={t} />
+            ) : cur.reviews?.length ? (
+              <Reviews list={cur.reviews} t={t} />
+            ) : null}
           </div>
         </div>
         </div>
@@ -908,6 +913,143 @@ function Reviews({ list, t }: { list: string[]; t: CardUI }) {
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/** 학부모님 카톡 캡처 — 접힌 단추 → 펼치면 작은 사진 칸 → 누르면 크게 (대표 12-10 「캡처한 스크린샷을 이름만 모자이크하고 눌러서 보면」) */
+function ReviewShots({ shots, t }: { shots: string[]; t: CardUI }) {
+  const [open, setOpen] = useState(false);
+  const [k, setK] = useState<number | null>(null);
+  const n = shots.length;
+  const go = (d: number) => setK((v) => (v === null ? v : (v + d + n) % n));
+  const startX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (k === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setK(null);
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [k]);
+
+  return (
+    <div className="mt-5 sm:mt-3.5">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between rounded-xl bg-[#fee500] px-4 py-3.5 text-left text-[15.5px] font-bold text-[#191919] sm:py-2.5 sm:text-[13.5px]"
+      >
+        <span>{t.shotsTitle(n)}</span>
+        <span className="text-[14px] font-semibold text-[#191919]/70 sm:text-[12px]">
+          {open ? t.reviewsLess : t.reviewsOpen}
+        </span>
+      </button>
+      {open && (
+        <div className="mt-2.5">
+          <p className="text-[13px] text-snow-600 sm:text-[11.5px]">
+            {t.shotsNote}
+          </p>
+          <ul className="mt-2 columns-2 gap-2 sm:columns-3">
+            {shots.map((src, i) => (
+              <li key={src} className="mb-2 break-inside-avoid">
+                <button
+                  type="button"
+                  onClick={() => setK(i)}
+                  className="block w-full overflow-hidden rounded-xl bg-[#2b2b2b] ring-1 ring-black/5"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    className="block h-auto w-full"
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="mt-3 w-full rounded-xl border border-snow-300 py-3 text-[15px] font-bold text-ink-900 sm:py-2 sm:text-[13px]"
+          >
+            {t.reviewsLess}
+          </button>
+        </div>
+      )}
+      {k !== null &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={() => setK(null)}
+            onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (startX.current === null) return;
+              const dx = e.changedTouches[0].clientX - startX.current;
+              startX.current = null;
+              if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+            }}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 px-3 py-4"
+          >
+            <div className="flex w-full max-w-[520px] items-center justify-between pb-2 text-white">
+              <span className="text-[14px] font-semibold text-white/70">
+                {k + 1} / {n}
+              </span>
+              <button
+                type="button"
+                aria-label={t.close}
+                onClick={() => setK(null)}
+                className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div
+              className="max-h-[76vh] w-full max-w-[520px] overflow-y-auto rounded-xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={shots[k]} alt="" className="block w-full" />
+            </div>
+            <div
+              className="mt-3 flex w-full max-w-[520px] items-center justify-between"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                aria-label="prev"
+                onClick={() => go(-1)}
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white"
+              >
+                <ChevronLeft size={22} />
+              </button>
+              <span className="text-[12px] text-white/60">
+                {t.shotsNote.split(" · ").slice(0, 2).join(" · ")}
+              </span>
+              <button
+                type="button"
+                aria-label="next"
+                onClick={() => go(1)}
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white"
+              >
+                <ChevronRight size={22} />
+              </button>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
