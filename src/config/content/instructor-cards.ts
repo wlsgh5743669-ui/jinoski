@@ -34,6 +34,8 @@ export type InstructorCard = {
   proofs?: { label: string; src: string }[];
   languages?: string;
   extra?: string;
+  /** 학부모님이 카톡으로 보낸 말 (이름만 지우고 그대로 · 한국어 화면에만) */
+  reviews?: string[];
   image: string;
 };
 
@@ -154,6 +156,25 @@ export const INSTRUCTOR_CARDS = {
       got: "스키 레벨1 2025년",
       image: "/images/instructors/junseong.jpg",
       proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/junseong-ski1.jpg" }, { label: "스키 티칭1", src: "/images/instructors/certs/junseong-t1.jpg" }, { label: "스키 티칭2", src: "/images/instructors/certs/junseong-t2.jpg" }],
+      // 12-10 대표 「허준성 강사의 후기야 이름이랑 그런 것들 지워주고 일단은 준성이를 통해서 한번 넣어 보자」
+      // 카톡 캡처 19장 · 학부모님 말만 · 아이 이름은 「아이」로 · 한 집에 한 개 · 스키장 이름 안 넣음
+      reviews: [
+        "저녁을 먹는 지금까지 아이가 선생님 얘기만 합니다. 진심으로 아이를 대해주시고 잘 가르쳐주신것 같아서 정말 감사드려요. 다음에도 꼭 스키강습은 허준성선생님께 받을거라고 제게 계속 다짐을 받아요ㅎㅎ",
+        "이번 시즌 코치님 덕분에 아이가 스키를 좋아하게 되고, 저희 부부까지 스키를 배우게 됐어요ㅎㅎ",
+        "아이가 돌아오면서 너무너무 재밌었다고 백번 얘기해서 귀에 피나는줄..ㅠㅠ ㅋㅋ 칭찬을 많이해주셔서 그런듯해요ㅎㅎ 감사합니다^^!!",
+        "선생님 덕분에 이번 시즌 제대로 스키를 배웠습니다. 정말 감사드립니다! 올해 11월쯤 선생님 스케줄이 어떻게 될지 개인톡으로 먼저 연락드리겠습니다. 다음 시즌에는 좀 더 길게 레슨을 받으면 좋을것 같아요!",
+        "아이도 스키가..오늘이 젤 재밌었다고 하더라구요~~^^ 강사님덕분에 자신감도 생기고.. 스키를 더 좋아하게 된 거 같아용~~^^ 열정적으로 알려주셔서 감사합니당~~~♡",
+        "영상보니 정말 자신감 있게 잘 내려오네요 잘 가르쳐 주셔서 감사합니다!! 내일 집에 가는 날인데 또 강습 받고 싶다고해서 강습 신청하게되면 선생님 또 뵈면 좋겠습니다~!!",
+        "아이가 어제 너무 재미있었다고 게임하는 것 만큼 좋았다고 하더라구요 선생님 덕분에 아이가 더 재미있게 스키를 탔던거 같아요 감사합니다",
+        "아이도 너무 재밌었다며 선생님과 대화 나눈 얘기도 신나서 해주더라고요~! 시작을 좋은 분께 즐겁게 배운거 같아서 너무 좋으네요^^",
+        "추운 날씨에 고생 많으셨습니다. 아이가 코치님 넘 좋아하네요^^ 잘 가르쳐주셔서 감사하고 나중에 연락드릴게요ㅎㅎ",
+        "아이가 너무즐거운시간보냈다고 자랑하더라구요. 잘챙겨주시고 잘가르쳐주셔서 진심으로감사드립니다!!",
+        "덕분에 첫 스키 입문을 너무 재미있게 마쳤습니다~ 다음에 또 뵐 수 있길 바랍니다.",
+        "멋진 사진과 영상도 남겨주셔서 감사합니다. 아이들이 선생님 넘 친절하고 재밌었다고 이야기해주네요 다음 수업 때 또 만날수 있길요♡",
+        "아이가 정말 즐겁게 타네요! 잘 가르쳐주셔서 정말 많이 늘었네요ㅎㅎ 너무 감사합니다!",
+        "와우 영상 너무 멋있어요!! 감동입니다ㅠ 아이랑 지금 같이 봤는데 너무 좋아하네요ㅎㅎ 다시한번 감사드립니다!!",
+        "잘 가르쳐 주시고 용기를 주셔서 일단 계속 해봐야 겠단 생각이 ㅋㅋ 좋은 밤 되시고 다음 강습시간에 뵙겠습니다!!",
+      ],
     },
     {
       id: "yunsang",
@@ -357,6 +378,7 @@ const tr = (p: InstructorCard, lang: "en" | "zh"): InstructorCard => {
     languages: text.languages,
     extra: text.extra,
     proofs: p.proofs?.map((x) => ({ ...x, label: c(x.label) })),
+    reviews: undefined,
   };
 };
 
@@ -385,6 +407,10 @@ export type CardUI = {
   got: string;
   photoAlt: (n: string) => string;
   proofsTitle: string;
+  reviewsTitle: (n: number) => string;
+  reviewsNote: string;
+  reviewsMore: (n: number) => string;
+  reviewsLess: string;
   proofAria: (n: string, l: string) => string;
   certBtn: string;
   certAll: string;
@@ -441,6 +467,10 @@ export const CARD_UI: Record<CardLang, CardUI> = {
     got: "자격 취득 ",
     photoAlt: (n) => `${n} 강사 사진`,
     proofsTitle: "자격증 사진 · 눌러서 크게 보기",
+    reviewsTitle: (n) => `💬 학부모님이 보낸 카톡 ${n}개`,
+    reviewsNote: "이름만 지우고 받은 그대로 옮겼어요",
+    reviewsMore: (n) => `${n}개 더 보기`,
+    reviewsLess: "접기",
     proofAria: (n, l) => `${n} ${l} 자격증 크게 보기`,
     certBtn: "자격증 보기",
     certAll: "자격확인서 모음 보기",
@@ -494,6 +524,10 @@ export const CARD_UI: Record<CardLang, CardUI> = {
     got: "Certified: ",
     photoAlt: (n) => `${n}, instructor`,
     proofsTitle: "Certificates · tap to enlarge",
+    reviewsTitle: (n) => `💬 ${n} messages from parents`,
+    reviewsNote: "Names removed, words unchanged",
+    reviewsMore: (n) => `Show ${n} more`,
+    reviewsLess: "Show less",
     proofAria: (n, l) => `Enlarge ${n}'s ${l} certificate`,
     certBtn: "View certificates",
     certAll: "All certificates",
@@ -547,6 +581,10 @@ export const CARD_UI: Record<CardLang, CardUI> = {
     got: "取得：",
     photoAlt: (n) => `${n} 教练照片`,
     proofsTitle: "资格证照片 · 点击放大",
+    reviewsTitle: (n) => `💬 家长发来的 ${n} 条消息`,
+    reviewsNote: "仅删除姓名，原文照录",
+    reviewsMore: (n) => `再看 ${n} 条`,
+    reviewsLess: "收起",
     proofAria: (n, l) => `放大 ${n} 的 ${l} 资格证`,
     certBtn: "查看资格证",
     certAll: "全部资格证",

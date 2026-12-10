@@ -6,7 +6,7 @@ import { CalendarCheck, ChevronLeft, ChevronRight, FileBadge, MessageSquareText,
 import { Container } from "@/components/shared/container";
 import { trackEvent } from "@/components/shared/analytics";
 import { useContent } from "@/lib/use-content";
-import { INSTRUCTOR_CARDS, CARD_PEOPLE, CARD_UI, type CardLang, type InstructorCard, DESIGNATED_FEE } from "@/config/content/instructor-cards";
+import { INSTRUCTOR_CARDS, CARD_PEOPLE, CARD_UI, type CardLang, type InstructorCard, type CardUI, DESIGNATED_FEE } from "@/config/content/instructor-cards";
 import { cn } from "@/lib/utils";
 
 const AUTO_MS = 2800; // 저절로 한 칸 돌아가는 간격
@@ -356,6 +356,7 @@ export function InstructorCards({ top = false }: { top?: boolean } = {}) {
                 <MessageSquareText size={15} /> {t.chat}
               </a>
             </div>
+            {cur.reviews?.length ? <Reviews list={cur.reviews} t={t} /> : null}
           </div>
         </div>
         </div>
@@ -867,6 +868,37 @@ function ProofViewer({ person, k, setK, onClose }: { person: InstructorCard; k: 
         )}
       </div>
       <p className="mt-3 text-center text-[12px] text-white/60">{t.privacy}</p>
+    </div>
+  );
+}
+
+/** 학부모님 카톡 후기 — 처음엔 3개, 「더 보기」로 다 펼쳐요 (대표 12-10 허준성 강사부터) */
+function Reviews({ list, t }: { list: string[]; t: CardUI }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? list : list.slice(0, 3);
+  return (
+    <div className="mt-6 border-t border-snow-200 pt-5 sm:mt-4 sm:pt-4">
+      <p className="text-[16px] font-bold text-ink-900 sm:text-[14px]">{t.reviewsTitle(list.length)}</p>
+      <p className="mt-0.5 text-[13px] text-snow-600 sm:text-[11.5px]">{t.reviewsNote}</p>
+      <ul className="mt-3 space-y-2.5 sm:mt-2.5 sm:space-y-2">
+        {shown.map((r) => (
+          <li
+            key={r}
+            className="relative rounded-2xl rounded-tl-md bg-[#f2f3f5] px-4 py-3 text-[15px] leading-relaxed text-ink-900 sm:px-3.5 sm:py-2.5 sm:text-[13px]"
+          >
+            {r}
+          </li>
+        ))}
+      </ul>
+      {list.length > 3 && (
+        <button
+          type="button"
+          onClick={() => setAll((v) => !v)}
+          className="mt-3 w-full rounded-xl border border-snow-300 py-3 text-[15px] font-bold text-ink-900 sm:py-2 sm:text-[13px]"
+        >
+          {all ? t.reviewsLess : t.reviewsMore(list.length - 3)}
+        </button>
+      )}
     </div>
   );
 }
