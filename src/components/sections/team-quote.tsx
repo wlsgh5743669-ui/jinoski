@@ -942,8 +942,8 @@ export function TeamQuote() {
       if (n && helmet.visor) items.push({ label: "바이저 헬멧", qty: helmet.visor, unit: HELMET_PRICE.visor, amount: HELMET_PRICE.visor * helmet.visor });
       if (des && i === desDay) items.push({ label: `지정강사 ${des.name} (${des.tier}) · 한 팀 시즌 1번`, qty: 1, unit: des.fee, amount: des.fee });
       const wk = wearN ? wearKind(i) : "";
-      // 운영앱 견적서 줄 이름 그대로 「의류 4시간」「의류 7시간」(OPS 12-02 · isWearLine이 「의류」로 시작하는 줄을 옷 줄로 읽어요)
-      if (wk) items.push({ label: `의류 ${wk === "long" ? 7 : 4}시간`, qty: wearN, unit: WEAR_PRICE[wk], amount: WEAR_PRICE[wk] * wearN });
+      // 운영앱 견적서 줄 이름 그대로 「의류 6시간」「의류 8시간」(대표 12-11 · 운영앱 0.7.432부터 6/8을 읽어요 — 그 전엔 4/7만 읽음)
+      if (wk) items.push({ label: `의류 ${WEAR_HOURS[wk]}시간`, qty: wearN, unit: WEAR_PRICE[wk], amount: WEAR_PRICE[wk] * wearN });
       return {
         title: `${d.day}일차${startDate ? ` ${addDays(startDate, i)}` : ""}`,
         rate: prep[i]?.rateTag ?? "",
