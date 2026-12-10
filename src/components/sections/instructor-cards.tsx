@@ -134,6 +134,18 @@ export function InstructorCards({ top = false }: { top?: boolean } = {}) {
     if (active === key) setSel(p);
   };
   const onTouch = (key: string) => () => setActive(key);
+  // 카드를 누르면 그 강사로 바꾸고 아래 소개 칸으로 내려가요 (대표 12-10 「누르면 휙휙 돌아가 버리네 · 그 강사 정보로 내려가게」)
+  const onPick = (key: string) => (p: InstructorCard) => {
+    setActive(key);
+    setSel(p);
+    trackEvent("instructor_card_tap", { instructor: p.id });
+    requestAnimationFrame(() => {
+      const el = growRef.current;
+      if (!el) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: reduce ? "auto" : "smooth" });
+    });
+  };
 
   const openChat = (e: React.MouseEvent) => {
     trackEvent("contact_click", { channel: "chat", place: "instructor_cards" });
@@ -165,7 +177,7 @@ export function InstructorCards({ top = false }: { top?: boolean } = {}) {
             paused={!!view}
             onFront={onFront("all")}
             onTouch={onTouch("all")}
-            onOpen={openProof}
+            onPick={onPick("all")}
           />
         ) : (
           <div key="split">
@@ -177,7 +189,7 @@ export function InstructorCards({ top = false }: { top?: boolean } = {}) {
               paused={!!view}
               onFront={onFront("f")}
               onTouch={onTouch("f")}
-              onOpen={openProof}
+              onPick={onPick("f")}
             />
             <CardRing
               ringKey="m"
@@ -189,7 +201,7 @@ export function InstructorCards({ top = false }: { top?: boolean } = {}) {
               paused={!!view}
               onFront={onFront("m")}
               onTouch={onTouch("m")}
-              onOpen={openProof}
+              onPick={onPick("m")}
             />
           </div>
         )}
@@ -369,7 +381,7 @@ function CardRing({
   paused,
   onFront,
   onTouch,
-  onOpen,
+  onPick,
 }: {
   ringKey: string;
   people: InstructorCard[];
@@ -380,7 +392,7 @@ function CardRing({
   paused: boolean;
   onFront: (p: InstructorCard) => void;
   onTouch: () => void;
-  onOpen: (p: InstructorCard) => void;
+  onPick: (p: InstructorCard) => void;
 }) {
   const t = useT();
   const N = people.length;
@@ -403,30 +415,19 @@ function CardRing({
     st.current.target -= d * STEP;
     hold();
   };
-  const bringTo = (i: number) => {
+  // 카드 누르기: 돌아가는 모습 없이 그 카드를 바로 앞으로 두고(휙휙 안 돌게) 아래 소개로 — 1분 동안 저절로 안 돌아요
+  const pickCard = (i: number) => {
     const s = st.current;
     let diff = mod(i - -s.target / STEP, SLOTS);
     if (diff > SLOTS / 2) diff -= SLOTS;
     s.target -= diff * STEP;
-    hold();
+    s.rot = s.target;
+    s.pauseUntil = Date.now() + 60 * 1000;
+    onPick(slots[i]);
   };
-  // 앞 카드 뒤집기: 원 밖에 같은 자리·같은 크기로 띄운 카드가 뒤집혀요 (원 안에서 뒤집으면 휴대폰에서 앞뒤 순서가 꼬임)
-  const [flipP, setFlipP] = useState<InstructorCard | null>(null);
-  const [flipOn, setFlipOn] = useState(false);
-  const flipOpen = (p: InstructorCard) => {
-    setFlipP(p);
-    setFlipOn(false);
-    st.current.pauseUntil = Date.now() + 10 * 60 * 1000;
-    requestAnimationFrame(() => requestAnimationFrame(() => setFlipOn(true)));
-  };
-  const flipClose = () => {
-    setFlipOn(false);
-    st.current.pauseUntil = Date.now() + PAUSE_MS;
-    window.setTimeout(() => setFlipP(null), 650);
-  };
-  const cb = useRef({ bringTo, onOpen, onFront, onTouch, slots, flipOpen });
+  const cb = useRef({ pickCard, onFront, onTouch, slots });
   useEffect(() => {
-    cb.current = { bringTo, onOpen, onFront, onTouch, slots, flipOpen };
+    cb.current = { pickCard, onFront, onTouch, slots };
   });
   const pausedRef = useRef(paused);
   useEffect(() => {
@@ -487,7 +488,6 @@ function CardRing({
       // 펼쳐지며 도는 동안엔 아래 소개 칸을 바꾸지 않고, 다 펼쳐진 뒤에 앞 카드로
       if (f !== s.vf && s.open >= 1) {
         s.vf = f;
-        setFlipP(null);
         setFront(f);
         cb.current.onFront(cb.current.slots[f]);
       }
@@ -530,12 +530,7 @@ function CardRing({
         s.rot = srot;
         const el = (e.target as HTMLElement).closest?.(".pcr-card") as HTMLDivElement | null;
         const i = el ? cards.indexOf(el) : -1;
-        if (i >= 0 && i !== s.vf) cb.current.bringTo(i);
-        else if (i >= 0) {
-          // 앞 카드를 누르면 아래 소개를 이 강사로 + 카드가 뒤집혀 자격이 보여요
-          cb.current.onFront(cb.current.slots[i]);
-          cb.current.flipOpen(cb.current.slots[i]);
-        }
+        if (i >= 0) cb.current.pickCard(i);
         return;
       }
       s.target = Math.round(s.rot / STEP) * STEP;
@@ -594,15 +589,11 @@ function CardRing({
               role="button"
               tabIndex={i < N ? 0 : -1}
               aria-hidden={i >= N ? true : undefined}
-              aria-label={i === front ? t.cardFlip(p.name) : t.cardShow(p.name)}
-              style={flipP && i === front ? { visibility: "hidden" } : undefined}
+              aria-label={t.cardShow(p.name)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  if (i === front) {
-                    onFront(p);
-                    flipOpen(p);
-                  } else bringTo(i);
+                  pickCard(i);
                 }
               }}
             >
@@ -617,11 +608,6 @@ function CardRing({
           ))}
         </div>
         <div className="pcr-floor" aria-hidden />
-        {flipP && (
-          <div className="icf-pop" onPointerDown={(e) => e.stopPropagation()}>
-            <FlipCard p={flipP} flipped={flipOn} onToggle={flipClose} onProof={onOpen} />
-          </div>
-        )}
       </div>
 
       {!label && (

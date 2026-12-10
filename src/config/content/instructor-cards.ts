@@ -77,8 +77,13 @@ export const INSTRUCTOR_CARDS = {
       certs: [{ label: "일본 SAJ 공인 지도원" }],
       got: "SAJ 지도원 2026년도 합격",
       languages: "일본어, 영어",
+      extra: "야외 응급처치(WAFA) 자격",
       image: "/images/instructors/teru.jpg",
-      proofs: [{ label: "SAJ 지도원", src: "/images/instructors/certs/teru-saj.jpg" }],
+      // 12-10 대표 「테루자격증」: Wilderness Medical Associates International · Wilderness Advanced First Aid (에피네프린·성인 CPR·기도 이물·AED 포함) · 2029-01-15까지 · 자격증 이름 Hikaru Onodera = 小野寺 輝(SAJ 합격증과 같은 한자)
+      proofs: [
+        { label: "SAJ 지도원", src: "/images/instructors/certs/teru-saj.jpg" },
+        { label: "야외 응급처치", src: "/images/instructors/certs/teru-wafa.jpg" },
+      ],
     },
     {
       id: "ingook",
@@ -256,6 +261,7 @@ const CERT: Record<"en" | "zh", Record<string, string>> = {
     "장애인스포츠지도사 2급": "Para-Sports Instructor 2",
     "레크리에이션지도사 1급": "Recreation Instructor 1",
     "응급처치·CPR": "First Aid & CPR/AED",
+    "야외 응급처치": "Wilderness First Aid",
   },
   zh: {
     "스키 레벨2": "双板 Level 2",
@@ -269,6 +275,7 @@ const CERT: Record<"en" | "zh", Record<string, string>> = {
     "장애인스포츠지도사 2급": "残疾人体育指导员 2级",
     "레크리에이션지도사 1급": "休闲娱乐指导师 1级",
     "응급처치·CPR": "急救·CPR/AED",
+    "야외 응급처치": "野外急救",
   },
 };
 const ROLE: Record<"en" | "zh", Record<string, string>> = {
@@ -280,8 +287,8 @@ const LANG: Record<"en" | "zh", Record<string, string>> = {
   zh: { 영어: "英语", 일본어: "日语", 중국어: "中文" },
 };
 const EXTRA: Record<"en" | "zh", Record<string, string>> = {
-  en: { "EFR 응급처치 강사": "EFR First Aid Instructor", "응급처치 이수": "First aid trained", "응급처치·CPR 자격": "First Aid & CPR" },
-  zh: { "EFR 응급처치 강사": "EFR 急救教练", "응급처치 이수": "已完成急救培训", "응급처치·CPR 자격": "急救·CPR 证书" },
+  en: { "EFR 응급처치 강사": "EFR First Aid Instructor", "응급처치 이수": "First aid trained", "응급처치·CPR 자격": "First Aid & CPR", "야외 응급처치(WAFA) 자격": "Wilderness Advanced First Aid (WAFA)" },
+  zh: { "EFR 응급처치 강사": "EFR 急救教练", "응급처치 이수": "已完成急救培训", "응급처치·CPR 자격": "急救·CPR 证书", "야외 응급처치(WAFA) 자격": "野外高级急救 (WAFA) 证书" },
 };
 /** 이름 · 취득 연도 (자격 이름은 CERT 로 바꿔요) */
 const PEOPLE_TEXT: Record<"en" | "zh", Record<string, { name: string; got?: string }>> = {
