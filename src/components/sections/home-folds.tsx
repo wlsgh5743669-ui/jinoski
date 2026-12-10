@@ -12,7 +12,8 @@ import { cn } from "@/lib/utils";
  * - 풀케어: 요금·시간은 홈페이지 견적 표·레슨 안내 글 그대로 (1:1 55만 · 1:2 70만 · 1:3 90만 · 원데이 08:40 미팅 · 나이트 13:40 미팅).
  */
 type Link = { label: string; href: string; dark?: boolean };
-type Fold = { key: string; icon: string; title: string; sub: string; lines: string[]; note?: string; links: Link[] };
+/** image가 있으면 펼쳤을 때 글 줄 대신 그림을 보여 줘요 (글 줄은 그림 설명 alt로) — 대표 12-10 풀케어 「이미지로 넣어줘」 · 원본 상담자료/풀케어_이미지_2026-12-10 */
+type Fold = { key: string; icon: string; title: string; sub: string; lines: string[]; note?: string; image?: { src: string; w: number; h: number }; links: Link[] };
 
 const FOLDS: Fold[] = [
   {
@@ -44,6 +45,7 @@ const FOLDS: Fold[] = [
       "1:1 55만원 · 1:2 70만원 (1인 35만) · 1:3 90만원 (1인 30만)",
       "식사·사진·영상·패찰 포함 · 공인 자격 강사가 하루 종일 옆에서",
     ],
+    image: { src: "/images/guide/fullcare-guide.jpg", w: 1080, h: 2030 },
     links: [
       { label: "풀케어 예약하기", href: "/ko/reserve/?program=one-day", dark: true },
       { label: "요금 자세히", href: "/ko/pricing/" },
@@ -73,14 +75,26 @@ function FoldStrip({ f }: { f: Fold }) {
       </button>
       {open && (
         <div className="border-t border-snow-200 px-3.5 pb-3.5 pt-3">
-          <ul className="space-y-1.5">
-            {f.lines.map((l) => (
-              <li key={l} className="flex gap-1.5 text-[13px] leading-snug text-ink-700">
-                <span className="mt-[3px] text-brand-500">✓</span>
-                <span>{l}</span>
-              </li>
-            ))}
-          </ul>
+          {f.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={f.image.src}
+              width={f.image.w}
+              height={f.image.h}
+              alt={`${f.title} — ${f.lines.join(" · ")}`}
+              loading="lazy"
+              className="mx-auto h-auto w-full max-w-[480px] rounded-xl"
+            />
+          ) : (
+            <ul className="space-y-1.5">
+              {f.lines.map((l) => (
+                <li key={l} className="flex gap-1.5 text-[13px] leading-snug text-ink-700">
+                  <span className="mt-[3px] text-brand-500">✓</span>
+                  <span>{l}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           {f.note && <p className="mt-2 text-[12px] text-snow-500">{f.note}</p>}
           <div className="mt-3 flex gap-2">
             {f.links.map((k) => {
