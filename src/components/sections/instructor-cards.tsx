@@ -872,32 +872,41 @@ function ProofViewer({ person, k, setK, onClose }: { person: InstructorCard; k: 
   );
 }
 
-/** 학부모님 카톡 후기 — 처음엔 3개, 「더 보기」로 다 펼쳐요 (대표 12-10 허준성 강사부터) */
+/** 학부모님 카톡 후기 — 처음엔 접혀 있고 「후기 보기」를 누르면 펼쳐져요 (대표 12-10 「누르면 펼쳐지고 안 누르면 접혀 있게」) */
 function Reviews({ list, t }: { list: string[]; t: CardUI }) {
-  const [all, setAll] = useState(false);
-  const shown = all ? list : list.slice(0, 3);
+  const [open, setOpen] = useState(false);
   return (
-    <div className="mt-6 border-t border-snow-200 pt-5 sm:mt-4 sm:pt-4">
-      <p className="text-[16px] font-bold text-ink-900 sm:text-[14px]">{t.reviewsTitle(list.length)}</p>
-      <p className="mt-0.5 text-[13px] text-snow-600 sm:text-[11.5px]">{t.reviewsNote}</p>
-      <ul className="mt-3 space-y-2.5 sm:mt-2.5 sm:space-y-2">
-        {shown.map((r) => (
-          <li
-            key={r}
-            className="relative rounded-2xl rounded-tl-md bg-[#f2f3f5] px-4 py-3 text-[15px] leading-relaxed text-ink-900 sm:px-3.5 sm:py-2.5 sm:text-[13px]"
+    <div className="mt-5 sm:mt-3.5">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex w-full items-center justify-between rounded-xl bg-[#f2f3f5] px-4 py-3.5 text-left text-[15.5px] font-bold text-ink-900 sm:py-2.5 sm:text-[13.5px]"
+      >
+        <span>{t.reviewsTitle(list.length)}</span>
+        <span className="text-[14px] font-semibold text-snow-600 sm:text-[12px]">{open ? t.reviewsLess : t.reviewsOpen}</span>
+      </button>
+      {open && (
+        <div className="mt-2.5">
+          <p className="text-[13px] text-snow-600 sm:text-[11.5px]">{t.reviewsNote}</p>
+          <ul className="mt-2 space-y-2.5 sm:space-y-2">
+            {list.map((r) => (
+              <li
+                key={r}
+                className="rounded-2xl rounded-tl-md border border-snow-200 bg-white px-4 py-3 text-[15px] leading-relaxed text-ink-900 sm:px-3.5 sm:py-2.5 sm:text-[13px]"
+              >
+                {r}
+              </li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            className="mt-3 w-full rounded-xl border border-snow-300 py-3 text-[15px] font-bold text-ink-900 sm:py-2 sm:text-[13px]"
           >
-            {r}
-          </li>
-        ))}
-      </ul>
-      {list.length > 3 && (
-        <button
-          type="button"
-          onClick={() => setAll((v) => !v)}
-          className="mt-3 w-full rounded-xl border border-snow-300 py-3 text-[15px] font-bold text-ink-900 sm:py-2 sm:text-[13px]"
-        >
-          {all ? t.reviewsLess : t.reviewsMore(list.length - 3)}
-        </button>
+            {t.reviewsLess}
+          </button>
+        </div>
       )}
     </div>
   );

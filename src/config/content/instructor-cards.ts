@@ -409,7 +409,7 @@ export type CardUI = {
   proofsTitle: string;
   reviewsTitle: (n: number) => string;
   reviewsNote: string;
-  reviewsMore: (n: number) => string;
+  reviewsOpen: string;
   reviewsLess: string;
   proofAria: (n: string, l: string) => string;
   certBtn: string;
@@ -467,10 +467,10 @@ export const CARD_UI: Record<CardLang, CardUI> = {
     got: "자격 취득 ",
     photoAlt: (n) => `${n} 강사 사진`,
     proofsTitle: "자격증 사진 · 눌러서 크게 보기",
-    reviewsTitle: (n) => `💬 학부모님이 보낸 카톡 ${n}개`,
+    reviewsTitle: (n) => `💬 학부모님 카톡 후기 ${n}개`,
     reviewsNote: "이름만 지우고 받은 그대로 옮겼어요",
-    reviewsMore: (n) => `${n}개 더 보기`,
-    reviewsLess: "접기",
+    reviewsOpen: "후기 보기 ▾",
+    reviewsLess: "접기 ▴",
     proofAria: (n, l) => `${n} ${l} 자격증 크게 보기`,
     certBtn: "자격증 보기",
     certAll: "자격확인서 모음 보기",
@@ -526,8 +526,8 @@ export const CARD_UI: Record<CardLang, CardUI> = {
     proofsTitle: "Certificates · tap to enlarge",
     reviewsTitle: (n) => `💬 ${n} messages from parents`,
     reviewsNote: "Names removed, words unchanged",
-    reviewsMore: (n) => `Show ${n} more`,
-    reviewsLess: "Show less",
+    reviewsOpen: "Show ▾",
+    reviewsLess: "Hide ▴",
     proofAria: (n, l) => `Enlarge ${n}'s ${l} certificate`,
     certBtn: "View certificates",
     certAll: "All certificates",
@@ -583,8 +583,8 @@ export const CARD_UI: Record<CardLang, CardUI> = {
     proofsTitle: "资格证照片 · 点击放大",
     reviewsTitle: (n) => `💬 家长发来的 ${n} 条消息`,
     reviewsNote: "仅删除姓名，原文照录",
-    reviewsMore: (n) => `再看 ${n} 条`,
-    reviewsLess: "收起",
+    reviewsOpen: "查看 ▾",
+    reviewsLess: "收起 ▴",
     proofAria: (n, l) => `放大 ${n} 的 ${l} 资格证`,
     certBtn: "查看资格证",
     certAll: "全部资格证",
