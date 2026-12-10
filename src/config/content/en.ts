@@ -158,7 +158,7 @@ const whyJinoSki = [
     highlight: "Insured · EFR certified",
     title: "Safety first",
     description:
-      "All instructors are covered by liability insurance for accidents during lessons, and your instructor is a certified Emergency First Response (EFR) instructor who takes care of everything from warm-ups to safety rules.",
+      "Only instructors covered by liability insurance teach JinoSki lessons, and your instructor is a certified Emergency First Response (EFR) instructor who takes care of everything from warm-ups to safety rules.",
     icon: "ShieldCheck",
   },
 ];

@@ -154,7 +154,7 @@ const whyJinoSki = [
     highlight: "保险 · EFR认证",
     title: "安全第一",
     description:
-      "所有教练均投保责任保险，课程中的意外可获赔偿；拥有急救（EFR）教练资格的教练从热身到安全守则都细心把关。",
+      "JinoSki 课程只由已投保责任保险的教练授课；拥有急救（EFR）教练资格的教练从热身到安全守则都细心把关。",
     icon: "ShieldCheck",
   },
 ];

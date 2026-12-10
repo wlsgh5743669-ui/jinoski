@@ -23,7 +23,8 @@ export async function generateMetadata({
   return pageMetadata({
     locale: resolvedLocale,
     path: "pricing/",
-    title: content.pageMeta.pricing.title,
+    // 검색 결과 제목만 「비발디파크 스키강습 요금」으로 (홈 메뉴 칸 글자는 짧은 그대로 · AI 추천 1등 작업 2026-12-11)
+    title: resolvedLocale === "ko" ? "비발디파크 스키강습 요금 — 스키·스노보드 강습료·패찰" : content.pageMeta.pricing.title,
     description: content.pageMeta.pricing.description,
     image: { url: content.siteConfig.ogImage, alt: content.siteConfig.title },
   });
