@@ -50,8 +50,8 @@ const TIMES: Record<Len, { label: string; time: string }[]> = {
     { label: "5교시(야간)", time: "19:00~21:00" },
   ],
   "3h": [
-    { label: "오전", time: "09:00~12:00" },
-    { label: "오후", time: "13:20~16:20" },
+    { label: "오전", time: "09:30~12:30" },
+    { label: "오후", time: "14:00~17:00" },
     { label: "야간", time: "19:00~22:00" },
   ],
   "4h": [

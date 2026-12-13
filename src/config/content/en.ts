@@ -223,8 +223,8 @@ const scheduleTimes = {
     { label: "Period 5 (night)", time: "19:00 – 21:00" },
   ],
   threeHour: [
-    { label: "Morning", time: "09:00 – 12:00" },
-    { label: "Afternoon", time: "13:20 – 16:20" },
+    { label: "Morning", time: "09:30 – 12:30" },
+    { label: "Afternoon", time: "14:00 – 17:00" },
     { label: "Night", time: "19:00 – 22:00" },
   ],
   fourHour: [
@@ -478,7 +478,7 @@ const faq: SiteContent["faq"] = [
   {
     question: "What are the lesson times?",
     answer:
-      "Lessons run in the following time slots.\n\n2-hour lessons\n· Morning 09:00–11:00 / 11:00–13:00\n· Afternoon 13:20–15:20 / 15:30–17:30\n· Night 19:00–21:00\n\n3-hour lessons: 09:00–12:00 / 13:20–16:20 / 19:00–22:00\n4-hour lessons: 09:00–13:00 / 13:20–17:20 / 19:00–23:00\n\nWe also offer One Day Full Care (meet 08:40 – 16:30) and Night Full Care (meet 13:40 · 14:00–17:30 + 19:00–22:00).",
+      "Lessons run in the following time slots.\n\n2-hour lessons\n· Morning 09:00–11:00 / 11:00–13:00\n· Afternoon 13:20–15:20 / 15:30–17:30\n· Night 19:00–21:00\n\n3-hour lessons: 09:30–12:30 / 14:00–17:00 / 19:00–22:00\n4-hour lessons: 09:00–13:00 / 13:20–17:20 / 19:00–23:00\n\nWe also offer One Day Full Care (meet 08:40 – 16:30) and Night Full Care (meet 13:40 · 14:00–17:30 + 19:00–22:00).",
   },
   {
     question: "Can I take a lesson without my own equipment?",
