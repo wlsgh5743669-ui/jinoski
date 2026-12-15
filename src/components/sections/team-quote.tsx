@@ -691,7 +691,7 @@ export function TeamQuote() {
     ...(wearN ? [`■ 스키복 대여 ${wearN}벌 · 1벌 ${wearCalc} → ${won(wearTotal)}`] : []),
     `예상 합계: ${won(grand)}${des ? " · 지정강사 포함" : ""}${wearN ? " · 스키복 포함" : ""}`,
     ...(fcNote ? [`※ ${fcNote}`] : []),
-    ...(wearN ? [] : ["※ 의류는 제휴 렌탈샵 안내 드립니다.^^"]),
+    ...(wearN ? [] : ["※ 스키복도 같이 빌리실 수 있어요 · 견적서에서 벌 수만 눌러 주세요"]),
     "※ 강사 일정 확인 후 확정",
   ].join("\n");
 
@@ -825,7 +825,7 @@ export function TeamQuote() {
         "매 수업 사진·영상 무료 · 리프트·장비 30% 할인 · 헬멧 할인 제외",
         ...(teacherPref ? [`강사 희망: ${TEACHER_PREFS[teacherPref]}`] : []),
         ...(fcNote ? [fcNote] : []),
-        ...(wearN ? (only ? [] : [`🧥 스키복 대여 ${wearN}벌 ${won(wearTotal)} 포함`]) : ["의류는 제휴 렌탈샵 안내 드립니다.^^"]),
+        ...(wearN ? (only ? [] : [`🧥 스키복 대여 ${wearN}벌 ${won(wearTotal)} 포함`]) : ["스키복도 같이 빌리실 수 있어요"]),
         ...(des && !only ? [`🎯 지정강사 ${designatedName(des.id, loc)} ${won(des.fee)} (시즌 1번) 포함`] : []),
         "예상 견적이에요. 강사 일정 확인 후 확정 금액을 안내드려요.",
       ],
@@ -968,7 +968,7 @@ export function TeamQuote() {
         "리프트·장비 30% 할인 · 헬멧 할인 제외",
         ...(teacherPref ? [`강사 희망: ${TEACHER_PREFS[teacherPref]}`] : []),
         ...(des ? [`${des.text} — 합계에 포함 (이번 시즌 이미 냈으면 그 줄 빼기)`] : []),
-        wearN ? `매 수업 사진·영상 무료 · 스키복 대여 ${wearN}벌 ${won(wearTotal)} 포함` : "매 수업 사진·영상 무료 · 의류는 제휴 렌탈샵 안내 드립니다.^^",
+        wearN ? `매 수업 사진·영상 무료 · 스키복 대여 ${wearN}벌 ${won(wearTotal)} 포함` : "매 수업 사진·영상 무료 · 스키복도 같이 빌리실 수 있어요",
       ],
     };
   }
@@ -1611,7 +1611,7 @@ export function TeamQuote() {
                     </ul>
                   </div>
                 )}
-                <p className="text-[12.5px] text-snow-500">의류는 제휴 렌탈샵 안내 드립니다.^^</p>
+                <p className="text-[12.5px] text-snow-500">스키복도 같이 빌리실 수 있어요 · 다음 단계 견적서에서 벌 수만 눌러 주세요</p>
                 <PriceBoard />
               </div>
             )}
@@ -1719,8 +1719,8 @@ export function TeamQuote() {
                   </div>
                 )}
 
-                {/* 🧥 스키복 대여 (대표 12-02 「견적서 맨 마지막에 의류 몇 벌 추가할 수 있는 란」) — 외국어 화면 · 이미 넣은 견적 · 관리자 고치기에서 보여요 */}
-                {(qloc !== "ko" || wearN > 0 || !!staffEdit) && (
+                {/* 🧥 스키복 대여 (대표 12-02 「견적서 맨 마지막에 의류 몇 벌 추가할 수 있는 란」 · 12-15 「견적서에서 의류를 바로 클릭할 수 있게」 → 한국어 화면에도 늘 보여요) */}
+                {(
                   <div className="mt-5 rounded-2xl border-2 border-brand-500/30 bg-brand-50/60 p-4">
                     <h3 className="text-[16px] font-bold text-ink-900">🧥 스키복 대여</h3>
                     <p className="text-[12.5px] text-snow-600">스키복도 빌리실 분이 있으면 벌 수를 눌러 주세요</p>
@@ -1765,7 +1765,7 @@ export function TeamQuote() {
                       </p>
                     ))}
                     <p className="mt-1 text-[12px] text-snow-500">
-                      {startDate ? "날짜별 평일·주말 요금" : "날짜 미정이라 주말 요금"} · 공휴일은 주말 요금{wearN ? "" : " · 의류는 제휴 렌탈샵 안내 드립니다.^^"}
+                      {startDate ? "날짜별 평일·주말 요금" : "날짜 미정이라 주말 요금"} · 공휴일은 주말 요금{wearN ? "" : " · 스키복도 같이 빌리실 수 있어요"}
                     </p>
                     <div className="mt-3">
                       <PriceBoard />

@@ -27,6 +27,10 @@ const RULES: Rule[] = [
   ["여러 명을 한 장에 넣으려면 사람을 고르세요. 고른 사람의 금액표와 합계만 나와요.", "To put several people on one quote, pick them below — only their prices and total are shown.", "想把几个人放在一张报价单上，请在下面选择——只显示所选人员的明细和合计。"],
   ["비밀번호는 4자리 이상으로 적어 주세요 (비워 두셔도 돼요)", "Password must be at least 4 characters (or leave it empty)", "密码至少4位（也可以不填）"],
   // 🧥 스키복 대여 (대표 12-02) — 중국어 화면도 영어로
+  ["스키복도 같이 빌리실 수 있어요 · 다음 단계 견적서에서 벌 수만 눌러 주세요", "Ski wear rental available — add it on your quote.", "Ski wear rental available — add it on your quote."],
+  ["스키복도 같이 빌리실 수 있어요 · 견적서에서 벌 수만 눌러 주세요", "Ski wear rental available — add it on your quote.", "Ski wear rental available — add it on your quote."],
+  ["스키복도 같이 빌리실 수 있어요", "Ski wear rental available — add it on your quote.", "Ski wear rental available — add it on your quote."],
+  ["의류는 제휴 렌탈샵 안내 드립니다.^^", "Ski wear rental available — add it on your quote.", "Ski wear rental available — add it on your quote."],
   [/벌 · 1벌 (?=\d)/g, "벌 · per set ", "벌 · per set "],
   ["스키복도 빌리실 분이 있으면 벌 수를 눌러 주세요", "Need ski wear too? Tap + for each set you need", "Need ski wear too? Tap + for each set you need"],
   [/강습 1번인 날은 (\d+)시간, 2번·풀케어 날은 (\d+)시간으로 준비해요 · 저희가 챙겨서 만나는 곳\(굿앤굿스 앞\)에서 기다려요 · 할인 제외/g, "$1h on one-lesson days, $2h on two-lesson or Full Care days · we pack it for you and wait in front of Good & Goods (your meeting point) — no rental queue · not discounted", "$1h on one-lesson days, $2h on two-lesson or Full Care days · we pack it for you and wait in front of Good & Goods (your meeting point) — no rental queue · not discounted"],
@@ -159,7 +163,6 @@ const RULES: Rule[] = [
   ["· 수업 시간표에 맞춰 자동", "· set from your lesson times", "· 按课程时间自动安排"],
   ["장비는 리프트보다 1시간 길게 자동으로 맞춰요 (5시간 → 장비 6시간)", "Rental is automatically 1 hour longer than the lift ticket (5h → 6h rental)", "装备时间自动比缆车多1小时（5小时 → 装备6小时）"],
   ["이날은 리프트·장비 안 써요", "No lift or rental this day", "当天不需要缆车和装备"],
-  ["의류는 제휴 렌탈샵 안내 드립니다.^^", "Ski wear rental available — add it on your quote.", "Ski wear rental available — add it on your quote."],
   ["패찰 포함 · 매 수업 사진·영상 무료", "Lesson permit included · free photos & video every lesson", "含教学许可 · 每节课免费拍照录像"],
   [/(\S+) 아꼈어요/g, "you save $1", "节省$1"],
   ["현장에서 리프트권·장비·헬멧을 이대로 준비해 드려요", "We'll have lift tickets, rentals and helmets ready on site as listed", "我们会在现场按此准备缆车票、装备和头盔"],

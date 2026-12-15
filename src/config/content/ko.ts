@@ -1204,7 +1204,7 @@ const bookingWizard: SiteContent["bookingWizard"] = {
     lessonFee: (price: string) => `레슨료 ${price}`,
     liftPassPlus: (price: string) => `+ 패찰 1인 ${price}`,
     liftPassIncluded: "패찰 포함",
-    extrasNotice: "리프트권·장비 렌탈은 정가에서 30% 할인된 금액으로 강습료와 함께 지노스키에 결제하실 수 있어요 (현장에서는 받기만 하면 돼요). 의류는 제휴 렌탈샵을 안내해 드려요.",
+    extrasNotice: "리프트권·장비 렌탈은 정가에서 30% 할인된 금액으로 강습료와 함께 지노스키에 결제하실 수 있어요 (현장에서는 받기만 하면 돼요). 스키복도 빌리실 수 있어요(1벌 하루 · 강습 1번인 날 20,000원 · 2번·풀케어 날 35,000원) — 예약하실 때 말씀해 주세요.",
     bookingNoticeTitle: "예약은 이렇게 진행돼요",
     bookingNoticeLines: [
       "① 지금 보내주시는 내용은 '예약 신청'이에요. 아직 확정 전이에요.",
