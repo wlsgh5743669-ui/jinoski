@@ -1354,7 +1354,7 @@ const ui: SiteContent["ui"] = {
   directions: {
     eyebrow: "Directions",
     title: "Getting Here",
-    description: "The meeting point is in front of the Good & Goods shop, just inside Ticket Office A (under the clock tower) at Vivaldi Park. Open your favorite map app for directions.",
+    description: "The meeting point is in front of the Good & Goods shop, just inside Ticket Office A (under the clock tower) at Vivaldi Park. Swipe the photos to see the way in, step by step.",
     naverMapLabel: "Naver Map",
     kakaoMapLabel: "Kakao Map",
     googleMapLabel: "Google Maps",

@@ -1359,7 +1359,7 @@ const ui: SiteContent["ui"] = {
   directions: {
     eyebrow: "Directions",
     title: "오시는 길",
-    description: "집합 장소는 비발디파크 시계탑 아래 매표소 A 문으로 들어오면 바로 보이는 Good & Goods(굿앤굿스) 앞이에요. 편한 지도 앱으로 바로 길 찾기를 열어보세요.",
+    description: "집합 장소는 비발디파크 시계탑 아래 매표소 A 문으로 들어오면 바로 보이는 Good & Goods(굿앤굿스) 앞이에요. 사진을 옆으로 넘기면 들어오는 길이 차례로 보여요.",
     naverMapLabel: "네이버 지도",
     kakaoMapLabel: "카카오맵",
     googleMapLabel: "구글 지도",

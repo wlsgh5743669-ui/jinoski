@@ -1310,7 +1310,7 @@ const ui: SiteContent["ui"] = {
   directions: {
     eyebrow: "Directions",
     title: "交通指南",
-    description: "集合地点为维瓦尔第公园 A售票处内 Good & Goods 店前。使用您习惯的地图应用立即查看路线。",
+    description: "集合地点为维瓦尔第公园 A售票处内 Good & Goods 店前。左右滑动照片，即可按顺序查看进入路线。",
     naverMapLabel: "Naver地图",
     kakaoMapLabel: "Kakao地图",
     googleMapLabel: "谷歌地图",
