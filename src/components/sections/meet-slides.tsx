@@ -85,6 +85,7 @@ export function MeetSlides() {
                 loading="lazy"
                 className={`h-full w-full ${s.tall ? "object-contain" : "object-cover"}`}
               />
+              {!s.tall && (
               <span
                 className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[13px] font-bold ${
                   s.spot === 1
@@ -96,6 +97,7 @@ export function MeetSlides() {
               >
                 {s.tag[loc]}
               </span>
+              )}
             </div>
             <figcaption className="px-4 pb-4 pt-3">
               <b className="block text-[16.5px] leading-snug text-ink-900">{s.title[loc]}</b>
