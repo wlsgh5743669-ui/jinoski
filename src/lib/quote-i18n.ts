@@ -26,6 +26,16 @@ const RULES: Rule[] = [
   ["정가 = 비발디파크 매표소 요금 · 30% 할인 후 100원 단위 올림 · 주말·공휴일은 주말 요금 · 장비는 리프트보다 1시간 길게 · 헬멧은 할인 제외", "Regular = Vivaldi Park ticket office price · 30% off, rounded up to ₩100 · weekends & holidays use weekend rates · rental is 1h longer than the lift · helmets not discounted", "原价 = 维瓦尔第公园售票处价格 · 7折后按100韩元进位 · 周末和节假日按周末价 · 装备比缆车多1小时 · 头盔不打折"],
   ["여러 명을 한 장에 넣으려면 사람을 고르세요. 고른 사람의 금액표와 합계만 나와요.", "To put several people on one quote, pick them below — only their prices and total are shown.", "想把几个人放在一张报价单上，请在下面选择——只显示所选人员的明细和合计。"],
   ["비밀번호는 4자리 이상으로 적어 주세요 (비워 두셔도 돼요)", "Password must be at least 4 characters (or leave it empty)", "密码至少4位（也可以不填）"],
+  // 12-22 점검: 영어·중국어 화면에 남은 한국어 (중국어 칸도 영어 · 대표 11-25)
+  ["주말 요금(날짜 미정)", "Weekend rate (no dates yet)", "Weekend rate (no dates yet)"],
+  [/🧥 스키복 대여 (\d+)벌 ([\d,]+원)은 팀 전체 견적에 따로 있어요/g, "🧥 Ski wear rental × $1 ($2) is on the full group quote", "🧥 Ski wear rental × $1 ($2) is on the full group quote"],
+  [/날짜 미정(?!이라)/g, "No dates yet", "No dates yet"],
+  [/^날짜별$/, "By date", "By date"],
+  [/^접기$/, "Close", "Close"],
+  ["사람을 골라주세요", "Pick people first", "Pick people first"],
+  ["사진으로 저장했어요 · 카톡으로 보내주세요", "Saved as a photo · send it to us in chat", "Saved as a photo · send it to us in chat"],
+  ["저장 완료!", "Saved!", "Saved!"],
+  ["개인정보 수집·이용 동의(필수)에 체크해 주세요", "Please tick the required privacy consent", "Please tick the required privacy consent"],
   // 🧥 스키복 대여 (대표 12-02) — 중국어 화면도 영어로
   ["스키복도 같이 빌리실 수 있어요 · 다음 단계 견적서에서 벌 수만 눌러 주세요", "Ski wear rental available — add it on your quote.", "Ski wear rental available — add it on your quote."],
   ["스키복도 같이 빌리실 수 있어요 · 견적서에서 벌 수만 눌러 주세요", "Ski wear rental available — add it on your quote.", "Ski wear rental available — add it on your quote."],

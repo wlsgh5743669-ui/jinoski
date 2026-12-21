@@ -12,6 +12,8 @@ export function MeetSlides() {
   const ui = meetSlideUi[loc];
   const track = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState(0);
+  // 넘어가는 중에 ›를 또 누르면 가던 사진 다음으로 (움직이는 동안 누른 게 씹히던 것 · 12-22 점검)
+  const want = useRef<number | null>(null);
 
   const mark = useCallback(() => {
     const t = track.current;
@@ -28,6 +30,7 @@ export function MeetSlides() {
       }
     });
     setCur(best);
+    if (want.current === best) want.current = null;
   }, []);
 
   useEffect(() => {
@@ -38,11 +41,17 @@ export function MeetSlides() {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(mark);
     };
+    // 손으로 밀면 단추로 가던 목표는 잊어요
+    const hand = () => { want.current = null; };
     t.addEventListener("scroll", on, { passive: true });
+    t.addEventListener("pointerdown", hand, { passive: true });
+    t.addEventListener("wheel", hand, { passive: true });
     window.addEventListener("resize", on);
     mark();
     return () => {
       t.removeEventListener("scroll", on);
+      t.removeEventListener("pointerdown", hand);
+      t.removeEventListener("wheel", hand);
       window.removeEventListener("resize", on);
       cancelAnimationFrame(raf);
     };
@@ -53,18 +62,21 @@ export function MeetSlides() {
     const t = track.current;
     if (!t) return;
     const n = Math.max(0, Math.min(MEET_SLIDES.length - 1, i));
+    want.current = n;
     const el = t.children[n] as HTMLElement;
     t.scrollTo({ left: el.offsetLeft - (t.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
   };
+
+  const step = (d: number) => go((want.current ?? cur) + d);
 
   return (
     <div className="mt-8">
       <div
         ref={track}
-        className="-mx-5 flex items-start snap-x snap-mandatory gap-3 overflow-x-auto px-[7%] pb-1 [scrollbar-width:none] sm:mx-auto sm:max-w-xl sm:px-[10%] [&::-webkit-scrollbar]:hidden"
+        className="relative -mx-5 flex items-start snap-x snap-mandatory gap-3 overflow-x-auto px-[7%] pb-1 [scrollbar-width:none] sm:mx-auto sm:max-w-xl sm:px-[10%] [&::-webkit-scrollbar]:hidden"
         onKeyDown={(e) => {
-          if (e.key === "ArrowLeft") go(cur - 1);
-          if (e.key === "ArrowRight") go(cur + 1);
+          if (e.key === "ArrowLeft") step(-1);
+          if (e.key === "ArrowRight") step(1);
         }}
         tabIndex={0}
         aria-roledescription="carousel"
@@ -111,7 +123,7 @@ export function MeetSlides() {
         <button
           type="button"
           aria-label={ui.prev}
-          onClick={() => go(cur - 1)}
+          onClick={() => step(-1)}
           className="flex h-11 w-11 items-center justify-center rounded-full border border-snow-300 bg-white text-ink-900 transition hover:border-brand-500 disabled:opacity-40"
           disabled={cur === 0}
         >
@@ -133,7 +145,7 @@ export function MeetSlides() {
         <button
           type="button"
           aria-label={ui.next}
-          onClick={() => go(cur + 1)}
+          onClick={() => step(1)}
           className="flex h-11 w-11 items-center justify-center rounded-full border border-snow-300 bg-white text-ink-900 transition hover:border-brand-500 disabled:opacity-40"
           disabled={cur === MEET_SLIDES.length - 1}
         >

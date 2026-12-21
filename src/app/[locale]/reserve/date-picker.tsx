@@ -6,6 +6,13 @@ import { cn } from "@/lib/utils";
 import { useContent } from "@/lib/use-content";
 import { useLocale } from "next-intl";
 import { HOLIDAYS, HOLIDAY_NAMES, SEASON_OPEN_DATE } from "@/config/lift-rental";
+import { useToday } from "@/lib/use-today";
+
+function startOfToday(): Date {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
 
 function toDateKey(date: Date): string {
   const y = date.getFullYear();
@@ -37,10 +44,10 @@ export function DatePicker({
   const { datePicker } = useContent();
   const loc = (useLocale().slice(0, 2) as "ko" | "en" | "zh");
   const L = loc === "en" || loc === "zh" ? loc : "ko";
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  // 지난 날짜 막기는 손님 폰의 오늘로 (빌드 날에 굳지 않게)
+  const today = useToday();
 
-  const initialMonth = value ? new Date(value) : getDefaultViewDate(today);
+  const initialMonth = value ? new Date(value) : getDefaultViewDate(today ?? startOfToday());
   const [viewYear, setViewYear] = useState(initialMonth.getFullYear());
   const [viewMonth, setViewMonth] = useState(initialMonth.getMonth());
 
@@ -100,7 +107,7 @@ export function DatePicker({
         {cells.map((date, i) => {
           if (!date) return <div key={`empty-${i}`} />;
           const key = toDateKey(date);
-          const isPast = date < today || date < SEASON_OPEN_DATE;
+          const isPast = (!!today && date < today) || date < SEASON_OPEN_DATE;
           const isSelected = key === value;
           const hol = HOLIDAYS.includes(key);
           const red = date.getDay() === 0 || hol;
@@ -129,7 +136,7 @@ export function DatePicker({
           );
         })}
       </div>
-      {firstOfMonth <= SEASON_OPEN_DATE && today < SEASON_OPEN_DATE && (
+      {firstOfMonth <= SEASON_OPEN_DATE && !!today && today < SEASON_OPEN_DATE && (
         <p className="mt-4 rounded-xl bg-ice-100 px-3 py-2 text-center text-[12.5px] font-semibold text-brand-700">
           {L === "en"
             ? `The season opens on ${SEASON_OPEN_DATE.toLocaleString("en-US", { month: "short" })} ${SEASON_OPEN_DATE.getDate()} — earlier dates can't be booked`

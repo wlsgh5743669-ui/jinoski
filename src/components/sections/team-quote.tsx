@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { renderQuoteImage } from "@/lib/quote-image";
 import { useStepHistory } from "@/lib/use-step-history";
+import { useToday } from "@/lib/use-today";
 import { useLocale } from "next-intl";
 import { asQLocale, trDeep, trQuote, useQuoteTranslate, type QLocale } from "@/lib/quote-i18n";
 import { HelmetGuideButton } from "@/components/shared/helmet-guide-button";
@@ -276,9 +277,11 @@ export function TeamQuote() {
         })
       );
     } else {
-      const n = Number(q.get("n"));
+      const n0 = Number(q.get("n"));
+      // 예전 링크도 풀케어는 하루 2타임으로 (n=1이면 반값으로 나오던 것 · 12-22 점검)
+      const n = n0 === 1 && l in TIMES && isFC(l) ? 2 : n0;
       if (n === 1 || n === 2)
-        setPlans(Array.from({ length: d || 1 }, () => ({ n, one: Number(q.get("ti")) || 0, two: Number(q.get("tw")) || 0 })));
+        setPlans(Array.from({ length: d || 1 }, () => ({ n, one: n0 === n ? Number(q.get("ti")) || 0 : 0, two: Number(q.get("tw")) || 0 })));
     }
     const g = (q.get("g") ?? "").split("-").map(Number);
     setSplit(g.every((x) => x >= 1 && x <= 3) && g.reduce((s, x) => s + x, 0) === a + k ? g : even(a + k, Math.ceil((a + k) / 3)));
@@ -715,6 +718,12 @@ export function TeamQuote() {
     if (wearN) q.set("w", String(wearN));
     return `${window.location.origin}/${loc}/quote/?${q.toString()}`;
   }
+  // 견적서 화면에서는 주소창도 지금 견적으로 맞춰 둬요 → 언어 단추(EN·中)를 눌러도 고친 견적 그대로 (12-22 점검)
+  useEffect(() => {
+    if (step !== 6 || adults + kids === 0) return;
+    const search = new URL(shareUrl()).search;
+    if (search !== window.location.search) window.history.replaceState(window.history.state, "", `${window.location.pathname}${search}${window.location.hash}`);
+  });
   async function copy(kind: "text" | "link") {
     try {
       await navigator.clipboard.writeText(kind === "text" ? trQuote(summary, qloc) : shareUrl());
@@ -776,12 +785,19 @@ export function TeamQuote() {
   };
   /** 견적서 이미지 (사진 저장 · 카톡 알림에 같이 사용) */
   /** only: 고른 사람만 (👥 부분 견적서 — 여러 집이 한 반일 때 집마다 따로 보내기 · 대표 11-11) */
-  const quoteImage = (type: "image/png" | "image/jpeg" = "image/png", loc: QLocale = qloc, mode: "simple" | "detail" = "detail", only?: number[]) => {
+  const quoteImage = (type: "image/png" | "image/jpeg" = "image/png", loc: QLocale = qloc, mode: "simple" | "detail" = "detail", onlyPick?: number[]) => {
+    // 다 고르면 전체 견적과 같게 (스키복·지정강사 포함 · 12-22 점검)
+    const only = onlyPick && onlyPick.length < people ? onlyPick : undefined;
     const picked = only ? personRows.filter((x) => only.includes(x.index)) : personRows;
     const pickedSum = picked.reduce((a, x) => a + x.pay, 0);
+    // 부분 견적서 맨 위 1인 강습료는 고른 사람 것으로 (전체 평균 말고)
+    const pickedHead1 = only && picked.length && perUnitN ? Math.round(picked.reduce((a, x) => a + x.lesson, 0) / picked.length / perUnitN / 1000) * 1000 : perHead1;
+    // 할인 줄도 고른 사람이 쓰는 리프트·장비만
+    const pickedKeys = new Set(picked.filter((x) => x.extra !== "none").map((x) => `${x.extra === "liftRental" ? "lr" : "lo"}-${x.child ? "k" : "a"}`));
+    const extrasShown = only ? extras.filter((x) => pickedKeys.has(x.key)) : extras;
     return renderQuoteImage(trDeep({
       title: `${trip} · ${period} · ${lenText} · ${sessionText}`,
-      total: `${perLabel} 약 ${won(perHead1)}`,
+      total: `${perLabel} 약 ${won(pickedHead1)}`,
       totalSub: only
         ? `${picked.map((x) => x.label).join(", ")} · 함께 배우는 ${people}명 중 ${picked.length}명 · 반 ${usedSplit.join("+")}`
         : `어른 ${adults} · 어린이 ${kids} · 반 ${usedSplit.join("+")}`,
@@ -805,11 +821,11 @@ export function TeamQuote() {
       })),
       // 날짜별 금액·시간은 위 「1인당 금액」 표에 다 있어서 여기는 할인 전후만 한 줄씩
       teams: [
-        ...(extras.length
+        ...(extrasShown.length
           ? [{
               name: "리프트·장비 30% 할인",
               amount: "",
-              lines: extras.map((x) => `${x.label.replace(" · ", " ")} 정가 ${won(x.regular)} → ${won(x.sale)} (1인)`),
+              lines: extrasShown.map((x) => `${x.label.replace(" · ", " ")} 정가 ${won(x.regular)} → ${won(x.sale)} (1인)`),
             }]
           : []),
         ...(des && !only
@@ -825,7 +841,7 @@ export function TeamQuote() {
         "매 수업 사진·영상 무료 · 리프트·장비 30% 할인 · 헬멧 할인 제외",
         ...(teacherPref ? [`강사 희망: ${TEACHER_PREFS[teacherPref]}`] : []),
         ...(fcNote ? [fcNote] : []),
-        ...(wearN ? (only ? [] : [`🧥 스키복 대여 ${wearN}벌 ${won(wearTotal)} 포함`]) : ["스키복도 같이 빌리실 수 있어요"]),
+        ...(wearN ? (only ? [`🧥 스키복 대여 ${wearN}벌 ${won(wearTotal)}은 팀 전체 견적에 따로 있어요`] : [`🧥 스키복 대여 ${wearN}벌 ${won(wearTotal)} 포함`]) : ["스키복도 같이 빌리실 수 있어요"]),
         ...(des && !only ? [`🎯 지정강사 ${designatedName(des.id, loc)} ${won(des.fee)} (시즌 1번) 포함`] : []),
         "예상 견적이에요. 강사 일정 확인 후 확정 금액을 안내드려요.",
       ],
@@ -839,25 +855,27 @@ export function TeamQuote() {
     const names = only ? `_${personRows.filter((x) => only.includes(x.index)).map((x) => x.label).join("_").replace(/[\\/:*?"<>|\s]/g, "").slice(0, 40)}` : "";
     return new File([blob], `${qloc === "ko" ? "지노스키_견적" : "JinoSki_quote"}${simple ? (qloc === "ko" ? "_간단" : "_simple") : ""}${names}_${trQuote(trip, qloc).replace(/\s/g, "")}.png`, { type: "image/png" });
   };
-  /** 휴대폰은 공유창(카톡으로 바로), PC는 내려받기 */
-  async function shareOrDownload(file: File) {
+  /** 휴대폰은 공유창(카톡으로 바로), PC는 내려받기 · 손님이 공유창을 닫으면 false (「저장 완료」를 안 띄워요 · 12-22 점검) */
+  async function shareOrDownload(file: File): Promise<boolean> {
     const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean };
     if (nav.canShare?.({ files: [file] }) && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
       try {
         await nav.share({ files: [file], title: qloc === "ko" ? "지노스키 견적" : "JinoSki quote" });
-      } catch {
-        // 공유창 닫음
+        return true;
+      } catch (e) {
+        // 공유창 닫음 = 저장 안 함 · 다른 이유로 공유가 막히면 아래 내려받기로
+        if ((e as Error)?.name === "AbortError") return false;
       }
-    } else {
-      const url = URL.createObjectURL(file);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = file.name;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
     }
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = file.name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    return true;
   }
   /** 👀 견적서 보기 — all: 간단 + 자세히 + 사람마다 한 장씩 · each: 사람마다 한 장씩 · picked: 고른 사람을 한 장으로 */
   async function viewParts(kind: "all" | "each" | "picked") {
@@ -876,7 +894,7 @@ export function TeamQuote() {
       for (const only of groups) {
         const rows = personRows.filter((x) => only.includes(x.index));
         const file = quoteFile(await quoteImage("image/png", qloc, "detail", only), false, only);
-        out.push({ title: rows.map((x) => x.label).join(", "), amount: won(rows.reduce((a, x) => a + x.pay, 0)), url: URL.createObjectURL(file), file });
+        out.push({ title: rows.map((x) => x.label).join(", "), amount: won(only.length >= people ? grand : rows.reduce((a, x) => a + x.pay, 0)), url: URL.createObjectURL(file), file });
       }
       setPartView(out);
     } finally {
@@ -897,7 +915,10 @@ export function TeamQuote() {
     trackEvent("quote_image", { people, days, mode });
     try {
       const blob = await quoteImage("image/png", qloc, mode === "simple" ? "simple" : "detail", only);
-      await shareOrDownload(quoteFile(blob, mode === "simple", only));
+      if (!(await shareOrDownload(quoteFile(blob, mode === "simple", only)))) {
+        setImgState("");
+        return;
+      }
       setImgState(`${mode}:done`);
       setTimeout(() => setImgState(""), 3000);
     } catch {
@@ -2250,7 +2271,7 @@ export function TeamQuote() {
                       </button>
                       {!canSend && status !== "sending" && (
                         <p className="mt-1.5 text-center text-[12px] text-snow-500">
-                          {!(name.trim() && phone.trim()) ? "이름과 휴대폰 번호를 넣으면 보낼 수 있어요" : phone.replace(/[^0-9]/g, "").length < 9 ? "휴대폰 번호를 확인해 주세요 (숫자 9자리 이상)" : "개인정보 수집·이용 동의(필수)에 체크해 주세요"}
+                          {!(name.trim() && phone.trim()) ? "이름과 휴대폰 번호를 넣으면 보낼 수 있어요" : phone.replace(/[^0-9]/g, "").length < 9 ? "휴대폰 번호를 확인해 주세요 (숫자 9자리 이상)" : pwBad ? "비밀번호는 4자리 이상으로 적어 주세요 (비워 두셔도 돼요)" : "개인정보 수집·이용 동의(필수)에 체크해 주세요"}
                         </p>
                       )}
                       {status === "failed" && (
@@ -2699,8 +2720,9 @@ function RangeCalendar({
   days: number;
   onChange: (start: string, days: number) => void;
 }) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+  // 지난 날짜 막기는 손님 폰의 오늘로 (빌드 날에 굳지 않게 · 12-22)
+  const todayLive = useToday();
+  const today = todayLive ?? (() => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; })();
   // 비시즌(4~10월)엔 12월부터 보여줘요
   const init = start
     ? new Date(`${start}T00:00:00`)
@@ -2771,7 +2793,7 @@ function RangeCalendar({
       <div className="mt-1.5 grid grid-cols-7 gap-y-1">
         {cells.map((d, i) => {
           if (!d) return <div key={`e${i}`} />;
-          const past = d < today || d < SEASON_OPEN_DATE;
+          const past = (!!todayLive && d < todayLive) || d < SEASON_OPEN_DATE;
           const isStart = !!startD && d.getTime() === startD.getTime();
           const isEnd = !!endD && days > 1 && d.getTime() === endD.getTime();
           const inRange = !!startD && !!endD && d > startD && d < endD;
@@ -2805,7 +2827,7 @@ function RangeCalendar({
           );
         })}
       </div>
-      {first <= SEASON_OPEN_DATE && today < SEASON_OPEN_DATE && (
+      {first <= SEASON_OPEN_DATE && !!todayLive && todayLive < SEASON_OPEN_DATE && (
         <p className="mt-2 rounded-xl bg-ice-100 px-3 py-2 text-center text-[12.5px] font-semibold text-brand-700">
           {SEASON_OPEN_DATE.getMonth() + 1}월 {SEASON_OPEN_DATE.getDate()}일 개장 — 그 전 날짜는 고를 수 없어요
         </p>
