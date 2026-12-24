@@ -263,13 +263,14 @@ export const INSTRUCTOR_CARDS = {
       proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/daehyun-ski1.jpg" }],
     },
     {
+      // 대표 12-25 「재원이는 경력3년」「3년차로」「홈페이지도 바꿔」(OPS 세션 전달) → 3년차
       // 대표 12-24 「재원이 증명사진 자격증 … 스키복으로 변경해서 올려줘」「홈페이지에 넣어」 · 운영앱 INS-042 (사진 = 운영앱 증명사진 → 카브 팀복)
       // 스키 레벨1 = KSIA 자격확인서 취득일 2019-04-01 · 스키 티칭1 = 한국스키장경영협회 2024년 스키지도요원(Teaching Ⅰ) 확인서
       id: "jaewon",
       fee: "base",
       gender: "m",
       name: "정재원",
-      years: "2년차",
+      years: "3년차",
       certs: [{ label: "스키 레벨1" }, { label: "스키 티칭1" }],
       got: "스키 레벨1 2019년",
       languages: "영어",
