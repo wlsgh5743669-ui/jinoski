@@ -683,7 +683,7 @@ const teamCertificates: SiteContent["teamCertificates"] = {
     { image: "/images/certs/cert-sb-l1-04.jpg", level: "sb1" },
   ],
   levelLabels: { ski2: "双板 Level 2", ski1: "双板 Level 1", sb1: "单板 Level 1" },
-  topTier: { label: "Level 2 · Teaching 2", names: ["Jinho Park", "Jiyul Koo", "Junseong Heo", "Teru Onodera", "Hyoeun Kim"] },
+  topTier: { label: "Level 2 · Teaching 2", names: ["Jinho Park", "Teru Onodera"] },
 };
 
 // TODO: 샘플 영상(public/videos/sample.mp4)·사진(public/images/samples/*.jpg)을 넣고 아래를 채우면 섹션이 자동으로 나타나요.
@@ -1365,7 +1365,7 @@ const pageMeta = {
   instructor: {
     title: "JinoSki 教练团队介绍",
     description:
-      "JinoSki 16位教练全部持有韩国滑雪指导者联盟（KSIA）或日本 SAJ 官方资格，与首席教练朴镇浩（双板 Level 2·单板 Level 1）一起在大明维瓦尔第执教。",
+      "JinoSki 13位教练全部持有韩国滑雪指导者联盟（KSIA）或日本 SAJ 官方资格，与首席教练朴镇浩（双板 Level 2·单板 Level 1）一起在大明维瓦尔第执教。",
   },
   gallery: {
     title: "课程现场照片",

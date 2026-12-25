@@ -722,7 +722,7 @@ const teamCertificates: SiteContent["teamCertificates"] = {
     { image: "/images/certs/cert-sb-l1-04.jpg", level: "sb1" },
   ],
   levelLabels: { ski2: "Ski Level 2", ski1: "Ski Level 1", sb1: "Snowboard Level 1" },
-  topTier: { label: "Level 2 · Teaching 2", names: ["Jinho Park", "Jiyul Koo", "Junseong Heo", "Teru Onodera", "Hyoeun Kim"] },
+  topTier: { label: "Level 2 · Teaching 2", names: ["Jinho Park", "Teru Onodera"] },
 };
 
 // TODO: 샘플 영상(public/videos/sample.mp4)·사진(public/images/samples/*.jpg)을 넣고 아래를 채우면 섹션이 자동으로 나타나요.
@@ -1411,7 +1411,7 @@ const pageMeta = {
   instructor: {
     title: "JinoSki Instructors",
     description:
-      "16 certified JinoSki instructors (KSIA · SAJ) teaching at Vivaldi Park, led by head instructor Jinho Park (Ski Level 2 · Snowboard Level 1).",
+      "13 certified JinoSki instructors (KSIA · SAJ) teaching at Vivaldi Park, led by head instructor Jinho Park (Ski Level 2 · Snowboard Level 1).",
   },
   gallery: {
     title: "Lesson Photo Gallery",

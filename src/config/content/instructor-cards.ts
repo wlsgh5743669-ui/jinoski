@@ -1,7 +1,7 @@
 /**
  * 강사진 페이지 「강사진을 만나 보세요」 회전 카드 (한국어 원본 + 아래 영어·중국어 글).
  *
- * 대표 11-19: 교육생은 빼고, 운영앱에 자격확인서가 올라온 강사만 + 팀장 조재현·황인국 + 구지율·김홍열(확인서 없음 → 운영앱 자격만, 취득 연도 없음 · 11-25 구지율·이우희 자격증 사진 넣음). 테루는 일본 SAJ 지도원 합격증(운영앱 「기타」 자격증), 총효진은 스키·보드 레벨1.
+ * 대표 11-19: 교육생은 빼고, 운영앱에 자격확인서가 올라온 강사만 + 팀장 조재현·황인국 + 김홍열(확인서 없음 → 운영앱 자격만, 취득 연도 없음 · 11-25 이우희 자격증 사진 넣음). 테루는 일본 SAJ 지도원 합격증(운영앱 「기타」 자격증), 총효진은 스키·보드 레벨1.
  * 사진 = 운영앱 증명사진 → public/images/instructors/<id>.jpg (세로 3:4)
  * 년차 = 운영앱 년차 / 취득 = 자격확인서의 취득일(발급일)
  * 자격증 사진 = 운영앱 자격증 파일에서 생년월일·주소·QR을 가려 public/images/instructors/certs/ 에 (박진호는 public/images/certs/*-jinho)
@@ -103,70 +103,7 @@ export const INSTRUCTOR_CARDS = {
       image: "/images/instructors/ingook.jpg",
       proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/ingook-ski1.jpg" }, { label: "CSIA 레벨1", src: "/images/instructors/certs/ingook-csia1.jpg" }],
     },
-    {
-      id: "jiyul",
-      fee: "high",
-      gender: "f",
-      name: "구지율",
-      years: "6년차",
-      certs: [{ label: "스키 레벨1" }, { label: "스키 티칭2" }, { label: "장애인스포츠지도사 2급" }, { label: "레크리에이션지도사 1급" }],
-      got: "스키 레벨1 2025년",
-      languages: "영어",
-      extra: "응급처치·CPR 자격",
-      image: "/images/instructors/jiyul.jpg",
-      // 11-29 대표 「지율이 자격증 5개 다 넣어 줘」: 장애인스포츠지도사 2급(골볼·문체부 2025-12-05) · 한국실용레크리에이션지도사 1급(2023-06-12) · 캐나다 적십자 Standard First Aid & CPR/AED level C(2025-04-23~2028-04-22)
-      proofs: [
-        { label: "스키 레벨1", src: "/images/instructors/certs/jiyul-ski1.jpg" },
-        { label: "스키 티칭2", src: "/images/instructors/certs/jiyul-t2.jpg" },
-        { label: "장애인스포츠지도사 2급", src: "/images/instructors/certs/jiyul-para2.jpg" },
-        { label: "레크리에이션지도사 1급", src: "/images/instructors/certs/jiyul-rec1.jpg" },
-        { label: "응급처치·CPR", src: "/images/instructors/certs/jiyul-cpr.jpg" },
-      ],
-    },
-    {
-      id: "hyoeun",
-      fee: "high",
-      gender: "f",
-      name: "김효은",
-      years: "6년차",
-      certs: [{ label: "스키 레벨1" }, { label: "스키 티칭2" }],
-      got: "스키 레벨1 2022년",
-      languages: "영어",
-      image: "/images/instructors/hyoeun.jpg",
-      proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/hyoeun-ski1.jpg" }, { label: "스키 티칭1", src: "/images/instructors/certs/hyoeun-t1.jpg" }, { label: "스키 티칭2", src: "/images/instructors/certs/hyoeun-t2.jpg" }],
-    },
-    {
-      id: "junseong",
-      fee: "high",
-      gender: "m",
-      name: "허준성",
-      years: "4년차",
-      certs: [{ label: "스키 레벨1" }, { label: "스키 티칭2" }],
-      got: "스키 레벨1 2025년",
-      image: "/images/instructors/junseong.jpg",
-      proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/junseong-ski1.jpg" }, { label: "스키 티칭1", src: "/images/instructors/certs/junseong-t1.jpg" }, { label: "스키 티칭2", src: "/images/instructors/certs/junseong-t2.jpg" }],
-      // 12-10 대표 「허준성 강사의 후기야 이름이랑 그런 것들 지워주고 일단은 준성이를 통해서 한번 넣어 보자」
-      // 카톡 캡처 19장 · 학부모님 말만 · 아이 이름은 「아이」로 · 한 집에 한 개 · 스키장 이름 안 넣음
-      // 12-10 대표 「복사해서 한 게 아니라 캡처한 스크린샷을 이름만 모자이크하고 눌러서 보면 어떻게 감사를 표하는지 직관적으로」
-      reviewShots: Array.from({ length: 17 }, (_, i) => `/images/instructors/reviews/heo-${String(i + 1).padStart(2, "0")}.jpg`),
-      reviews: [
-        "저녁을 먹는 지금까지 아이가 선생님 얘기만 합니다. 진심으로 아이를 대해주시고 잘 가르쳐주신것 같아서 정말 감사드려요. 다음에도 꼭 스키강습은 허준성선생님께 받을거라고 제게 계속 다짐을 받아요ㅎㅎ",
-        "이번 시즌 코치님 덕분에 아이가 스키를 좋아하게 되고, 저희 부부까지 스키를 배우게 됐어요ㅎㅎ",
-        "아이가 돌아오면서 너무너무 재밌었다고 백번 얘기해서 귀에 피나는줄..ㅠㅠ ㅋㅋ 칭찬을 많이해주셔서 그런듯해요ㅎㅎ 감사합니다^^!!",
-        "선생님 덕분에 이번 시즌 제대로 스키를 배웠습니다. 정말 감사드립니다! 올해 11월쯤 선생님 스케줄이 어떻게 될지 개인톡으로 먼저 연락드리겠습니다. 다음 시즌에는 좀 더 길게 레슨을 받으면 좋을것 같아요!",
-        "아이도 스키가..오늘이 젤 재밌었다고 하더라구요~~^^ 강사님덕분에 자신감도 생기고.. 스키를 더 좋아하게 된 거 같아용~~^^ 열정적으로 알려주셔서 감사합니당~~~♡",
-        "영상보니 정말 자신감 있게 잘 내려오네요 잘 가르쳐 주셔서 감사합니다!! 내일 집에 가는 날인데 또 강습 받고 싶다고해서 강습 신청하게되면 선생님 또 뵈면 좋겠습니다~!!",
-        "아이가 어제 너무 재미있었다고 게임하는 것 만큼 좋았다고 하더라구요 선생님 덕분에 아이가 더 재미있게 스키를 탔던거 같아요 감사합니다",
-        "아이도 너무 재밌었다며 선생님과 대화 나눈 얘기도 신나서 해주더라고요~! 시작을 좋은 분께 즐겁게 배운거 같아서 너무 좋으네요^^",
-        "추운 날씨에 고생 많으셨습니다. 아이가 코치님 넘 좋아하네요^^ 잘 가르쳐주셔서 감사하고 나중에 연락드릴게요ㅎㅎ",
-        "아이가 너무즐거운시간보냈다고 자랑하더라구요. 잘챙겨주시고 잘가르쳐주셔서 진심으로감사드립니다!!",
-        "덕분에 첫 스키 입문을 너무 재미있게 마쳤습니다~ 다음에 또 뵐 수 있길 바랍니다.",
-        "멋진 사진과 영상도 남겨주셔서 감사합니다. 아이들이 선생님 넘 친절하고 재밌었다고 이야기해주네요 다음 수업 때 또 만날수 있길요♡",
-        "아이가 정말 즐겁게 타네요! 잘 가르쳐주셔서 정말 많이 늘었네요ㅎㅎ 너무 감사합니다!",
-        "와우 영상 너무 멋있어요!! 감동입니다ㅠ 아이랑 지금 같이 봤는데 너무 좋아하네요ㅎㅎ 다시한번 감사드립니다!!",
-        "잘 가르쳐 주시고 용기를 주셔서 일단 계속 해봐야 겠단 생각이 ㅋㅋ 좋은 밤 되시고 다음 강습시간에 뵙겠습니다!!",
-      ],
-    },
+    // 12-25 대표 「싹 지워줘」: 무단으로 그만둔 강사 3명 카드·자격증 사진·후기 캡처 지움
     {
       id: "ari",
       fee: "base",
@@ -337,10 +274,7 @@ const PEOPLE_TEXT: Record<"en" | "zh", Record<string, { name: string; got?: stri
     jaehyun: { name: "Jaehyun Cho" },
     teru: { name: "Teru Onodera", got: "Passed the SAJ instructor exam (2026)" },
     ingook: { name: "Ingook Hwang", got: "CSIA Level 1 (2021) · Ski Level 1 (2024)" },
-    jiyul: { name: "Jiyul Koo", got: "Ski Level 1 (2025)" },
-    hyoeun: { name: "Hyoeun Kim", got: "Ski Level 1 (2022)" },
     ari: { name: "Ari Kim", got: "Ski Level 1 (2026)" },
-    junseong: { name: "Junseong Heo", got: "Ski Level 1 (2025)" },
     yunsang: { name: "Yunsang Lee", got: "Ski Level 1 (2026)" },
     haeun: { name: "Haeun Lee", got: "Ski Level 1 (2026)" },
     hyojin: { name: "Hyojin Cong", got: "Ski Level 1 · Snowboard Level 1 (2025)" },
@@ -355,10 +289,7 @@ const PEOPLE_TEXT: Record<"en" | "zh", Record<string, { name: string; got?: stri
     jaehyun: { name: "Jaehyun Cho" },
     teru: { name: "Teru Onodera", got: "2026年度 SAJ 指导员考试合格" },
     ingook: { name: "Ingook Hwang", got: "CSIA Level 1（2021年）· 双板 Level 1（2024年）" },
-    jiyul: { name: "Jiyul Koo", got: "双板 Level 1（2025年）" },
-    hyoeun: { name: "Hyoeun Kim", got: "双板 Level 1（2022年）" },
     ari: { name: "Ari Kim", got: "双板 Level 1（2026年）" },
-    junseong: { name: "Junseong Heo", got: "双板 Level 1（2025年）" },
     yunsang: { name: "Yunsang Lee", got: "双板 Level 1（2026年）" },
     haeun: { name: "Haeun Lee", got: "双板 Level 1（2026年）" },
     hyojin: { name: "Hyojin Cong", got: "双板 Level 1 · 单板 Level 1（2025年）" },

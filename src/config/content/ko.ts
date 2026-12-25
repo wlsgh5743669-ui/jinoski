@@ -729,7 +729,7 @@ const teamCertificates: SiteContent["teamCertificates"] = {
     { image: "/images/certs/cert-sb-l1-04.jpg", level: "sb1" },
   ],
   levelLabels: { ski2: "스키 레벨2", ski1: "스키 레벨1", sb1: "스노보드 레벨1" },
-  topTier: { label: "레벨2 · 티칭2", names: ["박진호", "구지율", "허준성", "테루", "김효은"] },
+  topTier: { label: "레벨2 · 티칭2", names: ["박진호", "테루"] },
 };
 
 // TODO: 샘플 영상(public/videos/sample.mp4)·사진(public/images/samples/*.jpg)을 넣고 아래를 채우면 섹션이 자동으로 나타나요.
@@ -1415,7 +1415,7 @@ const pageMeta = {
   instructor: {
     title: "지노스키 강사진 소개",
     description:
-      "지노스키 강사진 16명 — 모두 대한스키지도자연맹·일본 SAJ 공인 자격을 가진 강사예요. 대표 박진호 강사(스키 Level 2·스노보드 Level 1)와 함께 비발디파크에서 가르쳐요.",
+      "지노스키 강사진 13명 — 모두 대한스키지도자연맹·일본 SAJ 공인 자격을 가진 강사예요. 대표 박진호 강사(스키 Level 2·스노보드 Level 1)와 함께 비발디파크에서 가르쳐요.",
   },
   gallery: {
     title: "강습 현장 사진",
