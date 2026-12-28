@@ -779,8 +779,79 @@ const galleryItems = [
   { type: "image", src: "/images/gallery-40.jpg", alt: "Three kids striking playful poses on the slope on a cloudy day", tall: true },
 ];
 
-// 네이버 스마트스토어 실제 구매 리뷰 (2026-09-25 엑셀 내보내기: 24/25·25/26 시즌)
+// 네이버 스마트스토어 실제 구매 리뷰 (2026-09-25 엑셀 내보내기: 24/25·25/26 시즌 + 26/27 시즌은 맨 위)
 const reviews: SiteContent["reviews"] = [
+  // 26/27 시즌 스마트스토어 리뷰 (2026-12-29 상품 리뷰에서 가져옴 · 5점만)
+  {
+    name: "best******",
+    rating: 5,
+    lesson: "All-in-One Package",
+    category: "kids",
+    date: "2026.12.27",
+    photo: "/images/reviews/r-best-20261227.jpg",
+    content:
+      "My child had so much fun and learned well.\nThe instructor was kind and explained everything at my child's level.\nThank you!",
+  },
+  {
+    name: "dm****",
+    rating: 5,
+    lesson: "4-Hour Intensive",
+    category: "basic",
+    date: "2026.12.26",
+    photo: "/images/reviews/r-dm-20261226.jpg",
+    content:
+      "My skills improved a lot in a short time. The feedback was great, so I'll be back to JinoSki next time.",
+  },
+  {
+    name: "kh00***",
+    rating: 5,
+    lesson: "8-Lesson Season Pass",
+    category: "season",
+    date: "2026.12.23",
+    photo: "/images/reviews/r-kh00-20261223.jpg",
+    content:
+      "My child was skiing for the very first time, and the instructor taught the basics step by step — carefully, even on a busy slope.",
+  },
+  {
+    name: "sens*****",
+    rating: 5,
+    lesson: "All-in-One Package",
+    category: "kids",
+    date: "2026.12.11",
+    photo: "/images/reviews/r-sens-20261211.jpg",
+    content:
+      "The lesson went step by step so my child could get used to skiing for the first time. Afterwards they said they loved it and want another lesson next time.",
+  },
+  {
+    name: "n_****",
+    rating: 5,
+    lesson: "Kids 1:1 Lesson",
+    category: "kids",
+    date: "2026.12.08",
+    photo: "/images/reviews/r-n-20261208a.jpg",
+    content:
+      "My child had fun learning to ski with a kind instructor.",
+  },
+  {
+    name: "n_****",
+    rating: 5,
+    lesson: "Toddler 1:1 Lesson",
+    category: "kids",
+    date: "2026.12.08",
+    photo: "/images/reviews/r-n-20261208b.jpg",
+    content:
+      "The instructor was so kind and taught really well.",
+  },
+  {
+    name: "a080***",
+    rating: 5,
+    lesson: "One Day Full Care",
+    category: "full",
+    date: "2026.11.12",
+    photo: undefined,
+    content:
+      "The best — truly, really, really great.",
+  },
   {
     name: "srlo****",
     rating: 5,
@@ -1328,7 +1399,7 @@ const ui: SiteContent["ui"] = {
     prevAriaLabel: "Previous review",
     nextAriaLabel: "Next review",
     sourceBadge: "Verified Naver Smart Store purchase review",
-    eventNote: "These reviews were left by customers who joined our 24/25 and 25/26 season Smart Store review event (coffee or photo prints as a thank-you gift).",
+    eventNote: "These are reviews from real Smart Store customers. Some were left as part of our review event (coffee or photo prints as a thank-you gift) or with Naver Points given for photo reviews.",
     eventChip: "Review event entry",
     readMore: "Read more",
     readLess: "Show less",
@@ -1411,7 +1482,7 @@ const pageMeta = {
   instructor: {
     title: "JinoSki Instructors",
     description:
-      "13 certified JinoSki instructors (KSIA · SAJ) teaching at Vivaldi Park, led by head instructor Jinho Park (Ski Level 2 · Snowboard Level 1).",
+      "12 certified JinoSki instructors (KSIA · SAJ) teaching at Vivaldi Park, led by head instructor Jinho Park (Ski Level 2 · Snowboard Level 1).",
   },
   gallery: {
     title: "Lesson Photo Gallery",

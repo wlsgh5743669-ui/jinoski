@@ -740,8 +740,79 @@ const galleryItems = [
   { type: "image", src: "/images/gallery-40.jpg", alt: "阴天在雪道上摆出搞怪姿势的三个孩子", tall: true },
 ];
 
-// 네이버 스마트스토어 실제 구매 리뷰 (2026-09-25 엑셀 내보내기: 24/25·25/26 시즌)
+// 네이버 스마트스토어 실제 구매 리뷰 (2026-09-25 엑셀 내보내기: 24/25·25/26 시즌 + 26/27 시즌은 맨 위)
 const reviews: SiteContent["reviews"] = [
+  // 26/27 시즌 스마트스토어 리뷰 (2026-12-29 상품 리뷰에서 가져옴 · 5점만)
+  {
+    name: "best******",
+    rating: 5,
+    lesson: "All-in-One 套餐",
+    category: "kids",
+    date: "2026.12.27",
+    photo: "/images/reviews/r-best-20261227.jpg",
+    content:
+      "孩子学得非常开心。\n教练很亲切，按照孩子的水平耐心讲解。\n谢谢！",
+  },
+  {
+    name: "dm****",
+    rating: 5,
+    lesson: "4小时集中课程",
+    category: "basic",
+    date: "2026.12.26",
+    photo: "/images/reviews/r-dm-20261226.jpg",
+    content:
+      "短时间内水平提高了很多。反馈也很到位，下次还会来找 JinoSki。",
+  },
+  {
+    name: "kh00***",
+    rating: 5,
+    lesson: "雪季8次课程",
+    category: "season",
+    date: "2026.12.23",
+    photo: "/images/reviews/r-kh00-20261223.jpg",
+    content:
+      "孩子第一次接触滑雪，教练从基础开始一步步教，即使雪道很拥挤也教得非常细心。",
+  },
+  {
+    name: "sens*****",
+    rating: 5,
+    lesson: "All-in-One 套餐",
+    category: "kids",
+    date: "2026.12.11",
+    photo: "/images/reviews/r-sens-20261211.jpg",
+    content:
+      "教练一步步教，让第一次滑雪的孩子慢慢适应。孩子说很喜欢，下次还想再上课。",
+  },
+  {
+    name: "n_****",
+    rating: 5,
+    lesson: "儿童 1对1 课程",
+    category: "kids",
+    date: "2026.12.08",
+    photo: "/images/reviews/r-n-20261208a.jpg",
+    content:
+      "孩子跟着亲切的教练开心地学了滑雪，很满意。",
+  },
+  {
+    name: "n_****",
+    rating: 5,
+    lesson: "幼儿 1对1 课程",
+    category: "kids",
+    date: "2026.12.08",
+    photo: "/images/reviews/r-n-20261208b.jpg",
+    content:
+      "老师非常亲切，教得很好。",
+  },
+  {
+    name: "a080***",
+    rating: 5,
+    lesson: "One Day Full Care",
+    category: "full",
+    date: "2026.11.12",
+    photo: undefined,
+    content:
+      "最棒了，真的非常非常好。",
+  },
   {
     name: "srlo****",
     rating: 5,
@@ -1284,7 +1355,7 @@ const ui: SiteContent["ui"] = {
     prevAriaLabel: "上一条评价",
     nextAriaLabel: "下一条评价",
     sourceBadge: "Naver Smart Store 真实购买评价",
-    eventNote: "以下评价来自参加 24/25·25/26 雪季 Smart Store 评价活动（赠送咖啡或照片冲印）的学员。",
+    eventNote: "以下是在 Smart Store 实际购买的学员留下的评价，其中部分来自评价活动（赠送咖啡或照片冲印）或晒图评价的 Naver 积分奖励。",
     eventChip: "参加评价活动",
     readMore: "展开",
     readLess: "收起",
@@ -1365,7 +1436,7 @@ const pageMeta = {
   instructor: {
     title: "JinoSki 教练团队介绍",
     description:
-      "JinoSki 13位教练全部持有韩国滑雪指导者联盟（KSIA）或日本 SAJ 官方资格，与首席教练朴镇浩（双板 Level 2·单板 Level 1）一起在大明维瓦尔第执教。",
+      "JinoSki 12位教练全部持有韩国滑雪指导者联盟（KSIA）或日本 SAJ 官方资格，与首席教练朴镇浩（双板 Level 2·单板 Level 1）一起在大明维瓦尔第执教。",
   },
   gallery: {
     title: "课程现场照片",

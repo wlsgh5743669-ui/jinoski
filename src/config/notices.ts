@@ -14,6 +14,36 @@ export type Notice = {
 
 export const NOTICES: Notice[] = [
   {
+    id: "lesson-3h-times",
+    date: "2026-12-29",
+    title: {
+      ko: "3시간 강습 시간이 바뀌었어요",
+      en: "New times for 3-hour lessons",
+      zh: "3小时课程时间调整",
+    },
+    body: {
+      ko: "12월 13일부터 3시간 강습은 오전 09:30~12:30, 오후 14:00~17:00에 해요. 야간은 그대로 19:00~22:00이에요.\n2시간·4시간 강습과 풀케어 시간은 바뀌지 않았어요.",
+      en: "Since December 13, 3-hour lessons run 09:30–12:30 (morning) and 14:00–17:00 (afternoon). The night lesson stays 19:00–22:00.\n2-hour, 4-hour and Full Care times are unchanged.",
+      zh: "自12月13日起，3小时课程时间为上午 09:30~12:30、下午 14:00~17:00，夜间仍为 19:00~22:00。\n2小时、4小时课程及 Full Care 时间不变。",
+    },
+    link: { href: "/lessons", label: { ko: "강습 안내 보기", en: "See lessons", zh: "查看课程" } },
+  },
+  {
+    id: "lift-ticket-2627",
+    date: "2026-12-29",
+    title: {
+      ko: "처음 배우는 분도 리프트권이 필요해요",
+      en: "Beginners need a lift ticket too",
+      zh: "初学者也需要缆车票",
+    },
+    body: {
+      ko: "입문 강습을 들어도 리프트권은 꼭 준비해 주세요.\n26/27 시즌 비발디파크에는 3시간권이 없어요. 하루 강습 1번이면 5시간권, 2번이나 풀케어면 7시간권으로 준비해요. 견적에서 리프트권·장비를 같이 계산해 볼 수 있어요.",
+      en: "Please get a lift ticket even for a first-time beginner lesson.\nVivaldi Park has no 3-hour ticket this 26/27 season: one lesson a day goes with a 5-hour ticket, two lessons or Full Care with a 7-hour ticket. You can add lift tickets and rentals in the quote.",
+      zh: "即使参加入门课程，也请准备缆车票。\n26/27雪季维瓦尔第公园没有3小时票：每天1节课配5小时票，2节课或 Full Care 配7小时票。可以在报价中一起计算缆车票和装备。",
+    },
+    link: { href: "/quote", label: { ko: "견적 내 보기", en: "Get a quote", zh: "获取报价" } },
+  },
+  {
     id: "junior-badge",
     date: "2026-10-25",
     title: {

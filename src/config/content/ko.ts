@@ -786,8 +786,79 @@ const galleryItems = [
   { type: "image", src: "/images/gallery-40.jpg", alt: "흐린 날 슬로프에서 장난스럽게 포즈를 취한 어린이 수강생 세 명", tall: true },
 ];
 
-// 네이버 스마트스토어 실제 구매 리뷰 (2026-09-25 엑셀 내보내기: 24/25·25/26 시즌)
+// 네이버 스마트스토어 실제 구매 리뷰 (2026-09-25 엑셀 내보내기: 24/25·25/26 시즌 + 26/27 시즌은 맨 위)
 const reviews: SiteContent["reviews"] = [
+  // 26/27 시즌 스마트스토어 리뷰 (2026-12-29 상품 리뷰에서 가져옴 · 5점만)
+  {
+    name: "best******",
+    rating: 5,
+    lesson: "올인원 패키지",
+    category: "kids",
+    date: "2026.12.27",
+    photo: "/images/reviews/r-best-20261227.jpg",
+    content:
+      "아이가 너무 즐겁게 잘 배웠습니다\n강사님도 친절하시고 아이 눈높이에 맞춰 잘 알려주셨습니다\n감사합니다",
+  },
+  {
+    name: "dm****",
+    rating: 5,
+    lesson: "4시간 집중 강습",
+    category: "basic",
+    date: "2026.12.26",
+    photo: "/images/reviews/r-dm-20261226.jpg",
+    content:
+      "단시간에 실력이 많이 향상 된 것 같습니다. 피드백도 잘해 주셔서 다음에도 지노스키로 또 찾아뵙겠습니다.",
+  },
+  {
+    name: "kh00***",
+    rating: 5,
+    lesson: "시즌 8회 강습",
+    category: "season",
+    date: "2026.12.23",
+    photo: "/images/reviews/r-kh00-20261223.jpg",
+    content:
+      "처음 스키를 접해보는 아이에게 기초부터 차근차근, 복잡한 상황에서도 꼼꼼히 잘가르쳐주셨어요",
+  },
+  {
+    name: "sens*****",
+    rating: 5,
+    lesson: "올인원 패키지",
+    category: "kids",
+    date: "2026.12.11",
+    photo: "/images/reviews/r-sens-20261211.jpg",
+    content:
+      "처음 타는 스키에 적응할 수 있도록 차근차근 강습해주었는데 아이가 다음에도 또 강습받고 싶다며 좋았다고 했어요",
+  },
+  {
+    name: "n_****",
+    rating: 5,
+    lesson: "어린이 1:1 강습",
+    category: "kids",
+    date: "2026.12.08",
+    photo: "/images/reviews/r-n-20261208a.jpg",
+    content:
+      "친절한 선생님과 함께 아이가 스키를 재밌게 배워서 좋았습니다.",
+  },
+  {
+    name: "n_****",
+    rating: 5,
+    lesson: "유아 1:1 강습",
+    category: "kids",
+    date: "2026.12.08",
+    photo: "/images/reviews/r-n-20261208b.jpg",
+    content:
+      "선생님이 너무 친절하게 잘 가르쳐주셔서 좋았습니다",
+  },
+  {
+    name: "a080***",
+    rating: 5,
+    lesson: "원데이 풀케어",
+    category: "full",
+    date: "2026.11.12",
+    photo: undefined,
+    content:
+      "최고예요 진짜로 너무 너무 좋아요",
+  },
   {
     name: "srlo****",
     rating: 5,
@@ -1333,7 +1404,7 @@ const ui: SiteContent["ui"] = {
     prevAriaLabel: "이전 후기",
     nextAriaLabel: "다음 후기",
     sourceBadge: "네이버 스마트스토어 실제 구매 후기",
-    eventNote: "24/25·25/26 시즌 스마트스토어 리뷰 이벤트(커피·사진 인화)에 참여해 남겨 주신 후기예요.",
+    eventNote: "스마트스토어에서 실제로 구매하신 분들의 후기예요. 리뷰 이벤트(커피·사진 인화)나 포토리뷰 네이버포인트 적립 혜택을 받고 남겨 주신 후기가 함께 있어요.",
     eventChip: "리뷰 이벤트 참여",
     readMore: "더보기",
     readLess: "접기",
@@ -1415,7 +1486,7 @@ const pageMeta = {
   instructor: {
     title: "지노스키 강사진 소개",
     description:
-      "지노스키 강사진 13명 — 모두 대한스키지도자연맹·일본 SAJ 공인 자격을 가진 강사예요. 대표 박진호 강사(스키 Level 2·스노보드 Level 1)와 함께 비발디파크에서 가르쳐요.",
+      "지노스키 강사진 12명 — 모두 대한스키지도자연맹·일본 SAJ 공인 자격을 가진 강사예요. 대표 박진호 강사(스키 Level 2·스노보드 Level 1)와 함께 비발디파크에서 가르쳐요.",
   },
   gallery: {
     title: "강습 현장 사진",
