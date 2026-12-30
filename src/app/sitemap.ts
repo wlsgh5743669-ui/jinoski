@@ -19,7 +19,6 @@ const PAGE_IMAGES: Record<string, string[]> = {
   "/guide/": ["/images/guide/vivaldi-1.jpg", "/images/guide/vivaldi-2.jpg", "/images/guide/vivaldi-3.jpg"],
   "/reserve/": ["/images/guide/booking-1.jpg", "/images/guide/booking-2.jpg", "/images/guide/day-1-regular.jpg"],
   "/snap/": ["/images/snap/snap-01.jpg"],
-  "/shop/": ["/images/lesson-intro.jpg", "/images/lesson-basic.jpg", "/images/lesson-advanced.jpg", "/images/lesson-oneday.jpg", "/images/lesson-intermediate.jpg"],
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -39,7 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/faq/",
     "/reserve/",
     "/guide/",
-    "/shop/",
+    // "/shop/" 는 토스 승인 전까지 뺌 (12-30)
     "/terms/",
     "/privacy/",
   ];
@@ -84,7 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // 언어별 페이지를 각각 한 줄씩 넣고, 서로를 대체 언어로 연결 (구글 권장 방식)
   // 중국어판이 영어 화면 그대로인 쪽은 중국어 주소를 빼요 (12-03 점검)
-  const noZh = new Set(["/shop/"]);
+  const noZh = new Set<string>([]);
   const langsFor = (path: string) => locales.filter((l) => !(l === "zh" && noZh.has(path)));
   return [...koOnly, ...locales.flatMap((pageLocale) =>
     paths.filter((path) => langsFor(path).includes(pageLocale)).map((path) => ({

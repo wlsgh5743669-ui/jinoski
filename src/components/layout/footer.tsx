@@ -104,11 +104,7 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link href="/shop" className="text-[15px] transition-colors hover:text-white">
-                  {locale === "ko" ? "온라인 예약·결제" : "Book & pay online"}
-                </Link>
-              </li>
+              {/* 「온라인 예약·결제」(/shop) 링크는 토스 승인 전까지 숨김 (대표 12-30 「숨겨줘」 · 화면·주소는 심사용으로 그대로) */}
               {locale === "ko" && (
                 <>
                   <li>
