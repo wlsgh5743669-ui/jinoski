@@ -204,7 +204,7 @@ export const INSTRUCTOR_CARDS = {
     },
     {
       // 대표 12-31 「양승우 스키 보드 자격증 다 올라갔고 … 홈페이지랑 싹 다 올려 줘」(OPS 세션 전달) · 운영앱 INS-046 (사진 = 운영앱 증명사진 → 카브 팀복)
-      // 스키 레벨1 = KSIA 확인서 취득일 2024-02-08 · 스노보드 레벨1 = KSIA 확인서 2025-01-24 · 대표 12-31 「4년차 ㄱㄱ」(OPS 세션 전달) · 추가금 일반·영문은 대표 확인 전
+      // 스키 레벨1 = KSIA 확인서 취득일 2024-02-08 · 스노보드 레벨1 = KSIA 확인서 2025-01-24 · 대표 12-31 「4년차 ㄱㄱ」「영어가능 스키보드 ㄱ」(OPS 세션 전달) · 추가금 일반·영문은 대표 확인 전
       id: "seungwoo",
       fee: "base",
       gender: "m",
@@ -212,6 +212,7 @@ export const INSTRUCTOR_CARDS = {
       years: "4년차",
       certs: [{ label: "스키 레벨1" }, { label: "스노보드 레벨1" }],
       got: "스키 레벨1 2024년 · 스노보드 레벨1 2025년",
+      languages: "영어",
       image: "/images/instructors/seungwoo.jpg",
       proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/seungwoo-ski1.jpg" }, { label: "스노보드 레벨1", src: "/images/instructors/certs/seungwoo-sb1.jpg" }],
     },
