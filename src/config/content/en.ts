@@ -1482,7 +1482,7 @@ const pageMeta = {
   instructor: {
     title: "JinoSki Instructors",
     description:
-      "12 certified JinoSki instructors (KSIA · SAJ) teaching at Vivaldi Park, led by head instructor Jinho Park (Ski Level 2 · Snowboard Level 1).",
+      "13 certified JinoSki instructors (KSIA · SAJ) teaching at Vivaldi Park, led by head instructor Jinho Park (Ski Level 2 · Snowboard Level 1).",
   },
   gallery: {
     title: "Lesson Photo Gallery",

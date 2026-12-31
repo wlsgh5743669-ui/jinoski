@@ -202,6 +202,19 @@ export const INSTRUCTOR_CARDS = {
       image: "/images/instructors/jaewon.jpg",
       proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/jaewon-ski1.jpg" }, { label: "스키 티칭1", src: "/images/instructors/certs/jaewon-t1.jpg" }],
     },
+    {
+      // 대표 12-31 「양승우 스키 보드 자격증 다 올라갔고 … 홈페이지랑 싹 다 올려 줘」(OPS 세션 전달) · 운영앱 INS-046 (사진 = 운영앱 증명사진 → 카브 팀복)
+      // 스키 레벨1 = KSIA 확인서 취득일 2024-02-08 · 스노보드 레벨1 = KSIA 확인서 2025-01-24 · 년차·추가금은 대표 확인 전 임시(2027−2024=3년차·일반)
+      id: "seungwoo",
+      fee: "base",
+      gender: "m",
+      name: "양승우",
+      years: "3년차",
+      certs: [{ label: "스키 레벨1" }, { label: "스노보드 레벨1" }],
+      got: "스키 레벨1 2024년 · 스노보드 레벨1 2025년",
+      image: "/images/instructors/seungwoo.jpg",
+      proofs: [{ label: "스키 레벨1", src: "/images/instructors/certs/seungwoo-ski1.jpg" }, { label: "스노보드 레벨1", src: "/images/instructors/certs/seungwoo-sb1.jpg" }],
+    },
   ] satisfies InstructorCard[] as InstructorCard[],
 };
 
@@ -270,6 +283,7 @@ const PEOPLE_TEXT: Record<"en" | "zh", Record<string, { name: string; got?: stri
     donghyun: { name: "Donghyun Kim", got: "Snowboard Level 1 (2026)" },
     daehyun: { name: "Daehyun Kim", got: "Ski Level 1 (2025)" },
     jaewon: { name: "Jaewon Jung", got: "Ski Level 1 (2019)" },
+    seungwoo: { name: "Seungwoo Yang", got: "Ski Level 1 (2024) · Snowboard Level 1 (2025)" },
   },
   zh: {
     jinho: { name: "Jinho Park", got: "双板 Level 2（2024年）· 单板 Level 1（2022年）" },
@@ -284,6 +298,7 @@ const PEOPLE_TEXT: Record<"en" | "zh", Record<string, { name: string; got?: stri
     donghyun: { name: "Donghyun Kim", got: "单板 Level 1（2026年）" },
     daehyun: { name: "Daehyun Kim", got: "双板 Level 1（2025年）" },
     jaewon: { name: "Jaewon Jung", got: "双板 Level 1（2019年）" },
+    seungwoo: { name: "Seungwoo Yang", got: "双板 Level 1（2024年）· 单板 Level 1（2025年）" },
   },
 };
 
