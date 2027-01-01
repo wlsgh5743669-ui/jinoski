@@ -19,10 +19,15 @@ export const metadata: Metadata = {
     canonical: "/ko/",
     languages: { ko: "/ko/", en: "/en/", zh: "/zh/", "x-default": "/ko/" },
   },
+  // 구글 검색 결과 동그라미 아이콘 — 48의 배수 크기 PNG를 같이 알려 줘요
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
     apple: "/apple-touch-icon.png",
   },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: fallback.siteConfig.locale,
